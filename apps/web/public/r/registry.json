@@ -1,0 +1,946 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "prism-ui",
+  "homepage": "https://trungtien-org.github.io/prism-ui",
+  "items": [
+    {
+      "name": "prism-styles",
+      "type": "registry:style",
+      "title": "Prism Styles & 5 Architectural Materials",
+      "description": "Core --prism-* optical CSS tokens, specular rim primitives, WCAG contrast floors, reduced-transparency fallbacks, and all 5 physical materials (liquid-glass, acrylic, ceramic, anodized, obsidian) in Light & Dark modes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "prism-ui/styles/tokens.css",
+          "type": "registry:file",
+          "target": "src/styles/tokens.css"
+        },
+        {
+          "path": "prism-ui/styles/themes/liquid-glass.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/liquid-glass.css"
+        },
+        {
+          "path": "prism-ui/styles/themes/acrylic.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/acrylic.css"
+        },
+        {
+          "path": "prism-ui/styles/themes/ceramic.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/ceramic.css"
+        },
+        {
+          "path": "prism-ui/styles/themes/anodized.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/anodized.css"
+        },
+        {
+          "path": "prism-ui/styles/themes/obsidian.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/obsidian.css"
+        },
+        {
+          "path": "prism-ui/styles/index.css",
+          "type": "registry:file",
+          "target": "src/styles/index.css"
+        }
+      ]
+    },
+    {
+      "name": "prism-provider",
+      "type": "registry:ui",
+      "title": "PrismProvider, LightRig & Acoustic Synth",
+      "description": "Context provider managing 5 optical materials, Light/Dark modes, rAF-throttled pointer/ambient/fixed Light Rig CSS variables, SVG refraction filters, and zero-asset glass/ceramic Web Audio cues.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "prism-styles"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/lib/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "prism-ui/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "prism-ui/lib/sound.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "prism-ui/lib/light-rig.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "prism-ui/provider/PrismProvider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prism-icons",
+      "type": "registry:ui",
+      "title": "Prism Geometric Icons (52)",
+      "description": "52 sleek minimal 1.65px-stroke geometric SVG icons with PRISM_ICONS map and PRISM_ICON_NAMES export.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "prism-ui/icons/PrismIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "prism-ui/icons/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Smooth accessible disclosure accordion built on @base-ui/react/accordion.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "High-legibility semantic optical banner alert for info, success, warning, and danger notices.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Optical framed user avatar with glass ring, status dot, and graceful monogram fallback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Precision translucent pill badge with semantic status tones and crisp legibility.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Clean accessible optical breadcrumb trail with crisp separators.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Optical tactile button with glass, primary, ceramic, outline, ghost, and danger variants plus optional sound cues.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Architectural material card with optional pointer-reactive specular rim and micro-texture layers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ceramic-toggle",
+      "type": "registry:ui",
+      "title": "CeramicToggle",
+      "description": "Signature tactile ceramic/glass physical rocker toggle with inner sculpted thumb shadow and acoustic cue.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/CeramicToggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Accessible tactile checkbox built on @base-ui/react/checkbox.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "CommandPalette",
+      "description": "Raycast-inspired optical command palette with live search filtering, keyboard shortcuts, and grouped commands.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/CommandPalette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Floating optical modal dialog with frosted backdrop and specular elevation built on @base-ui/react/dialog.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "DropdownMenu",
+      "description": "Optical contextual dropdown menu built on @base-ui/react/menu.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/DropdownMenu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "IconButton",
+      "description": "Circular or squircle optical icon button with accessible aria-label support.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/IconButton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Recessed optical text input with optional leading/trailing adornments and accessible focus ring.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Tactile sculpted keycap badge for keyboard shortcuts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-progress-bar",
+      "type": "registry:ui",
+      "title": "LiquidProgressBar",
+      "description": "Signature fluid optical progress tube with specular meniscus highlight and caustic inner glow.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/LiquidProgressBar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Tactile glass pagination controls with keyboard focus and tabular numerals.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Floating optical popover panel built on @base-ui/react/popover.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Accessible progress bar built on @base-ui/react/progress.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "Accessible optical radio group built on @base-ui/react/radio-group and @base-ui/react/radio.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/RadioGroup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "Accessible optical scroll container built on @base-ui/react/scroll-area.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/ScrollArea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Translucent optical select dropdown built on @base-ui/react/select.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Precision hairline specular divider built on @base-ui/react/separator.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Slide-over optical glass drawer sheet built on @base-ui/react/dialog.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Translucent light-sweep loading placeholder honoring reduced-motion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Precision optical range slider built on @base-ui/react/slider with glowing indicator and tactile thumb.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-metric",
+      "type": "registry:ui",
+      "title": "StatMetric",
+      "description": "Tabular-numeral optical KPI metric card with delta pill and subtle trend indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/StatMetric.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Accessible optical toggle switch built on @base-ui/react/switch.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Translucent architectural data table with hairline row dividers and responsive horizontal scroll.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Segmented optical glass tabs built on @base-ui/react/tabs.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line recessed optical textarea with generous line height for EN/VI diacritics.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Floating optical glass toast notification card with semantic dot, action button, and dismiss control.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Lightweight translucent tooltip built on @base-ui/react/tooltip.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-prompt-console",
+      "type": "registry:block",
+      "title": "AiPromptConsole",
+      "description": "High-contrast optical AI assistant chat & prompt orchestration console with model badges, quick prompts, and live message thread.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge",
+        "button",
+        "optical-card"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/AiPromptConsole.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "ambient-weather-glass",
+      "type": "registry:block",
+      "title": "AmbientWeatherGlass",
+      "description": "Atmospheric optical glass weather widget with solar halo, crisp tabular temperature, and hourly outlook.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "optical-card"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/AmbientWeatherGlass.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "bento-spotlight-grid",
+      "type": "registry:block",
+      "title": "BentoSpotlightGrid",
+      "description": "Multi-column architectural Bento layout projecting synchronized pointer specular spotlights across tiles.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider",
+        "optical-card"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/BentoSpotlightGrid.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "floating-command-orb",
+      "type": "registry:block",
+      "title": "FloatingCommandOrb",
+      "description": "Multi-state optical AI companion sphere (idle, listening, thinking, speaking) with caustic spectral core and specular glass shell.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/FloatingCommandOrb.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "glass-metric-strip",
+      "type": "registry:block",
+      "title": "GlassMetricStrip",
+      "description": "Multi-metric optical KPI strip with crisp SVG sparklines and tabular numerals.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider",
+        "badge",
+        "optical-card"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/GlassMetricStrip.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "light-rig-control-bar",
+      "type": "registry:block",
+      "title": "LightRigControlBar",
+      "description": "Interactive optical Light Rig console controlling pointer/ambient/fixed light mode, azimuth angle, refraction, and tactile sound.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/LightRigControlBar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "material-swatch-lab",
+      "type": "registry:block",
+      "title": "MaterialSwatchLab",
+      "description": "Side-by-side live optical comparison of all 5 architectural materials (liquid-glass, acrylic, ceramic, anodized, obsidian) using isolated scoped providers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/MaterialSwatchLab.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "optical-card",
+      "type": "registry:block",
+      "title": "OpticalCard",
+      "description": "Signature refracting optical surface card with local pointer specular tracking, chamfered light rim, chromatic sheen, and optional micro-tilt.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/OpticalCard.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "optical-media-player",
+      "type": "registry:block",
+      "title": "OpticalMediaPlayer",
+      "description": "Translucent glass audio/media player with animated acoustic spectrum bars, scrubbing, and playback controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "liquid-progress-bar",
+        "optical-card"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/OpticalMediaPlayer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "pricing-glass-matrix",
+      "type": "registry:block",
+      "title": "PricingGlassMatrix",
+      "description": "Commercial-grade tiered pricing matrix with specular highlighted recommended tier and crisp feature checklist.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge",
+        "button",
+        "optical-card"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/PricingGlassMatrix.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "refraction-lens",
+      "type": "registry:block",
+      "title": "RefractionLens",
+      "description": "Interactive draggable optical glass lens demonstrating curved bevel highlights, backdrop magnification, and optional SVG displacement.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/RefractionLens.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "smart-device-tile",
+      "type": "registry:block",
+      "title": "SmartDeviceTile",
+      "description": "Tactile smart-home optical device control tile with glowing active state, CeramicToggle, and status telemetry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider",
+        "ceramic-toggle"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/SmartDeviceTile.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "spatial-dock",
+      "type": "registry:block",
+      "title": "SpatialDock",
+      "description": "Floating visionOS-inspired optical glass dock with smooth pointer proximity spring magnification.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/SpatialDock.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "spatial-notification-stack",
+      "type": "registry:block",
+      "title": "SpatialNotificationStack",
+      "description": "Layered spatial glass notification stack with expand/collapse physics and unread counters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/SpatialNotificationStack.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "tactile-dial-control",
+      "type": "registry:block",
+      "title": "TactileDialControl",
+      "description": "Machined rotary dial control for temperature, dimmer, or audio gain with keyboard arrows and precision SVG arc.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/TactileDialControl.tsx",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}

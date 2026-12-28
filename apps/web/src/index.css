@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/tokens.css";
+@import "../../../packages/ui/src/styles/themes/liquid-glass.css";
+@import "../../../packages/ui/src/styles/themes/acrylic.css";
+@import "../../../packages/ui/src/styles/themes/ceramic.css";
+@import "../../../packages/ui/src/styles/themes/anodized.css";
+@import "../../../packages/ui/src/styles/themes/obsidian.css";
+
+@source "../../../packages/ui/src";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}

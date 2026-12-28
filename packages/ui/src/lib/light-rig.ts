@@ -1,0 +1,72 @@
+import type { PrismLightVector } from "./types";
+
+export const DEFAULT_LIGHT_VECTOR: PrismLightVector = {
+  x: 50,
+  y: 22,
+  angle: 135,
+  intensity: 0.78,
+};
+
+export function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+/**
+ * Compute light vector from pointer position inside a bounding box.
+ */
+export function computeLightFromPointer(
+  clientX: number,
+  clientY: number,
+  rect: { left: number; top: number; width: number; height: number },
+  intensity = 0.78,
+): PrismLightVector {
+  const safeW = Math.max(1, rect.width);
+  const safeH = Math.max(1, rect.height);
+  const nx = clamp(((clientX - rect.left) / safeW) * 100, 0, 100);
+  const ny = clamp(((clientY - rect.top) / safeH) * 100, 0, 100);
+
+  const dx = nx - 50;
+  const dy = ny - 50;
+  const rad = Math.atan2(dy, dx);
+  const deg = ((rad * 180) / Math.PI + 450) % 360;
+
+  return {
+    x: Number(nx.toFixed(2)),
+    y: Number(ny.toFixed(2)),
+    angle: Number(deg.toFixed(1)),
+    intensity: clamp(intensity, 0, 1),
+  };
+}
+
+/**
+ * Compute a calm ambient orbiting light vector for touch devices / ambient mode.
+ */
+export function computeAmbientLight(
+  elapsedMs: number,
+  intensity = 0.72,
+): PrismLightVector {
+  const t = elapsedMs * 0.00045;
+  const x = 50 + Math.cos(t) * 28;
+  const y = 30 + Math.sin(t * 0.7) * 18;
+  const angle = ((Math.atan2(y - 50, x - 50) * 180) / Math.PI + 450) % 360;
+  return {
+    x: Number(x.toFixed(2)),
+    y: Number(y.toFixed(2)),
+    angle: Number(angle.toFixed(1)),
+    intensity: clamp(intensity, 0, 1),
+  };
+}
+
+/**
+ * Write CSS light custom properties onto a target HTMLElement.
+ */
+export function applyLightVectorToElement(
+  el: HTMLElement | null,
+  vector: PrismLightVector,
+): void {
+  if (!el) return;
+  el.style.setProperty("--prism-light-x", `${vector.x}%`);
+  el.style.setProperty("--prism-light-y", `${vector.y}%`);
+  el.style.setProperty("--prism-light-angle", `${vector.angle}deg`);
+  el.style.setProperty("--prism-light-intensity", String(vector.intensity));
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "type": "registry:ui",
+  "title": "Sheet",
+  "description": "Slide-over optical glass drawer sheet built on @base-ui/react/dialog.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "prism-icons",
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/Sheet.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"sheet\"\n * type=\"ui\"\n * title=\"Sheet\"\n * description=\"Slide-over optical glass drawer sheet built on @base-ui/react/dialog.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Dialog as BaseDialog } from \"@base-ui/react/dialog\";\nimport { CloseIcon } from \"../icons/PrismIcon\";\nimport { cn } from \"../lib/cn\";\nimport { usePrism } from \"../provider/PrismProvider\";\n\nexport interface SheetProps {\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  side?: \"right\" | \"left\";\n  trigger?: React.ReactNode;\n  title: string;\n  description?: string;\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport function Sheet({\n  open,\n  defaultOpen,\n  onOpenChange,\n  side = \"right\",\n  trigger,\n  title,\n  description,\n  children,\n  className,\n}: SheetProps) {\n  const { playSound } = usePrism();\n  return (\n    <BaseDialog.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      onOpenChange={(next) => {\n        playSound(next ? \"open\" : \"close\");\n        onOpenChange?.(next);\n      }}\n    >\n      {trigger ? <BaseDialog.Trigger render={<span className=\"inline-flex\">{trigger}</span>} /> : null}\n      <BaseDialog.Portal>\n        <BaseDialog.Backdrop className=\"fixed inset-0 z-50 bg-black/45 backdrop-blur-sm\" />\n        <BaseDialog.Popup\n          className={cn(\n            \"prism-surface-elevated fixed top-3 bottom-3 z-50 flex w-[min(92vw,420px)] flex-col rounded-[var(--prism-radius-xl)] p-6 outline-none\",\n            side === \"right\" ? \"right-3\" : \"left-3\",\n            className,\n          )}\n        >\n          <div className=\"flex items-start justify-between gap-4 pb-4 border-b border-[var(--prism-border)]\">\n            <div className=\"flex flex-col gap-1\">\n              <BaseDialog.Title className=\"prism-display text-lg font-semibold text-[var(--prism-fg)]\">\n                {title}\n              </BaseDialog.Title>\n              {description ? (\n                <BaseDialog.Description className=\"text-xs leading-relaxed text-[var(--prism-muted)]\">\n                  {description}\n                </BaseDialog.Description>\n              ) : null}\n            </div>\n            <BaseDialog.Close\n              aria-label=\"Close sheet\"\n              className=\"prism-focus-ring inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] text-[var(--prism-muted)] hover:text-[var(--prism-fg)]\"\n            >\n              <CloseIcon size={15} />\n            </BaseDialog.Close>\n          </div>\n          <div className=\"mt-4 flex-1 overflow-y-auto text-sm text-[var(--prism-fg-secondary)]\">\n            {children}\n          </div>\n        </BaseDialog.Popup>\n      </BaseDialog.Portal>\n    </BaseDialog.Root>\n  );\n}\n"
+    }
+  ]
+}

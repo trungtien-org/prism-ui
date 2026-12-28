@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spatial-notification-stack",
+  "type": "registry:block",
+  "title": "SpatialNotificationStack",
+  "description": "Layered spatial glass notification stack with expand/collapse physics and unread counters.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-icons",
+    "prism-provider",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/blocks/SpatialNotificationStack.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"spatial-notification-stack\"\n * type=\"block\"\n * title=\"SpatialNotificationStack\"\n * description=\"Layered spatial glass notification stack with expand/collapse physics and unread counters.\"\n */\nimport * as React from \"react\";\nimport { BellIcon } from \"../icons/PrismIcon\";\nimport { cn } from \"../lib/cn\";\nimport { usePrism } from \"../provider/PrismProvider\";\nimport { Badge } from \"../components/Badge\";\n\nexport interface SpatialNotification {\n  id: string;\n  app: string;\n  title: string;\n  message: string;\n  time: string;\n  tone?: \"accent\" | \"success\" | \"warning\" | \"info\";\n}\n\nexport interface SpatialNotificationStackProps {\n  items: readonly SpatialNotification[];\n  title?: string;\n  className?: string;\n}\n\nexport function SpatialNotificationStack({\n  items,\n  title = \"Spatial Feed\",\n  className,\n}: SpatialNotificationStackProps) {\n  const { playSound } = usePrism();\n  const [expanded, setExpanded] = React.useState(true);\n\n  return (\n    <div className={cn(\"flex flex-col gap-3\", className)}>\n      <div className=\"flex items-center justify-between gap-2 px-1\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--prism-muted)]\">\n          <BellIcon size={14} className=\"text-[var(--prism-accent)]\" />\n          <span>{title}</span>\n          <Badge variant=\"accent\">{items.length}</Badge>\n        </div>\n        <button\n          type=\"button\"\n          onClick={() => {\n            playSound(\"soft\");\n            setExpanded((v) => !v);\n          }}\n          className=\"cursor-pointer text-xs font-medium text-[var(--prism-accent)] hover:underline\"\n        >\n          {expanded ? \"Stack\" : \"Expand\"}\n        </button>\n      </div>\n\n      <div className=\"relative flex flex-col gap-2.5\">\n        {items.map((item, idx) => {\n          const stackedStyle: React.CSSProperties = expanded\n            ? {}\n            : {\n                marginTop: idx === 0 ? 0 : -58,\n                transform: `scale(${Math.max(0.88, 1 - idx * 0.04)})`,\n                opacity: Math.max(0.45, 1 - idx * 0.22),\n                zIndex: items.length - idx,\n              };\n\n          return (\n            <div\n              key={item.id}\n              style={stackedStyle}\n              className=\"prism-surface prism-specular-card rounded-[var(--prism-radius-lg)] p-4 transition-all duration-300 ease-[var(--prism-ease-spring)]\"\n            >\n              <div className=\"flex items-center justify-between gap-2\">\n                <Badge variant={item.tone ?? \"glass\"}>{item.app}</Badge>\n                <span className=\"prism-mono text-[11px] text-[var(--prism-muted)]\">\n                  {item.time}\n                </span>\n              </div>\n              <p className=\"mt-2 text-sm font-semibold text-[var(--prism-fg)]\">\n                {item.title}\n              </p>\n              <p className=\"mt-0.5 text-xs leading-relaxed text-[var(--prism-muted)]\">\n                {item.message}\n              </p>\n            </div>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

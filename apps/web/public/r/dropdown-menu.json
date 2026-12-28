@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "type": "registry:ui",
+  "title": "DropdownMenu",
+  "description": "Optical contextual dropdown menu built on @base-ui/react/menu.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/DropdownMenu.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"dropdown-menu\"\n * type=\"ui\"\n * title=\"DropdownMenu\"\n * description=\"Optical contextual dropdown menu built on @base-ui/react/menu.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Menu } from \"@base-ui/react/menu\";\nimport { cn } from \"../lib/cn\";\nimport { usePrism } from \"../provider/PrismProvider\";\n\nexport interface DropdownMenuItem {\n  id: string;\n  label: string;\n  shortcut?: string;\n  icon?: React.ReactNode;\n  danger?: boolean;\n  disabled?: boolean;\n  onSelect?: () => void;\n}\n\nexport interface DropdownMenuProps {\n  trigger: React.ReactNode;\n  items: readonly DropdownMenuItem[];\n  align?: \"start\" | \"center\" | \"end\";\n  className?: string;\n}\n\nexport function DropdownMenu({\n  trigger,\n  items,\n  align = \"end\",\n  className,\n}: DropdownMenuProps) {\n  const { playSound } = usePrism();\n  return (\n    <Menu.Root>\n      <Menu.Trigger render={<span className=\"inline-flex\">{trigger}</span>} />\n      <Menu.Portal>\n        <Menu.Positioner align={align} sideOffset={8} className=\"z-50\">\n          <Menu.Popup\n            className={cn(\n              \"prism-surface-elevated min-w-48 rounded-[var(--prism-radius-md)] p-1.5 shadow-[var(--prism-shadow-lg)] outline-none\",\n              className,\n            )}\n          >\n            {items.map((item) => (\n              <Menu.Item\n                key={item.id}\n                disabled={item.disabled}\n                onClick={() => {\n                  playSound(\"tap\");\n                  item.onSelect?.();\n                }}\n                className={cn(\n                  \"flex cursor-pointer items-center justify-between gap-3 rounded-[var(--prism-radius-xs)] px-2.5 py-2 text-sm outline-none transition-colors\",\n                  item.danger\n                    ? \"text-[var(--prism-danger)] data-[highlighted]:bg-[var(--prism-danger-soft)]\"\n                    : \"text-[var(--prism-fg)] data-[highlighted]:bg-[var(--prism-accent-soft)] data-[highlighted]:text-[var(--prism-accent)]\",\n                  \"data-[disabled]:pointer-events-none data-[disabled]:opacity-40\",\n                )}\n              >\n                <span className=\"flex items-center gap-2\">\n                  {item.icon ? <span className=\"opacity-80\">{item.icon}</span> : null}\n                  <span>{item.label}</span>\n                </span>\n                {item.shortcut ? (\n                  <span className=\"prism-mono text-[11px] text-[var(--prism-muted)]\">\n                    {item.shortcut}\n                  </span>\n                ) : null}\n              </Menu.Item>\n            ))}\n          </Menu.Popup>\n        </Menu.Positioner>\n      </Menu.Portal>\n    </Menu.Root>\n  );\n}\n"
+    }
+  ]
+}

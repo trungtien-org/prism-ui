@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "type": "registry:ui",
+  "title": "IconButton",
+  "description": "Circular or squircle optical icon button with accessible aria-label support.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-provider",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/IconButton.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"icon-button\"\n * type=\"ui\"\n * title=\"IconButton\"\n * description=\"Circular or squircle optical icon button with accessible aria-label support.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { Button, type ButtonProps } from \"./Button\";\n\nexport interface IconButtonProps extends Omit<ButtonProps, \"size\"> {\n  size?: \"sm\" | \"md\" | \"lg\";\n  shape?: \"squircle\" | \"circle\";\n}\n\nexport const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(\n  ({ className, size = \"md\", shape = \"squircle\", ...props }, ref) => {\n    const dims =\n      size === \"sm\"\n        ? \"h-8 w-8\"\n        : size === \"lg\"\n          ? \"h-11 w-11\"\n          : \"h-9.5 w-9.5\";\n    return (\n      <Button\n        ref={ref}\n        size=\"icon\"\n        className={cn(\n          dims,\n          shape === \"circle\" ? \"rounded-full\" : \"rounded-[var(--prism-radius-sm)]\",\n          \"p-0\",\n          className,\n        )}\n        {...props}\n      />\n    );\n  },\n);\nIconButton.displayName = \"IconButton\";\n"
+    }
+  ]
+}

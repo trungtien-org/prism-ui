@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smart-device-tile",
+  "type": "registry:block",
+  "title": "SmartDeviceTile",
+  "description": "Tactile smart-home optical device control tile with glowing active state, CeramicToggle, and status telemetry.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-provider",
+    "ceramic-toggle"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/blocks/SmartDeviceTile.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"smart-device-tile\"\n * type=\"block\"\n * title=\"SmartDeviceTile\"\n * description=\"Tactile smart-home optical device control tile with glowing active state, CeramicToggle, and status telemetry.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { CeramicToggle } from \"../components/CeramicToggle\";\n\nexport interface SmartDeviceTileProps {\n  name: string;\n  room: string;\n  statusText: string;\n  icon: React.ReactNode;\n  active: boolean;\n  onToggle: (active: boolean) => void;\n  metric?: string;\n  className?: string;\n}\n\nexport function SmartDeviceTile({\n  name,\n  room,\n  statusText,\n  icon,\n  active,\n  onToggle,\n  metric,\n  className,\n}: SmartDeviceTileProps) {\n  return (\n    <div\n      className={cn(\n        \"prism-surface prism-specular-card flex flex-col justify-between gap-4 rounded-[var(--prism-radius-xl)] p-5 transition-all\",\n        active &&\n          \"border-[var(--prism-border-strong)] shadow-[var(--prism-shadow-lg)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-start justify-between gap-3\">\n        <span\n          className={cn(\n            \"flex h-11 w-11 items-center justify-center rounded-2xl border transition-all\",\n            active\n              ? \"bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] border-transparent shadow-[0_8px_22px_-4px_var(--prism-accent-glow)]\"\n              : \"bg-[var(--prism-surface-inset)] text-[var(--prism-muted)] border-[var(--prism-border)]\",\n          )}\n        >\n          {icon}\n        </span>\n        <CeramicToggle\n          checked={active}\n          onCheckedChange={onToggle}\n          size=\"sm\"\n        />\n      </div>\n\n      <div className=\"flex flex-col gap-0.5\">\n        <span className=\"text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--prism-muted)]\">\n          {room}\n        </span>\n        <span className=\"prism-display text-base font-semibold text-[var(--prism-fg)]\">\n          {name}\n        </span>\n        <div className=\"mt-1 flex items-center justify-between gap-2 text-xs\">\n          <span className=\"text-[var(--prism-fg-secondary)]\">{statusText}</span>\n          {metric ? (\n            <span className=\"prism-mono font-semibold text-[var(--prism-accent)]\">\n              {metric}\n            </span>\n          ) : null}\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

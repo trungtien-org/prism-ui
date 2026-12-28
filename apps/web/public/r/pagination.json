@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Tactile glass pagination controls with keyboard focus and tabular numerals.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-icons",
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/Pagination.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"pagination\"\n * type=\"ui\"\n * title=\"Pagination\"\n * description=\"Tactile glass pagination controls with keyboard focus and tabular numerals.\"\n */\nimport { ChevronLeftIcon, ChevronRightIcon } from \"../icons/PrismIcon\";\nimport { cn } from \"../lib/cn\";\nimport { usePrism } from \"../provider/PrismProvider\";\n\nexport interface PaginationProps {\n  page: number;\n  totalPages: number;\n  onPageChange: (page: number) => void;\n  className?: string;\n}\n\nexport function Pagination({\n  page,\n  totalPages,\n  onPageChange,\n  className,\n}: PaginationProps) {\n  const { playSound } = usePrism();\n  const safeTotal = Math.max(1, totalPages);\n  const pages = Array.from({ length: safeTotal }, (_, i) => i + 1);\n\n  const go = (next: number) => {\n    const clamped = Math.max(1, Math.min(safeTotal, next));\n    if (clamped !== page) {\n      playSound(\"tap\");\n      onPageChange(clamped);\n    }\n  };\n\n  return (\n    <nav\n      aria-label=\"Pagination\"\n      className={cn(\"inline-flex items-center gap-1.5\", className)}\n    >\n      <button\n        type=\"button\"\n        aria-label=\"Previous page\"\n        disabled={page <= 1}\n        onClick={() => go(page - 1)}\n        className=\"prism-surface prism-interactive prism-focus-ring inline-flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-[var(--prism-radius-xs)] text-[var(--prism-fg)] disabled:cursor-not-allowed disabled:opacity-40\"\n      >\n        <ChevronLeftIcon size={15} />\n      </button>\n      {pages.map((num) => (\n        <button\n          key={num}\n          type=\"button\"\n          aria-current={num === page ? \"page\" : undefined}\n          onClick={() => go(num)}\n          className={cn(\n            \"prism-interactive prism-focus-ring prism-mono inline-flex h-8.5 min-w-8.5 cursor-pointer items-center justify-center rounded-[var(--prism-radius-xs)] px-2 text-xs font-medium\",\n            num === page\n              ? \"bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] shadow-[0_4px_14px_-2px_var(--prism-accent-glow)]\"\n              : \"prism-surface text-[var(--prism-fg-secondary)] hover:text-[var(--prism-fg)]\",\n          )}\n        >\n          {num}\n        </button>\n      ))}\n      <button\n        type=\"button\"\n        aria-label=\"Next page\"\n        disabled={page >= safeTotal}\n        onClick={() => go(page + 1)}\n        className=\"prism-surface prism-interactive prism-focus-ring inline-flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-[var(--prism-radius-xs)] text-[var(--prism-fg)] disabled:cursor-not-allowed disabled:opacity-40\"\n      >\n        <ChevronRightIcon size={15} />\n      </button>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

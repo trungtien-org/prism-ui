@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "Clean accessible optical breadcrumb trail with crisp separators.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-icons",
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/Breadcrumb.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"breadcrumb\"\n * type=\"ui\"\n * title=\"Breadcrumb\"\n * description=\"Clean accessible optical breadcrumb trail with crisp separators.\"\n */\nimport * as React from \"react\";\nimport { ChevronRightIcon } from \"../icons/PrismIcon\";\nimport { cn } from \"../lib/cn\";\n\nexport interface BreadcrumbItem {\n  label: string;\n  href?: string;\n  onClick?: () => void;\n}\n\nexport interface BreadcrumbProps {\n  items: readonly BreadcrumbItem[];\n  className?: string;\n}\n\nexport function Breadcrumb({ items, className }: BreadcrumbProps) {\n  return (\n    <nav aria-label=\"Breadcrumb\" className={cn(\"flex items-center flex-wrap gap-1.5 text-xs\", className)}>\n      {items.map((item, idx) => {\n        const isLast = idx === items.length - 1;\n        return (\n          <React.Fragment key={`${item.label}-${idx}`}>\n            {idx > 0 ? (\n              <ChevronRightIcon size={13} className=\"text-[var(--prism-muted)] opacity-60\" />\n            ) : null}\n            {isLast ? (\n              <span aria-current=\"page\" className=\"font-medium text-[var(--prism-fg)]\">\n                {item.label}\n              </span>\n            ) : item.href ? (\n              <a\n                href={item.href}\n                onClick={item.onClick}\n                className=\"text-[var(--prism-muted)] transition-colors hover:text-[var(--prism-fg)]\"\n              >\n                {item.label}\n              </a>\n            ) : (\n              <button\n                type=\"button\"\n                onClick={item.onClick}\n                className=\"cursor-pointer text-[var(--prism-muted)] transition-colors hover:text-[var(--prism-fg)]\"\n              >\n                {item.label}\n              </button>\n            )}\n          </React.Fragment>\n        );\n      })}\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

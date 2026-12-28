@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-metric-strip",
+  "type": "registry:block",
+  "title": "GlassMetricStrip",
+  "description": "Multi-metric optical KPI strip with crisp SVG sparklines and tabular numerals.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-provider",
+    "badge",
+    "optical-card"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/blocks/GlassMetricStrip.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"glass-metric-strip\"\n * type=\"block\"\n * title=\"GlassMetricStrip\"\n * description=\"Multi-metric optical KPI strip with crisp SVG sparklines and tabular numerals.\"\n */\nimport { cn } from \"../lib/cn\";\nimport { Badge } from \"../components/Badge\";\nimport { OpticalCard } from \"./OpticalCard\";\n\nexport interface GlassMetricItem {\n  id: string;\n  label: string;\n  value: string;\n  delta: string;\n  positive?: boolean;\n  sparkline: readonly number[];\n}\n\nexport interface GlassMetricStripProps {\n  items: readonly GlassMetricItem[];\n  className?: string;\n}\n\nfunction buildSparklinePath(points: readonly number[]): string {\n  if (points.length === 0) return \"\";\n  const min = Math.min(...points);\n  const max = Math.max(...points);\n  const span = Math.max(1, max - min);\n  return points\n    .map((val, idx) => {\n      const x = (idx / Math.max(1, points.length - 1)) * 100;\n      const y = 26 - ((val - min) / span) * 22;\n      return `${idx === 0 ? \"M\" : \"L\"} ${x.toFixed(1)} ${y.toFixed(1)}`;\n    })\n    .join(\" \");\n}\n\nexport function GlassMetricStrip({ items, className }: GlassMetricStripProps) {\n  return (\n    <div className={cn(\"grid gap-4 sm:grid-cols-2 lg:grid-cols-4\", className)}>\n      {items.map((item) => (\n        <OpticalCard key={item.id} className=\"p-5\">\n          <div className=\"flex items-center justify-between gap-2\">\n            <span className=\"text-xs font-medium text-[var(--prism-muted)]\">\n              {item.label}\n            </span>\n            <Badge variant={item.positive === false ? \"danger\" : \"success\"}>\n              {item.delta}\n            </Badge>\n          </div>\n          <div className=\"mt-3 flex items-end justify-between gap-3\">\n            <span className=\"prism-display prism-mono text-2xl font-semibold text-[var(--prism-fg)]\">\n              {item.value}\n            </span>\n            <svg\n              aria-hidden=\"true\"\n              viewBox=\"0 0 100 30\"\n              className=\"h-8 w-24 shrink-0 overflow-visible\"\n            >\n              <path\n                d={buildSparklinePath(item.sparkline)}\n                fill=\"none\"\n                stroke={\n                  item.positive === false\n                    ? \"var(--prism-danger)\"\n                    : \"var(--prism-accent)\"\n                }\n                strokeWidth=\"2.2\"\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n              />\n            </svg>\n          </div>\n        </OpticalCard>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}
