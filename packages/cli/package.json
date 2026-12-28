@@ -1,0 +1,49 @@
+{
+  "name": "@prism-ui/cli",
+  "version": "1.0.0",
+  "description": "CLI and built-in stdio MCP server for scaffolding Prism UI optical components, registry items, and modular AI skills",
+  "license": "MIT",
+  "author": "trungtien-org",
+  "homepage": "https://trungtien-org.github.io/prism-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trungtien-org/prism-ui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/trungtien-org/prism-ui/issues"
+  },
+  "keywords": [
+    "prism-ui",
+    "cli",
+    "mcp",
+    "shadcn",
+    "registry",
+    "liquid-glass",
+    "optical",
+    "react",
+    "tailwindcss"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "prism-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/__tests__/cli-mcp.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  }
+}

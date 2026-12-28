@@ -1,0 +1,111 @@
+/* Theme 4: Anodized — CNC Brushed Aluminum & Anisotropic Pointer Sheen */
+
+[data-prism-theme="anodized"][data-prism-mode="light"],
+[data-prism-theme="anodized"]:not([data-prism-mode="dark"]) {
+  --prism-bg: #dbe0e7;
+  --prism-bg-ambient:
+    radial-gradient(640px circle at 16% 12%, rgba(255, 255, 255, 0.82), transparent 56%),
+    radial-gradient(560px circle at 84% 82%, rgba(15, 118, 110, 0.10), transparent 52%),
+    linear-gradient(160deg, #e5e9ef 0%, #d3d9e2 100%);
+  --prism-surface: linear-gradient(155deg, rgba(246, 248, 251, 0.94) 0%, rgba(232, 237, 244, 0.92) 55%, rgba(223, 229, 237, 0.94) 100%);
+  --prism-surface-elevated: linear-gradient(155deg, #ffffff 0%, #eceff4 100%);
+  --prism-surface-subtle: rgba(226, 231, 239, 0.85);
+  --prism-surface-inset: rgba(15, 23, 42, 0.075);
+  --prism-surface-solid: #e9edf3;
+
+  --prism-fg: #0f1722;
+  --prism-fg-secondary: #2d394b;
+  --prism-muted: #4b586b;
+
+  --prism-border: rgba(15, 23, 42, 0.14);
+  --prism-border-strong: rgba(15, 118, 110, 0.36);
+  --prism-specular: rgba(255, 255, 255, 0.96);
+  --prism-specular-soft: rgba(255, 255, 255, 0.56);
+  --prism-specular-tint: rgba(45, 212, 191, 0.22);
+  --prism-inner-shadow: rgba(15, 23, 42, 0.12);
+
+  --prism-accent: #0f766e;
+  --prism-accent-hover: #115e59;
+  --prism-accent-fg: #ffffff;
+  --prism-accent-soft: rgba(15, 118, 110, 0.12);
+  --prism-accent-glow: rgba(15, 118, 110, 0.26);
+  --prism-ring: rgba(15, 118, 110, 0.55);
+
+  --prism-blur: 14px;
+  --prism-saturate: 125%;
+  --prism-brightness: 1.02;
+  --prism-noise-opacity: 0.06;
+  --prism-brush-opacity: 0.72;
+  --prism-chromatic-opacity: 0.10;
+
+  --prism-shadow-sm:
+    0 2px 6px -1px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+  --prism-shadow-md:
+    0 12px 28px -8px rgba(15, 23, 42, 0.16),
+    0 2px 6px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.11);
+  --prism-shadow-lg:
+    0 24px 52px -12px rgba(15, 23, 42, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+[data-prism-theme="anodized"][data-prism-mode="dark"] {
+  --prism-bg: #0c0e12;
+  --prism-bg-ambient:
+    radial-gradient(640px circle at 16% 12%, rgba(45, 212, 191, 0.12), transparent 52%),
+    radial-gradient(560px circle at 84% 84%, rgba(148, 163, 184, 0.10), transparent 52%),
+    linear-gradient(160deg, #12151b 0%, #090b0f 100%);
+  --prism-surface: linear-gradient(155deg, rgba(31, 35, 43, 0.94) 0%, rgba(22, 26, 32, 0.94) 56%, rgba(17, 20, 26, 0.96) 100%);
+  --prism-surface-elevated: linear-gradient(155deg, #272c36 0%, #1a1e26 100%);
+  --prism-surface-subtle: rgba(20, 23, 29, 0.88);
+  --prism-surface-inset: rgba(5, 7, 10, 0.62);
+  --prism-surface-solid: #1a1e26;
+
+  --prism-fg: #f1f5f9;
+  --prism-fg-secondary: #cbd5e1;
+  --prism-muted: #94a3b8;
+
+  --prism-border: rgba(226, 232, 240, 0.12);
+  --prism-border-strong: rgba(45, 212, 191, 0.42);
+  --prism-specular: rgba(241, 245, 249, 0.30);
+  --prism-specular-soft: rgba(241, 245, 249, 0.14);
+  --prism-specular-tint: rgba(45, 212, 191, 0.20);
+  --prism-inner-shadow: rgba(0, 0, 0, 0.56);
+
+  --prism-accent: #2dd4bf;
+  --prism-accent-hover: #5eead4;
+  --prism-accent-fg: #041917;
+  --prism-accent-soft: rgba(45, 212, 191, 0.16);
+  --prism-accent-glow: rgba(45, 212, 191, 0.30);
+  --prism-ring: rgba(45, 212, 191, 0.65);
+
+  --prism-success: #34d399;
+  --prism-success-soft: rgba(52, 211, 153, 0.16);
+  --prism-warning: #fbbf24;
+  --prism-warning-soft: rgba(251, 191, 36, 0.16);
+  --prism-danger: #f87171;
+  --prism-danger-soft: rgba(248, 113, 113, 0.16);
+  --prism-info: #38bdf8;
+  --prism-info-soft: rgba(56, 189, 248, 0.16);
+
+  --prism-blur: 14px;
+  --prism-saturate: 130%;
+  --prism-brightness: 1.04;
+  --prism-noise-opacity: 0.08;
+  --prism-brush-opacity: 0.85;
+  --prism-chromatic-opacity: 0.12;
+
+  --prism-shadow-sm:
+    0 3px 10px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(241, 245, 249, 0.16);
+  --prism-shadow-md:
+    0 16px 38px -8px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(241, 245, 249, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.52);
+  --prism-shadow-lg:
+    0 28px 64px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1.5px 0 rgba(241, 245, 249, 0.22);
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "Floating optical popover panel built on @base-ui/react/popover.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/Popover.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"popover\"\n * type=\"ui\"\n * title=\"Popover\"\n * description=\"Floating optical popover panel built on @base-ui/react/popover.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Popover as BasePopover } from \"@base-ui/react/popover\";\nimport { cn } from \"../lib/cn\";\n\nexport interface PopoverProps {\n  trigger: React.ReactNode;\n  children: React.ReactNode;\n  align?: \"start\" | \"center\" | \"end\";\n  sideOffset?: number;\n  className?: string;\n}\n\nexport function Popover({\n  trigger,\n  children,\n  align = \"center\",\n  sideOffset = 8,\n  className,\n}: PopoverProps) {\n  return (\n    <BasePopover.Root>\n      <BasePopover.Trigger render={<span className=\"inline-flex\">{trigger}</span>} />\n      <BasePopover.Portal>\n        <BasePopover.Positioner align={align} sideOffset={sideOffset} className=\"z-50\">\n          <BasePopover.Popup\n            className={cn(\n              \"prism-surface-elevated prism-specular-card w-72 rounded-[var(--prism-radius-lg)] p-4 text-sm text-[var(--prism-fg)] outline-none\",\n              className,\n            )}\n          >\n            {children}\n          </BasePopover.Popup>\n        </BasePopover.Positioner>\n      </BasePopover.Portal>\n    </BasePopover.Root>\n  );\n}\n"
+    }
+  ]
+}

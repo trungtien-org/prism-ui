@@ -1,0 +1,110 @@
+/* Theme 5: Obsidian — Linear / Raycast / Vercel Precision Smoked Glass */
+
+[data-prism-theme="obsidian"][data-prism-mode="light"],
+[data-prism-theme="obsidian"]:not([data-prism-mode="dark"]) {
+  --prism-bg: #f5f6f9;
+  --prism-bg-ambient:
+    radial-gradient(620px circle at 18% 8%, rgba(124, 58, 237, 0.10), transparent 52%),
+    radial-gradient(540px circle at 86% 84%, rgba(15, 23, 42, 0.05), transparent 52%);
+  --prism-surface: rgba(255, 255, 255, 0.90);
+  --prism-surface-elevated: #ffffff;
+  --prism-surface-subtle: rgba(248, 249, 252, 0.85);
+  --prism-surface-inset: rgba(9, 13, 22, 0.048);
+  --prism-surface-solid: #ffffff;
+
+  --prism-fg: #090d16;
+  --prism-fg-secondary: #30384a;
+  --prism-muted: #555f75;
+
+  --prism-border: rgba(9, 13, 22, 0.11);
+  --prism-border-strong: rgba(109, 40, 217, 0.34);
+  --prism-specular: rgba(255, 255, 255, 0.98);
+  --prism-specular-soft: rgba(124, 58, 237, 0.10);
+  --prism-specular-tint: rgba(139, 92, 246, 0.18);
+  --prism-inner-shadow: rgba(9, 13, 22, 0.07);
+
+  --prism-accent: #6d28d9;
+  --prism-accent-hover: #5b21b6;
+  --prism-accent-fg: #ffffff;
+  --prism-accent-soft: rgba(109, 40, 217, 0.10);
+  --prism-accent-glow: rgba(109, 40, 217, 0.24);
+  --prism-ring: rgba(109, 40, 217, 0.55);
+
+  --prism-blur: 18px;
+  --prism-saturate: 140%;
+  --prism-brightness: 1;
+  --prism-noise-opacity: 0;
+  --prism-brush-opacity: 0;
+  --prism-chromatic-opacity: 0.22;
+
+  --prism-shadow-sm:
+    0 1px 3px rgba(9, 13, 22, 0.08),
+    0 1px 2px rgba(9, 13, 22, 0.04);
+  --prism-shadow-md:
+    0 10px 30px -10px rgba(9, 13, 22, 0.12),
+    0 2px 6px rgba(9, 13, 22, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --prism-shadow-lg:
+    0 24px 56px -14px rgba(9, 13, 22, 0.18),
+    0 4px 12px rgba(9, 13, 22, 0.08);
+}
+
+[data-prism-theme="obsidian"][data-prism-mode="dark"] {
+  --prism-bg: #07080c;
+  --prism-bg-ambient:
+    radial-gradient(640px circle at 22% 8%, rgba(139, 92, 246, 0.16), transparent 48%),
+    radial-gradient(560px circle at 82% 18%, rgba(236, 72, 153, 0.09), transparent 48%),
+    radial-gradient(540px circle at 50% 94%, rgba(56, 189, 248, 0.08), transparent 52%);
+  --prism-surface: rgba(14, 16, 23, 0.86);
+  --prism-surface-elevated: rgba(20, 23, 33, 0.92);
+  --prism-surface-subtle: rgba(11, 13, 19, 0.72);
+  --prism-surface-inset: rgba(4, 5, 8, 0.72);
+  --prism-surface-solid: #10121b;
+
+  --prism-fg: #f5f7fb;
+  --prism-fg-secondary: #cfd5e3;
+  --prism-muted: #919ab0;
+
+  --prism-border: rgba(255, 255, 255, 0.09);
+  --prism-border-strong: rgba(167, 139, 250, 0.42);
+  --prism-specular: rgba(255, 255, 255, 0.22);
+  --prism-specular-soft: rgba(167, 139, 250, 0.12);
+  --prism-specular-tint: rgba(167, 139, 250, 0.24);
+  --prism-inner-shadow: rgba(0, 0, 0, 0.58);
+
+  --prism-accent: #a78bfa;
+  --prism-accent-hover: #c4b5fd;
+  --prism-accent-fg: #0c0618;
+  --prism-accent-soft: rgba(167, 139, 250, 0.16);
+  --prism-accent-glow: rgba(167, 139, 250, 0.34);
+  --prism-ring: rgba(167, 139, 250, 0.65);
+
+  --prism-success: #34d399;
+  --prism-success-soft: rgba(52, 211, 153, 0.16);
+  --prism-warning: #fbbf24;
+  --prism-warning-soft: rgba(251, 191, 36, 0.16);
+  --prism-danger: #fb7185;
+  --prism-danger-soft: rgba(251, 113, 133, 0.16);
+  --prism-info: #60a5fa;
+  --prism-info-soft: rgba(96, 165, 250, 0.16);
+
+  --prism-blur: 20px;
+  --prism-saturate: 165%;
+  --prism-brightness: 1.03;
+  --prism-noise-opacity: 0;
+  --prism-brush-opacity: 0;
+  --prism-chromatic-opacity: 0.34;
+
+  --prism-shadow-sm:
+    0 2px 10px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --prism-shadow-md:
+    0 20px 44px -14px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.52);
+  --prism-shadow-lg:
+    0 32px 72px -14px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(0, 0, 0, 0.60),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}

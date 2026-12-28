@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Precision hairline specular divider built on @base-ui/react/separator.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/Separator.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"separator\"\n * type=\"ui\"\n * title=\"Separator\"\n * description=\"Precision hairline specular divider built on @base-ui/react/separator.\"\n * dependencies=\"@base-ui/react\"\n */\nimport { Separator as BaseSeparator } from \"@base-ui/react/separator\";\nimport { cn } from \"../lib/cn\";\n\nexport interface SeparatorProps {\n  orientation?: \"horizontal\" | \"vertical\";\n  className?: string;\n}\n\nexport function Separator({\n  orientation = \"horizontal\",\n  className,\n}: SeparatorProps) {\n  return (\n    <BaseSeparator\n      orientation={orientation}\n      className={cn(\n        \"shrink-0 bg-[var(--prism-border)]\",\n        orientation === \"horizontal\" ? \"h-px w-full\" : \"w-px self-stretch\",\n        className,\n      )}\n    />\n  );\n}\n"
+    }
+  ]
+}

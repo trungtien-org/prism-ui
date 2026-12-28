@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Prism UI — Core Design Tokens & Optical Primitives
+   Optical Glass, Pointer-Reactive Lighting & Tactile Architectural Materials
+   ========================================================================== */
+
+:root,
+[data-prism-theme] {
+  /* Typography — Diacritic-safe EN/VI modern geometric pairing */
+  --prism-font-display: "Plus Jakarta Sans", "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+  --prism-font-body: "Be Vietnam Pro", "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --prism-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Dynamic Light Rig coordinates (updated by <PrismProvider> / <LightRig>) */
+  --prism-light-x: 50%;
+  --prism-light-y: 22%;
+  --prism-light-angle: 135deg;
+  --prism-light-intensity: 0.78;
+  --prism-refraction-scale: 12;
+
+  /* Radii & Motion Physics */
+  --prism-radius-xs: 8px;
+  --prism-radius-sm: 12px;
+  --prism-radius-md: 18px;
+  --prism-radius-lg: 24px;
+  --prism-radius-xl: 32px;
+  --prism-radius-full: 9999px;
+
+  --prism-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --prism-ease-tactile: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --prism-duration-fast: 150ms;
+  --prism-duration-base: 240ms;
+  --prism-duration-slow: 420ms;
+
+  /* Semantic Defaults (overridden by active material theme) */
+  --prism-bg: #eaf1fb;
+  --prism-bg-ambient: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.24), transparent 46%),
+    radial-gradient(circle at 84% 18%, rgba(99, 102, 241, 0.18), transparent 44%),
+    radial-gradient(circle at 52% 92%, rgba(236, 72, 153, 0.12), transparent 48%);
+  --prism-surface: rgba(255, 255, 255, 0.74);
+  --prism-surface-elevated: rgba(255, 255, 255, 0.86);
+  --prism-surface-subtle: rgba(255, 255, 255, 0.52);
+  --prism-surface-inset: rgba(15, 23, 42, 0.055);
+  --prism-surface-solid: #ffffff;
+
+  --prism-fg: #0b1221;
+  --prism-fg-secondary: #334155;
+  --prism-muted: #526075;
+
+  --prism-border: rgba(15, 23, 42, 0.12);
+  --prism-border-strong: rgba(15, 23, 42, 0.22);
+  --prism-specular: rgba(255, 255, 255, 0.88);
+  --prism-specular-soft: rgba(255, 255, 255, 0.42);
+  --prism-specular-tint: rgba(125, 211, 252, 0.32);
+  --prism-inner-shadow: rgba(15, 23, 42, 0.08);
+
+  --prism-accent: #2563eb;
+  --prism-accent-hover: #1d4ed8;
+  --prism-accent-fg: #ffffff;
+  --prism-accent-soft: rgba(37, 99, 235, 0.12);
+  --prism-accent-glow: rgba(37, 99, 235, 0.28);
+
+  --prism-success: #0f766e;
+  --prism-success-soft: rgba(15, 118, 110, 0.13);
+  --prism-warning: #b45309;
+  --prism-warning-soft: rgba(180, 83, 9, 0.14);
+  --prism-danger: #dc2626;
+  --prism-danger-soft: rgba(220, 38, 38, 0.13);
+  --prism-info: #0284c7;
+  --prism-info-soft: rgba(2, 132, 199, 0.13);
+
+  --prism-blur: 22px;
+  --prism-saturate: 185%;
+  --prism-brightness: 1.03;
+
+  --prism-shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 var(--prism-specular);
+  --prism-shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.14),
+    0 4px 12px -2px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 var(--prism-specular),
+    inset 0 -1px 0 var(--prism-inner-shadow);
+  --prism-shadow-lg: 0 24px 56px -14px rgba(15, 23, 42, 0.20),
+    0 8px 20px -4px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 var(--prism-specular),
+    inset 0 -1px 0 var(--prism-inner-shadow);
+
+  --prism-ring: rgba(37, 99, 235, 0.55);
+  --prism-noise-opacity: 0;
+  --prism-brush-opacity: 0;
+  --prism-chromatic-opacity: 0.45;
+}
+
+/* ==========================================================================
+   Core Architectural Surface Primitives
+   ========================================================================== */
+
+.prism-canvas {
+  background-color: var(--prism-bg);
+  background-image: var(--prism-bg-ambient);
+  color: var(--prism-fg);
+  font-family: var(--prism-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.prism-display {
+  font-family: var(--prism-font-display);
+  letter-spacing: -0.024em;
+  line-height: 1.22;
+}
+
+.prism-mono {
+  font-family: var(--prism-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Base material surface — reacts cleanly to theme & light rig */
+.prism-surface {
+  position: relative;
+  background: var(--prism-surface);
+  color: var(--prism-fg);
+  border: 1px solid var(--prism-border);
+  box-shadow: var(--prism-shadow-md);
+  backdrop-filter: blur(var(--prism-blur)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
+  -webkit-backdrop-filter: blur(var(--prism-blur)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
+  transition:
+    background-color var(--prism-duration-base) var(--prism-ease-spring),
+    border-color var(--prism-duration-base) var(--prism-ease-spring),
+    box-shadow var(--prism-duration-base) var(--prism-ease-spring),
+    transform var(--prism-duration-fast) var(--prism-ease-spring);
+}
+
+.prism-surface-elevated {
+  position: relative;
+  background: var(--prism-surface-elevated);
+  color: var(--prism-fg);
+  border: 1px solid var(--prism-border-strong);
+  box-shadow: var(--prism-shadow-lg);
+  backdrop-filter: blur(calc(var(--prism-blur) + 4px)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
+  -webkit-backdrop-filter: blur(calc(var(--prism-blur) + 4px)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
+}
+
+.prism-inset {
+  background: var(--prism-surface-inset);
+  border: 1px solid var(--prism-border);
+  box-shadow:
+    inset 0 1px 2px var(--prism-inner-shadow),
+    0 1px 0 var(--prism-specular-soft);
+}
+
+.prism-hairline {
+  border: 1px solid var(--prism-border);
+}
+
+/* Pointer-reactive specular sheen layer */
+.prism-specular-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.prism-specular-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(
+      420px circle at var(--prism-local-x, var(--prism-light-x)) var(--prism-local-y, var(--prism-light-y)),
+      var(--prism-specular-soft) 0%,
+      var(--prism-specular-tint) 24%,
+      transparent 68%
+    );
+  opacity: calc(var(--prism-light-intensity, 0.78) * 0.72);
+  transition: opacity var(--prism-duration-base) var(--prism-ease-spring);
+}
+
+/* Chamfered specular perimeter highlight */
+.prism-specular-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    var(--prism-light-angle, 135deg),
+    var(--prism-specular) 0%,
+    var(--prism-specular-tint) 34%,
+    transparent 62%,
+    var(--prism-specular-soft) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.85;
+}
+
+.prism-specular-card > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Interactive tactile press physics */
+.prism-interactive {
+  transition:
+    transform var(--prism-duration-fast) var(--prism-ease-spring),
+    box-shadow var(--prism-duration-fast) var(--prism-ease-spring),
+    background-color var(--prism-duration-fast) var(--prism-ease-spring),
+    border-color var(--prism-duration-fast) var(--prism-ease-spring);
+}
+
+.prism-interactive:hover:not(:disabled) {
+  border-color: var(--prism-border-strong);
+  transform: translateY(-1px);
+}
+
+.prism-interactive:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.prism-focus-ring:focus-visible {
+  outline: 2px solid var(--prism-ring);
+  outline-offset: 2px;
+}
+
+/* Optional SVG Optical Refraction layer (only applied when refraction != off) */
+[data-prism-refraction="vivid"] .prism-refract-lens {
+  filter: url(#prism-optical-refract-vivid);
+}
+
+[data-prism-refraction="subtle"] .prism-refract-lens {
+  filter: url(#prism-optical-refract-subtle);
+}
+
+/* Tactile Acrylic Micro-Noise Overlay */
+.prism-noise-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--prism-noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Anisotropic CNC brushed aluminum grain overlay */
+.prism-brush-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--prism-brush-opacity);
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(255, 255, 255, 0.06) 2px,
+      rgba(255, 255, 255, 0.06) 3px
+    ),
+    conic-gradient(
+      from var(--prism-light-angle, 135deg) at var(--prism-local-x, var(--prism-light-x)) var(--prism-local-y, var(--prism-light-y)),
+      transparent 0deg,
+      rgba(255, 255, 255, 0.22) 38deg,
+      transparent 84deg,
+      rgba(255, 255, 255, 0.14) 170deg,
+      transparent 230deg,
+      rgba(255, 255, 255, 0.20) 310deg,
+      transparent 360deg
+    );
+  mix-blend-mode: overlay;
+}
+
+/* Chromatic dispersion caustic shimmer for liquid-glass */
+.prism-chromatic-rim {
+  position: relative;
+}
+
+.prism-chromatic-rim::before {
+  box-shadow:
+    inset 1px 1px 0 rgba(125, 211, 252, calc(var(--prism-chromatic-opacity) * 0.65)),
+    inset -1px -1px 0 rgba(244, 114, 182, calc(var(--prism-chromatic-opacity) * 0.45));
+}
+
+/* Keyframes for FloatingCommandOrb & Ambient animations */
+@keyframes prism-orb-breathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.045) rotate(12deg);
+  }
+}
+
+@keyframes prism-orb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes prism-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.prism-animate-breathe {
+  animation: prism-orb-breathe 4.4s ease-in-out infinite;
+}
+
+.prism-animate-spin-slow {
+  animation: prism-orb-spin 10s linear infinite;
+}
+
+.prism-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--prism-surface-inset) 25%,
+    var(--prism-specular-soft) 50%,
+    var(--prism-surface-inset) 75%
+  );
+  background-size: 200% 100%;
+  animation: prism-shimmer 1.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Accessibility Guardrails: Reduced Transparency & Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-transparency: reduce) {
+  .prism-surface,
+  .prism-surface-elevated {
+    background: var(--prism-surface-solid) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@supports not (backdrop-filter: blur(12px)) {
+  .prism-surface,
+  .prism-surface-elevated {
+    background: var(--prism-surface-solid);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-interactive,
+  .prism-surface,
+  .prism-animate-breathe,
+  .prism-animate-spin-slow,
+  .prism-skeleton-shimmer {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-prism-reduced-motion="true"] .prism-animate-breathe,
+[data-prism-reduced-motion="true"] .prism-animate-spin-slow,
+[data-prism-reduced-motion="true"] .prism-skeleton-shimmer {
+  animation: none !important;
+}
