@@ -1,7 +1,11 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "prism-ui": ["../../packages/ui/src/index.ts"],
+      "prism-ui/icons": ["../../packages/ui/src/icons/index.ts"]
+    }
   },
   "include": ["src", "vite.config.ts"]
 }

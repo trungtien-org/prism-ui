@@ -25,13 +25,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Build UI and CLI packages
+        run: npm run build --workspace=packages/ui && npm run build --workspace=packages/cli
+
       - name: Typecheck
         run: npm run typecheck
 
       - name: Test
         run: npm test
 
-      - name: Build workspaces
+      - name: Build full workspaces
         run: npm run build
 
       - name: Rebuild registry
