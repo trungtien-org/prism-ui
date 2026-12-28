@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card",
+  "type": "registry:ui",
+  "title": "HoverCard",
+  "description": "Floating specular optical preview card revealed smoothly on pointer hover or keyboard focus.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/HoverCard.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"hover-card\"\n * type=\"ui\"\n * title=\"HoverCard\"\n * description=\"Floating specular optical preview card revealed smoothly on pointer hover or keyboard focus.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface HoverCardProps {\n  trigger: React.ReactNode;\n  children: React.ReactNode;\n  align?: \"start\" | \"center\" | \"end\";\n  openDelayMs?: number;\n  closeDelayMs?: number;\n  className?: string;\n}\n\nexport function HoverCard({\n  trigger,\n  children,\n  align = \"center\",\n  openDelayMs = 140,\n  closeDelayMs = 180,\n  className,\n}: HoverCardProps) {\n  const [open, setOpen] = React.useState(false);\n  const timerRef = React.useRef<number | null>(null);\n\n  const schedule = (next: boolean, delay: number) => {\n    if (timerRef.current !== null) window.clearTimeout(timerRef.current);\n    timerRef.current = window.setTimeout(() => setOpen(next), delay);\n  };\n\n  React.useEffect(() => {\n    return () => {\n      if (timerRef.current !== null) window.clearTimeout(timerRef.current);\n    };\n  }, []);\n\n  const alignClass =\n    align === \"start\"\n      ? \"left-0\"\n      : align === \"end\"\n        ? \"right-0\"\n        : \"left-1/2 -translate-x-1/2\";\n\n  return (\n    <span\n      className=\"relative inline-flex\"\n      onMouseEnter={() => schedule(true, openDelayMs)}\n      onMouseLeave={() => schedule(false, closeDelayMs)}\n      onFocus={() => schedule(true, 40)}\n      onBlur={() => schedule(false, closeDelayMs)}\n    >\n      <span className=\"inline-flex cursor-pointer\">{trigger}</span>\n      {open ? (\n        <div\n          role=\"dialog\"\n          className={cn(\n            \"prism-surface-elevated prism-specular-card absolute top-full z-40 mt-2.5 w-72 rounded-[var(--prism-radius-lg)] p-4 text-left text-sm shadow-[var(--prism-shadow-lg)]\",\n            alignClass,\n            className,\n          )}\n        >\n          {children}\n        </div>\n      ) : null}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

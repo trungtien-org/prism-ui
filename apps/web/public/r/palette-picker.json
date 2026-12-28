@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "palette-picker",
+  "type": "registry:block",
+  "title": "PalettePicker",
+  "description": "Optical lighting and surface tint configurator allowing live switching across all 5 Prism architectural materials, mode toggle, and specular presets.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-icons",
+    "prism-provider",
+    "slider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/blocks/PalettePicker.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"palette-picker\"\n * type=\"block\"\n * title=\"PalettePicker\"\n * description=\"Optical lighting and surface tint configurator allowing live switching across all 5 Prism architectural materials, mode toggle, and specular presets.\"\n */\nimport * as React from \"react\";\nimport { SparklesIcon } from \"../icons/PrismIcon\";\nimport { cn } from \"../lib/cn\";\nimport { PRISM_THEMES, type PrismTheme } from \"../lib/types\";\nimport { usePrism } from \"../provider/PrismProvider\";\nimport { Slider } from \"../components/Slider\";\n\nexport interface PalettePickerProps {\n  onApply?: (theme: PrismTheme) => void;\n  className?: string;\n}\n\nexport function PalettePicker({ onApply, className }: PalettePickerProps) {\n  const { theme, setTheme, mode, toggleMode, playSound } = usePrism();\n  const [sheen, setSheen] = React.useState(82);\n\n  return (\n    <div\n      className={cn(\n        \"prism-surface prism-specular-card flex flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5\",\n        className,\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex items-center gap-2\">\n          <SparklesIcon size={16} className=\"text-[var(--prism-accent)]\" />\n          <h3 className=\"prism-display text-sm font-semibold text-[var(--prism-fg)]\">\n            Surface & Light Palette\n          </h3>\n        </div>\n        <button\n          type=\"button\"\n          onClick={() => {\n            playSound(\"toggle\");\n            toggleMode();\n          }}\n          className=\"prism-inset prism-mono cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold text-[var(--prism-fg)] uppercase\"\n        >\n          {mode}\n        </button>\n      </div>\n\n      <div className=\"grid grid-cols-5 gap-2\">\n        {PRISM_THEMES.map((mat) => {\n          const active = theme === mat.id;\n          const swatch = mode === \"dark\" ? mat.accentDark : mat.accentLight;\n          return (\n            <button\n              key={mat.id}\n              type=\"button\"\n              aria-pressed={active}\n              onClick={() => {\n                playSound(mat.id === \"ceramic\" ? \"ceramic\" : \"glass\");\n                setTheme(mat.id);\n                onApply?.(mat.id);\n              }}\n              className={cn(\n                \"prism-inset flex cursor-pointer flex-col items-center gap-2 rounded-2xl p-2.5 text-center transition-all\",\n                active\n                  ? \"border-[var(--prism-accent)] bg-[var(--prism-accent-soft)]\"\n                  : \"hover:border-[var(--prism-border-strong)]\",\n              )}\n            >\n              <span\n                className=\"h-7 w-7 rounded-full border border-white/40 shadow-sm\"\n                style={{ background: swatch }}\n              />\n              <span className=\"w-full truncate text-[10px] font-semibold text-[var(--prism-fg)]\">\n                {mat.name}\n              </span>\n            </button>\n          );\n        })}\n      </div>\n\n      <Slider\n        label=\"Specular Rim Sheen\"\n        value={sheen}\n        onValueChange={setSheen}\n        valueSuffix=\"%\"\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

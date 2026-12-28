@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "type": "registry:ui",
+  "title": "InputGroup",
+  "description": "Unified recessed optical input frame combining leading prefixes, icons, trailing units, and embedded action buttons.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/InputGroup.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"input-group\"\n * type=\"ui\"\n * title=\"InputGroup\"\n * description=\"Unified recessed optical input frame combining leading prefixes, icons, trailing units, and embedded action buttons.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface InputGroupProps\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"prefix\"> {\n  prefix?: React.ReactNode;\n  suffix?: React.ReactNode;\n  action?: React.ReactNode;\n  containerClassName?: string;\n}\n\nexport const InputGroup = React.forwardRef<HTMLInputElement, InputGroupProps>(\n  ({ prefix, suffix, action, containerClassName, className, ...props }, ref) => {\n    return (\n      <div\n        className={cn(\n          \"prism-inset flex h-10 w-full items-stretch overflow-hidden rounded-[var(--prism-radius-sm)] transition-colors focus-within:border-[var(--prism-accent)] focus-within:ring-2 focus-within:ring-[var(--prism-ring)]/30\",\n          containerClassName,\n        )}\n      >\n        {prefix ? (\n          <span className=\"prism-mono flex shrink-0 items-center border-r border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-3 text-xs font-medium text-[var(--prism-muted)] select-none\">\n            {prefix}\n          </span>\n        ) : null}\n        <input\n          ref={ref}\n          className={cn(\n            \"h-full w-full min-w-0 bg-transparent px-3 text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none\",\n            className,\n          )}\n          {...props}\n        />\n        {suffix ? (\n          <span className=\"prism-mono flex shrink-0 items-center border-l border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-3 text-xs font-medium text-[var(--prism-muted)] select-none\">\n            {suffix}\n          </span>\n        ) : null}\n        {action ? (\n          <div className=\"flex shrink-0 items-center border-l border-[var(--prism-border)] p-1\">\n            {action}\n          </div>\n        ) : null}\n      </div>\n    );\n  },\n);\nInputGroup.displayName = \"InputGroup\";\n"
+    }
+  ]
+}

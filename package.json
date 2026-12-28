@@ -13,9 +13,10 @@
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
     "typecheck": "npm run typecheck --workspace=packages/ui && npm run typecheck --workspace=packages/cli && npm run typecheck --workspace=apps/web",
-    "test": "npm run test --workspace=packages/ui && npm run test --workspace=packages/cli",
+    "test": "npm run test --workspace=packages/ui && npm run test --workspace=packages/cli && npm run verify:showcase",
+    "verify:showcase": "node scripts/verify-showcase-coverage.mjs",
     "build": "npm run build --workspace=packages/ui && npm run build --workspace=packages/cli && npm run build:registry && npm run build --workspace=apps/web",
-    "build:registry": "node scripts/build-registry.mjs"
+    "build:registry": "node scripts/build-registry.mjs && node scripts/verify-showcase-coverage.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

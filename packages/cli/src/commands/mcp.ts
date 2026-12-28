@@ -12,7 +12,7 @@ import {
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "prism-ui-mcp",
-  version: "1.0.0",
+  version: "2.0.0",
 };
 
 const BASE_ITEM_NAMES = new Set([
@@ -73,7 +73,7 @@ const OFFLINE_FALLBACK_ITEMS: RegistryIndexItem[] = [
     name: "prism-icons",
     type: "registry:ui",
     title: "Prism Geometric Icons",
-    description: "52 minimal geometric 1.65px-stroke SVG icons.",
+    description: "76 minimal geometric 1.65px-stroke SVG icons.",
   },
 ];
 

@@ -383,6 +383,177 @@ export const MenuIcon = createPrismIcon("MenuIcon", () => (
   </>
 ));
 
+export const CalendarIcon = createPrismIcon("CalendarIcon", () => (
+  <>
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+    <line x1="8" y1="3" x2="8" y2="6.5" />
+    <line x1="16" y1="3" x2="16" y2="6.5" />
+    <line x1="3.5" y1="9.5" x2="20.5" y2="9.5" />
+  </>
+));
+
+export const ClockIcon = createPrismIcon("ClockIcon", () => (
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <polyline points="12 7 12 12 15.5 14" />
+  </>
+));
+
+export const FolderIcon = createPrismIcon("FolderIcon", () => (
+  <path d="M3.5 6.5a2 2 0 0 1 2-2h4.2l2 2.4h6.8a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V6.5Z" />
+));
+
+export const UploadIcon = createPrismIcon("UploadIcon", () => (
+  <>
+    <path d="M12 16V4.5" />
+    <polyline points="7.5 9 12 4.5 16.5 9" />
+    <path d="M4 16.5v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+  </>
+));
+
+export const DownloadIcon = createPrismIcon("DownloadIcon", () => (
+  <>
+    <path d="M12 4.5V16" />
+    <polyline points="7.5 11.5 12 16 16.5 11.5" />
+    <path d="M4 16.5v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+  </>
+));
+
+export const TrashIcon = createPrismIcon("TrashIcon", () => (
+  <>
+    <path d="M4.5 7h15" />
+    <path d="M9 7V4.8a1.3 1.3 0 0 1 1.3-1.3h3.4A1.3 1.3 0 0 1 15 4.8V7" />
+    <path d="M6.5 7l.9 12a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8l.9-12" />
+  </>
+));
+
+export const RefreshIcon = createPrismIcon("RefreshIcon", () => (
+  <>
+    <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+    <polyline points="20 4.5 20 9 15.5 9" />
+  </>
+));
+
+export const StarIcon = createPrismIcon("StarIcon", () => (
+  <polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3" />
+));
+
+export const HeartIcon = createPrismIcon("HeartIcon", () => (
+  <path d="M12 20.2s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.5-7.5 10.2-7.5 10.2Z" />
+));
+
+export const EyeOffIcon = createPrismIcon("EyeOffIcon", () => (
+  <>
+    <path d="M3 3l18 18" />
+    <path d="M10.6 10.6a2.5 2.5 0 0 0 3.3 3.3" />
+    <path d="M6.4 6.7C4 8.3 2.5 12 2.5 12s3.5 6 9.5 6c1.9 0 3.6-.5 5-1.3" />
+    <path d="M9.8 6.2A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a14.4 14.4 0 0 1-2.4 3.1" />
+  </>
+));
+
+export const KeyIcon = createPrismIcon("KeyIcon", () => (
+  <>
+    <circle cx="8" cy="15" r="4" />
+    <path d="M11 12l8.5-8.5" />
+    <path d="M16.5 6.5l2.5 2.5" />
+    <path d="M14 9l2 2" />
+  </>
+));
+
+export const FilterIcon = createPrismIcon("FilterIcon", () => (
+  <polygon points="3.5 5 20.5 5 14 12.6 14 18.5 10 20 10 12.6 3.5 5" />
+));
+
+export const SortIcon = createPrismIcon("SortIcon", () => (
+  <>
+    <polyline points="8 7 12 3 16 7" />
+    <polyline points="8 17 12 21 16 17" />
+    <line x1="12" y1="3" x2="12" y2="21" />
+  </>
+));
+
+export const GripIcon = createPrismIcon("GripIcon", () => (
+  <>
+    <circle cx="9.5" cy="7" r="1" fill="currentColor" />
+    <circle cx="14.5" cy="7" r="1" fill="currentColor" />
+    <circle cx="9.5" cy="12" r="1" fill="currentColor" />
+    <circle cx="14.5" cy="12" r="1" fill="currentColor" />
+    <circle cx="9.5" cy="17" r="1" fill="currentColor" />
+    <circle cx="14.5" cy="17" r="1" fill="currentColor" />
+  </>
+));
+
+export const ExternalLinkIcon = createPrismIcon("ExternalLinkIcon", () => (
+  <>
+    <path d="M14.5 4.5h5v5" />
+    <path d="M19.5 4.5L11 13" />
+    <path d="M18.5 13.5v4a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h4" />
+  </>
+));
+
+export const MessageIcon = createPrismIcon("MessageIcon", () => (
+  <path d="M4.5 6.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H7a2.5 2.5 0 0 1-2.5-2.5v-7Z" />
+));
+
+export const HashIcon = createPrismIcon("HashIcon", () => (
+  <>
+    <line x1="5" y1="9" x2="19" y2="9" />
+    <line x1="5" y1="15" x2="19" y2="15" />
+    <line x1="10" y1="4" x2="8" y2="20" />
+    <line x1="16" y1="4" x2="14" y2="20" />
+  </>
+));
+
+export const ActivityIcon = createPrismIcon("ActivityIcon", () => (
+  <polyline points="3 12 7 12 9.5 5 14.5 19 17 12 21 12" />
+));
+
+export const BarChartIcon = createPrismIcon("BarChartIcon", () => (
+  <>
+    <line x1="6" y1="19" x2="6" y2="11" />
+    <line x1="12" y1="19" x2="12" y2="5" />
+    <line x1="18" y1="19" x2="18" y2="9" />
+    <line x1="3.5" y1="19" x2="20.5" y2="19" />
+  </>
+));
+
+export const KanbanIcon = createPrismIcon("KanbanIcon", () => (
+  <>
+    <rect x="3.5" y="4" width="4.5" height="15" rx="1.2" />
+    <rect x="9.75" y="4" width="4.5" height="10" rx="1.2" />
+    <rect x="16" y="4" width="4.5" height="12.5" rx="1.2" />
+  </>
+));
+
+export const WifiIcon = createPrismIcon("WifiIcon", () => (
+  <>
+    <path d="M3.5 9.5a12.5 12.5 0 0 1 17 0" />
+    <path d="M6.8 13a8 8 0 0 1 10.4 0" />
+    <path d="M10.2 16.4a3 3 0 0 1 3.6 0" />
+    <circle cx="12" cy="19.2" r="0.8" fill="currentColor" />
+  </>
+));
+
+export const BluetoothIcon = createPrismIcon("BluetoothIcon", () => (
+  <polyline points="7 7.5 17 16.5 12 21 12 3 17 7.5 7 16.5" />
+));
+
+export const MaximizeIcon = createPrismIcon("MaximizeIcon", () => (
+  <>
+    <polyline points="15 4 20 4 20 9" />
+    <polyline points="9 20 4 20 4 15" />
+    <line x1="20" y1="4" x2="14" y2="10" />
+    <line x1="4" y1="20" x2="10" y2="14" />
+  </>
+));
+
+export const FileIcon = createPrismIcon("FileIcon", () => (
+  <>
+    <path d="M6 3.5h7.5L18.5 8.5v12a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 6 3.5Z" />
+    <polyline points="13.5 3.5 13.5 8.5 18.5 8.5" />
+  </>
+));
+
 export const PRISM_ICONS = {
   PrismLogoIcon,
   SunIcon,
@@ -436,6 +607,30 @@ export const PRISM_ICONS = {
   AlertCircleIcon,
   InfoIcon,
   MenuIcon,
+  CalendarIcon,
+  ClockIcon,
+  FolderIcon,
+  UploadIcon,
+  DownloadIcon,
+  TrashIcon,
+  RefreshIcon,
+  StarIcon,
+  HeartIcon,
+  EyeOffIcon,
+  KeyIcon,
+  FilterIcon,
+  SortIcon,
+  GripIcon,
+  ExternalLinkIcon,
+  MessageIcon,
+  HashIcon,
+  ActivityIcon,
+  BarChartIcon,
+  KanbanIcon,
+  WifiIcon,
+  BluetoothIcon,
+  MaximizeIcon,
+  FileIcon,
 } as const;
 
 export type PrismIconName = keyof typeof PRISM_ICONS;

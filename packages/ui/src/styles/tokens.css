@@ -91,9 +91,10 @@
 }
 
 /* ==========================================================================
-   Core Architectural Surface Primitives
+   Core Architectural Surface Primitives (Tailwind v4 @layer components)
    ========================================================================== */
 
+@layer components {
 .prism-canvas {
   background-color: var(--prism-bg);
   background-image: var(--prism-bg-ambient);
@@ -200,7 +201,7 @@
   opacity: 0.85;
 }
 
-.prism-specular-card > * {
+.prism-specular-card > :not(.absolute):not(.fixed) {
   position: relative;
   z-index: 3;
 }
@@ -285,6 +286,7 @@
   box-shadow:
     inset 1px 1px 0 rgba(125, 211, 252, calc(var(--prism-chromatic-opacity) * 0.65)),
     inset -1px -1px 0 rgba(244, 114, 182, calc(var(--prism-chromatic-opacity) * 0.45));
+}
 }
 
 /* Keyframes for FloatingCommandOrb & Ambient animations */

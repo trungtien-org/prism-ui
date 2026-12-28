@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-button",
+  "type": "registry:ui",
+  "title": "ActionButton",
+  "description": "Stateful optical button transitioning smoothly across idle, loading, success, and error states with specular feedback and acoustic cues.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-icons",
+    "prism-provider",
+    "button",
+    "spinner"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/ActionButton.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"action-button\"\n * type=\"ui\"\n * title=\"ActionButton\"\n * description=\"Stateful optical button transitioning smoothly across idle, loading, success, and error states with specular feedback and acoustic cues.\"\n */\nimport * as React from \"react\";\nimport { AlertCircleIcon, CheckIcon } from \"../icons/PrismIcon\";\nimport { cn } from \"../lib/cn\";\nimport { usePrism } from \"../provider/PrismProvider\";\nimport { Button, type ButtonProps } from \"./Button\";\nimport { Spinner } from \"./Spinner\";\n\nexport type ActionButtonStatus = \"idle\" | \"loading\" | \"success\" | \"error\";\n\nexport interface ActionButtonProps extends Omit<ButtonProps, \"onClick\"> {\n  /** Controlled status; omit to let onAction Promise drive the lifecycle automatically */\n  status?: ActionButtonStatus;\n  /** Async handler automatically transitioning idle -> loading -> success/error -> idle */\n  onAction?: () => void | Promise<void>;\n  onClick?: React.MouseEventHandler<HTMLButtonElement>;\n  loadingLabel?: string;\n  successLabel?: string;\n  errorLabel?: string;\n  resetDelayMs?: number;\n}\n\nexport function ActionButton({\n  status: controlledStatus,\n  onAction,\n  onClick,\n  loadingLabel = \"Processing...\",\n  successLabel = \"Completed\",\n  errorLabel = \"Failed\",\n  resetDelayMs = 1600,\n  variant = \"primary\",\n  children,\n  className,\n  disabled,\n  ...props\n}: ActionButtonProps) {\n  const { playSound } = usePrism();\n  const [internalStatus, setInternalStatus] = React.useState<ActionButtonStatus>(\"idle\");\n  const timerRef = React.useRef<number | null>(null);\n\n  React.useEffect(() => {\n    return () => {\n      if (timerRef.current !== null) window.clearTimeout(timerRef.current);\n    };\n  }, []);\n\n  const status = controlledStatus ?? internalStatus;\n\n  const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {\n    onClick?.(e);\n    if (!onAction || status === \"loading\") return;\n\n    if (timerRef.current !== null) window.clearTimeout(timerRef.current);\n    setInternalStatus(\"loading\");\n    playSound(\"tap\");\n\n    try {\n      await onAction();\n      setInternalStatus(\"success\");\n      playSound(\"confirm\");\n    } catch {\n      setInternalStatus(\"error\");\n      playSound(\"error\");\n    } finally {\n      timerRef.current = window.setTimeout(() => {\n        setInternalStatus(\"idle\");\n      }, resetDelayMs);\n    }\n  };\n\n  const resolvedVariant =\n    status === \"error\" ? \"danger\" : status === \"success\" ? \"glass\" : variant;\n\n  return (\n    <Button\n      variant={resolvedVariant}\n      soundCue={false}\n      disabled={disabled || status === \"loading\"}\n      aria-busy={status === \"loading\"}\n      onClick={handleClick}\n      className={cn(\n        \"min-w-32 transition-all\",\n        status === \"success\" &&\n          \"border-[var(--prism-success)] bg-[var(--prism-success-soft)] text-[var(--prism-success)]\",\n        className,\n      )}\n      {...props}\n    >\n      {status === \"loading\" ? (\n        <>\n          <Spinner size=\"xs\" />\n          <span>{loadingLabel}</span>\n        </>\n      ) : status === \"success\" ? (\n        <>\n          <CheckIcon size={15} />\n          <span>{successLabel}</span>\n        </>\n      ) : status === \"error\" ? (\n        <>\n          <AlertCircleIcon size={15} />\n          <span>{errorLabel}</span>\n        </>\n      ) : (\n        children\n      )}\n    </Button>\n  );\n}\n"
+    }
+  ]
+}

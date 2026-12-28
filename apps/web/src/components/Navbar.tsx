@@ -26,6 +26,7 @@ interface NavbarProps {
 const NAV_ORDER: readonly PageId[] = [
   "home",
   "components",
+  "blocks",
   "studios",
   "templates",
   "ecosystem",
@@ -63,7 +64,7 @@ export function Navbar({
               Prism UI
             </span>
             <span className="prism-mono text-[10px] text-[var(--prism-muted)]">
-              v1.0 · Optical
+              v2.0 · Optical
             </span>
           </span>
         </button>

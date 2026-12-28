@@ -1,20 +1,38 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import {
+  ActionButton,
+  AiAgentCard,
   AiPromptConsole,
+  AuthCard,
   Button,
+  Calendar,
   CeramicToggle,
+  Combobox,
   CommandPalette,
+  DataTable,
+  ExecutionTrace,
   FloatingCommandOrb,
+  FocusTimer,
+  GlassTerminal,
+  HoldButton,
+  KanbanBoard,
   LiquidProgressBar,
   MaterialSwatchLab,
+  NotificationCenter,
+  Optical404,
   OpticalCard,
+  OtpInput,
   PRISM_ICON_NAMES,
   PRISM_THEMES,
   PrismProvider,
+  ProjectChecklist,
   RefractionLens,
+  SecretField,
   SpatialDock,
   TactileDialControl,
+  TagInput,
+  ToggleGroup,
   computeAmbientLight,
   computeLightFromPointer,
   usePrism,
@@ -169,5 +187,75 @@ describe("Prism UI components & signature optical blocks", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Anodized/i }));
     expect(onTheme).toHaveBeenCalledWith("anodized");
+  });
+
+  it("renders v2 Base UI primitives (ActionButton, HoldButton, OtpInput, SecretField, TagInput, Calendar, Combobox, ToggleGroup)", () => {
+    const onTagChange = vi.fn();
+    render(
+      <PrismProvider target="self">
+        <ActionButton status="success" successLabel="Calibrated">
+          Sync
+        </ActionButton>
+        <HoldButton>Hold Deploy</HoldButton>
+        <OtpInput length={6} defaultValue="1234" />
+        <SecretField label="API Key" value="prism_live_1234567890abcdef" />
+        <TagInput defaultValue={["glass"]} onValueChange={onTagChange} />
+        <Calendar locale="en" />
+        <Combobox
+          options={[{ value: "ceramic", label: "Ceramic" }]}
+          defaultValue="ceramic"
+        />
+        <ToggleGroup
+          items={[
+            { value: "a", label: "Optics" },
+            { value: "b", label: "Ceramic" },
+          ]}
+        />
+      </PrismProvider>,
+    );
+
+    expect(screen.getByText("Calibrated")).toBeInTheDocument();
+    expect(screen.getByText("Hold Deploy")).toBeInTheDocument();
+    expect(screen.getByLabelText("Digit 1")).toHaveValue("1");
+
+    fireEvent.click(screen.getByLabelText("Reveal secret"));
+    expect(screen.getByText("prism_live_1234567890abcdef")).toBeInTheDocument();
+
+    const tagInput = screen.getByPlaceholderText(/Add tag/i);
+    fireEvent.change(tagInput, { target: { value: "obsidian" } });
+    fireEvent.keyDown(tagInput, { key: "Enter" });
+    expect(onTagChange).toHaveBeenCalledWith(["glass", "obsidian"]);
+  });
+
+  it("renders interactive v2 Optical Blocks (DataTable, KanbanBoard, GlassTerminal, FocusTimer, NotificationCenter, Optical404, AiAgentCard, ExecutionTrace, AuthCard, ProjectChecklist)", () => {
+    render(
+      <PrismProvider target="self">
+        <DataTable
+          title="Optics Table"
+          columns={[{ key: "name", header: "Name", sortable: true }]}
+          data={[{ id: "1", name: "Liquid Glass" }]}
+        />
+        <KanbanBoard />
+        <GlassTerminal />
+        <FocusTimer />
+        <NotificationCenter />
+        <Optical404 pathLabel="/missing/lens" />
+        <AiAgentCard />
+        <ExecutionTrace />
+        <AuthCard />
+        <ProjectChecklist />
+      </PrismProvider>,
+    );
+
+    expect(screen.getByText("Optics Table")).toBeInTheDocument();
+    expect(screen.getByText("Spatial Sprint Board")).toBeInTheDocument();
+    expect(screen.getByText("/missing/lens")).toBeInTheDocument();
+    expect(screen.getByText("Agent Execution Trace")).toBeInTheDocument();
+    expect(screen.getByText("Sign in to Prism Studio")).toBeInTheDocument();
+
+    const termInput = screen.getByPlaceholderText(/Type 'help'/i);
+    fireEvent.change(termInput, { target: { value: "status" } });
+    fireEvent.submit(termInput.closest("form")!);
+    expect(screen.getByText(/Material=liquid-glass/i)).toBeInTheDocument();
   });
 });

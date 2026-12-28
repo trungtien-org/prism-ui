@@ -74,7 +74,7 @@ npx @prism-ui/cli list
 npx @prism-ui/cli add prism-provider optical-card spatial-dock floating-command-orb
 ```
 
-Or install any of the **51 registry items** directly with the shadcn CLI:
+Or install any of the **101 registry items** directly with the shadcn CLI:
 ```bash
 npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json
 ```
@@ -111,11 +111,17 @@ Includes **4 executable audit/generator scripts** (`prism-optical-materials`, `p
 
 ---
 
-## Component & Block Inventory
+## Component & Block Inventory (101 Registry Items · 100% Live Showcase)
 
-- **33 Accessible Base Primitives (`@base-ui/react`):** `Button`, `IconButton`, `Badge`, `Card`, `Input`, `Textarea`, `Switch`, `CeramicToggle`, `Checkbox`, `RadioGroup`, `Slider`, `Select`, `Tabs`, `Dialog`, `Sheet`, `Popover`, `Tooltip`, `DropdownMenu`, `Accordion`, `Alert`, `Progress`, `LiquidProgressBar`, `Avatar`, `Separator`, `Skeleton`, `Breadcrumb`, `Pagination`, `Table`, `Toast`, `CommandPalette`, `Kbd`, `ScrollArea`, `StatMetric`
-- **15 Signature Optical & Spatial Blocks:** `OpticalCard`, `SpatialDock`, `FloatingCommandOrb`, `RefractionLens`, `AmbientWeatherGlass`, `MaterialSwatchLab`, `BentoSpotlightGrid`, `LightRigControlBar`, `GlassMetricStrip`, `SpatialNotificationStack`, `OpticalMediaPlayer`, `TactileDialControl`, `AiPromptConsole`, `PricingGlassMatrix`, `SmartDeviceTile`
-- **52 Minimal Geometric Icons:** `prism-ui/icons` (`1.65px` stroke geometric SVG pack)
+- **3 Foundation Items:** `prism-styles`, `prism-provider`, `prism-icons`
+- **58 Accessible Base Primitives (`@base-ui/react`):** `Button`, `IconButton`, `ActionButton`, `HoldButton`, `Badge`, `Card`, `Input`, `Textarea`, `Label`, `FormField` (`PasswordInput`, `SearchInput`, `NumberInput`), `InputGroup`, `OtpInput`, `SecretField`, `TagInput`, `Switch`, `CeramicToggle`, `Checkbox`, `RadioGroup`, `ToggleGroup`, `Slider`, `Select`, `Combobox`, `Calendar`, `DatePicker`, `Tabs`, `Collapsible`, `Dialog`, `AlertDialog`, `Sheet`, `Drawer`, `Popover`, `HoverCard`, `Tooltip`, `DropdownMenu`, `ContextMenu`, `Accordion`, `Alert`, `AnnouncementBar`, `Progress`, `LiquidProgressBar`, `Spinner`, `AnimatedNumber`, `Countdown`, `Avatar`, `Separator`, `Skeleton`, `Breadcrumb`, `Pagination`, `Table`, `Toast`, `CommandPalette`, `Kbd`, `ScrollArea`, `StatMetric`, `CodeBlock` (`JsonInspector`), `Carousel`, `FileDropzone`, `Resizable`
+- **40 Optical, Spatial & Commercial App Blocks:**
+  - *Optical & Spatial (15):* `OpticalCard`, `SpatialDock`, `FloatingCommandOrb`, `RefractionLens`, `AmbientWeatherGlass`, `MaterialSwatchLab`, `BentoSpotlightGrid`, `LightRigControlBar`, `GlassMetricStrip`, `SpatialNotificationStack`, `OpticalMediaPlayer`, `TactileDialControl`, `AiPromptConsole`, `PricingGlassMatrix`, `SmartDeviceTile`
+  - *Data & Ops (7):* `DataTable`, `DataFlow`, `KanbanBoard`, `Timeline`, `UptimeHeatmap`, `OpticalChart`, `Leaderboard`
+  - *AI & Developer (6):* `AiAgentCard`, `ExecutionTrace`, `FullChat`, `PromptLibrary`, `GlassTerminal`, `NotificationCenter`
+  - *Workspace & Productivity (9):* `AppShell`, `ControlCenter`, `FocusTimer`, `ProjectChecklist`, `ExportPanel`, `PalettePicker`, `Questionnaire`, `SpatialWindow`, `FolderDeck`
+  - *SaaS & Delight (3):* `AuthCard`, `MarketingShowcase`, `Optical404`
+- **76 Minimal Geometric Icons:** `prism-ui/icons` (`1.65px` stroke geometric SVG pack)
 
 ---
 
