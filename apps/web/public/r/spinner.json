@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Refractive optical loading spinner with ring, prism-orbit, and pulse-dots variants respecting reduced motion.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/Spinner.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"spinner\"\n * type=\"ui\"\n * title=\"Spinner\"\n * description=\"Refractive optical loading spinner with ring, prism-orbit, and pulse-dots variants respecting reduced motion.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {\n  size?: \"xs\" | \"sm\" | \"md\" | \"lg\";\n  variant?: \"ring\" | \"orbit\" | \"dots\";\n  label?: string;\n}\n\nconst SIZE_MAP = {\n  xs: \"h-3.5 w-3.5\",\n  sm: \"h-4.5 w-4.5\",\n  md: \"h-6 w-6\",\n  lg: \"h-9 w-9\",\n};\n\nexport function Spinner({\n  size = \"md\",\n  variant = \"ring\",\n  label = \"Loading\",\n  className,\n  ...props\n}: SpinnerProps) {\n  if (variant === \"dots\") {\n    return (\n      <span\n        role=\"status\"\n        aria-label={label}\n        className={cn(\"inline-flex items-center gap-1\", className)}\n        {...props}\n      >\n        {[0, 1, 2].map((i) => (\n          <span\n            key={i}\n            className=\"h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--prism-accent)]\"\n            style={{ animationDelay: `${i * 180}ms` }}\n          />\n        ))}\n        <span className=\"sr-only\">{label}</span>\n      </span>\n    );\n  }\n\n  if (variant === \"orbit\") {\n    return (\n      <span\n        role=\"status\"\n        aria-label={label}\n        className={cn(\n          \"relative inline-flex items-center justify-center\",\n          SIZE_MAP[size],\n          className,\n        )}\n        {...props}\n      >\n        <span className=\"absolute inset-0 rounded-full border border-[var(--prism-border-strong)]\" />\n        <span className=\"absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-[var(--prism-accent)] border-r-[var(--prism-specular)]\" />\n        <span className=\"h-1.5 w-1.5 rounded-full bg-[var(--prism-accent)] shadow-[0_0_8px_var(--prism-accent-glow)]\" />\n        <span className=\"sr-only\">{label}</span>\n      </span>\n    );\n  }\n\n  return (\n    <span\n      role=\"status\"\n      aria-label={label}\n      className={cn(\"inline-flex items-center justify-center\", SIZE_MAP[size], className)}\n      {...props}\n    >\n      <svg\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        className=\"h-full w-full animate-spin\"\n        aria-hidden=\"true\"\n      >\n        <circle\n          cx=\"12\"\n          cy=\"12\"\n          r=\"9\"\n          stroke=\"var(--prism-border-strong)\"\n          strokeWidth=\"2.5\"\n        />\n        <path\n          d=\"M21 12a9 9 0 0 0-9-9\"\n          stroke=\"currentColor\"\n          strokeWidth=\"2.5\"\n          strokeLinecap=\"round\"\n        />\n      </svg>\n      <span className=\"sr-only\">{label}</span>\n    </span>\n  );\n}\n"
+    }
+  ]
+}

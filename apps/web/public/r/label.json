@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "description": "Accessible optical typography label with optional required indicator and secondary hint badge.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/Label.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"label\"\n * type=\"ui\"\n * title=\"Label\"\n * description=\"Accessible optical typography label with optional required indicator and secondary hint badge.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {\n  required?: boolean;\n  hint?: string;\n}\n\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(\n  ({ className, required, hint, children, ...props }, ref) => (\n    <label\n      ref={ref}\n      className={cn(\n        \"inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[var(--prism-fg)] select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      <span>{children}</span>\n      {required ? (\n        <span aria-hidden=\"true\" className=\"text-[var(--prism-danger)]\">\n          *\n        </span>\n      ) : null}\n      {hint ? (\n        <span className=\"font-normal text-[var(--prism-muted)]\">({hint})</span>\n      ) : null}\n    </label>\n  ),\n);\nLabel.displayName = \"Label\";\n"
+    }
+  ]
+}

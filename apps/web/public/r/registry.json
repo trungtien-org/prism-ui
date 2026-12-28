@@ -86,8 +86,8 @@
     {
       "name": "prism-icons",
       "type": "registry:ui",
-      "title": "Prism Geometric Icons (52)",
-      "description": "52 sleek minimal 1.65px-stroke geometric SVG icons with PRISM_ICONS map and PRISM_ICON_NAMES export.",
+      "title": "Prism Geometric Icons (76)",
+      "description": "76 sleek minimal 1.65px-stroke geometric SVG icons with PRISM_ICONS map and PRISM_ICON_NAMES export.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -121,6 +121,25 @@
       ]
     },
     {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "ActionButton",
+      "description": "Stateful optical button transitioning smoothly across idle, loading, success, and error states with specular feedback and acoustic cues.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "button",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/ActionButton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -133,6 +152,59 @@
       "files": [
         {
           "path": "prism-ui/components/Alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "AlertDialog",
+      "description": "Accessible modal confirmation and alert dialog built on @base-ui/react/alert-dialog with semantic optical tones and acoustic feedback.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/AlertDialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-number",
+      "type": "registry:ui",
+      "title": "AnimatedNumber",
+      "description": "Smooth rAF-interpolated tabular-nums counter with prefix, suffix, decimals, locale formatting, and reduced-motion safeguard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/AnimatedNumber.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "AnnouncementBar",
+      "description": "Floating optical top announcement ribbon with specular glow, optional countdown pill, CTA button, and dismissible state.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/AnnouncementBar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -207,6 +279,23 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Optical glass and matte ceramic month calendar supporting single or date-range selection, event indicators, and EN/VI localization.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -218,6 +307,23 @@
       "files": [
         {
           "path": "prism-ui/components/Card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Spatial optical card carousel with depth perspective, smooth spring slides, keyboard navigation, and luminous dot indicators.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Carousel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -260,6 +366,59 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "CodeBlock",
+      "description": "Optical glass code viewer with line numbers, highlight lines, collapse toggle, one-click copy feedback, and recursive JsonInspector.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/CodeBlock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Accessible optical disclosure container built on @base-ui/react/collapsible with specular rim and smooth chevron transition.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable single or multi-select optical combobox with grouped options, removable glass chips, clear button, and keyboard navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "command-palette",
       "type": "registry:ui",
       "title": "CommandPalette",
@@ -273,6 +432,59 @@
       "files": [
         {
           "path": "prism-ui/components/CommandPalette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "ContextMenu",
+      "description": "Right-click frosted optical context menu with pointer coordinates, keyboard shortcuts, separators, checkboxes, and destructive items.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/ContextMenu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "Four-tile optical glass and ceramic countdown timer with tabular-nums, specular edges, and live ticking support.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Countdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "DatePicker",
+      "description": "Optical date picker combining a recessed glass trigger, @base-ui/react popover, interactive Calendar, Today shortcut, and clear control.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "calendar"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/DatePicker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -297,6 +509,23 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Slide-in frosted optical glass drawer from bottom or right edge with tactile grip handle, backdrop blur, and Escape dismissal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "DropdownMenu",
@@ -310,6 +539,74 @@
       "files": [
         {
           "path": "prism-ui/components/DropdownMenu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "FileDropzone",
+      "description": "Drag-and-drop optical file upload zone with glowing specular perimeter on drag-over, format and size validation, and removable file queue.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/FileDropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "FormField",
+      "description": "Production form field wrapper with accessible ARIA error/description wiring plus PasswordInput, SearchInput, and stepper NumberInput.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/FormField.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "HoldButton",
+      "description": "Tactile press-and-hold optical confirmation button filling smoothly with luminous refractive energy before firing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/HoldButton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "HoverCard",
+      "description": "Floating specular optical preview card revealed smoothly on pointer hover or keyboard focus.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/HoverCard.tsx",
           "type": "registry:ui"
         }
       ]
@@ -348,6 +645,22 @@
       ]
     },
     {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "InputGroup",
+      "description": "Unified recessed optical input frame combining leading prefixes, icons, trailing units, and embedded action buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/InputGroup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -364,6 +677,22 @@
       ]
     },
     {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Accessible optical typography label with optional required indicator and secondary hint badge.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "liquid-progress-bar",
       "type": "registry:ui",
       "title": "LiquidProgressBar",
@@ -375,6 +704,22 @@
       "files": [
         {
           "path": "prism-ui/components/LiquidProgressBar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OtpInput",
+      "description": "Multi-slot optical glass verification code input with paste distribution, Arrow/Backspace navigation, and optional masked mode.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/OtpInput.tsx",
           "type": "registry:ui"
         }
       ]
@@ -451,6 +796,23 @@
       ]
     },
     {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Smooth pointer-draggable optical split-pane workspace (ResizableSplit) supporting horizontal or vertical orientation and keyboard resizing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "ScrollArea",
@@ -464,6 +826,23 @@
       "files": [
         {
           "path": "prism-ui/components/ScrollArea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "secret-field",
+      "type": "registry:ui",
+      "title": "SecretField",
+      "description": "Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy, and optional regenerate action.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/SecretField.tsx",
           "type": "registry:ui"
         }
       ]
@@ -559,6 +938,22 @@
       ]
     },
     {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Refractive optical loading spinner with ring, prism-orbit, and pulse-dots variants respecting reduced motion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/Spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "stat-metric",
       "type": "registry:ui",
       "title": "StatMetric",
@@ -628,6 +1023,23 @@
       ]
     },
     {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "TagInput",
+      "description": "Interactive optical chip and tag input supporting Enter/comma addition, Backspace deletion, duplicate guard, and max-tag limits.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/TagInput.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -661,6 +1073,22 @@
       ]
     },
     {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "ToggleGroup",
+      "description": "Segmented optical toggle group supporting single or multiple active pills with tactile glass elevation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/components/ToggleGroup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
@@ -675,6 +1103,25 @@
         {
           "path": "prism-ui/components/Tooltip.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-agent-card",
+      "type": "registry:block",
+      "title": "AiAgentCard",
+      "description": "Autonomous AI agent telemetry card with reactive optical orb status (idle, thinking, tool-call, streaming), active tool pill, token throughput, and interactive state controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/AiAgentCard.tsx",
+          "type": "registry:block"
         }
       ]
     },
@@ -717,6 +1164,44 @@
       ]
     },
     {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "AppShell",
+      "description": "Spatial application shell featuring a collapsible frosted optical sidebar, floating topbar with search, and adaptable main workspace viewport.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/AppShell.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "auth-card",
+      "type": "registry:block",
+      "title": "AuthCard",
+      "description": "Commercial-grade optical authentication card with Sign In and Magic Link modes, OAuth glass buttons, password visibility toggle, and validation feedback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "button",
+        "form-field",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/AuthCard.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "bento-spotlight-grid",
       "type": "registry:block",
       "title": "BentoSpotlightGrid",
@@ -734,6 +1219,97 @@
       ]
     },
     {
+      "name": "control-center",
+      "type": "registry:block",
+      "title": "ControlCenter",
+      "description": "macOS and visionOS inspired optical control deck with connectivity tiles, interactive brightness, volume, and glass blur sliders.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/ControlCenter.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-flow",
+      "type": "registry:block",
+      "title": "DataFlow",
+      "description": "Interactive optical pipeline graph with luminous SVG bezier light beams, selectable refractive nodes, and live telemetry readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/DataFlow.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "DataTable",
+      "description": "Full optical glass and matte ceramic data table with live search filtering, column sorting, multi-row selection, status pills, and pagination.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge",
+        "pagination"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/DataTable.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "execution-trace",
+      "type": "registry:block",
+      "title": "ExecutionTrace",
+      "description": "Step-by-step AI agent execution trace inspector with proportional latency bars, token metrics, status icons, and expandable JSON payload details.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/ExecutionTrace.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "export-panel",
+      "type": "registry:block",
+      "title": "ExportPanel",
+      "description": "Multi-format optical token and component exporter supporting CSS Tokens, JSON, Tailwind v4, and React JSX with live preview and clipboard feedback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/ExportPanel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "floating-command-orb",
       "type": "registry:block",
       "title": "FloatingCommandOrb",
@@ -746,6 +1322,60 @@
       "files": [
         {
           "path": "prism-ui/blocks/FloatingCommandOrb.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "focus-timer",
+      "type": "registry:block",
+      "title": "FocusTimer",
+      "description": "Interactive optical Pomodoro focus ring timer with SVG luminous progress arc, Focus/Break presets, play/pause/reset, and session tracking.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/FocusTimer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "folder-deck",
+      "type": "registry:block",
+      "title": "FolderDeck",
+      "description": "Subtle 3D layered optical glass folder stack with interactive fan-out selection, document counters, and active folder preview.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/FolderDeck.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "full-chat",
+      "type": "registry:block",
+      "title": "FullChat",
+      "description": "Multi-room optical AI workspace chat featuring a frosted channel sidebar, model badge, quick prompt chips, and live interactive conversation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/FullChat.tsx",
           "type": "registry:block"
         }
       ]
@@ -769,6 +1399,60 @@
       ]
     },
     {
+      "name": "glass-terminal",
+      "type": "registry:block",
+      "title": "GlassTerminal",
+      "description": "Smoked optical glass interactive command-line terminal executing live built-in commands (help, status, theme, ls, prism, clear).",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/GlassTerminal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:block",
+      "title": "KanbanBoard",
+      "description": "Layered optical glass Kanban board with interactive column transitions, priority tags, quick card creation, and column counters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/KanbanBoard.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "leaderboard",
+      "type": "registry:block",
+      "title": "Leaderboard",
+      "description": "Luxury architectural ranking board with top-three specular badges, score progress bars, trend deltas, and live category switching.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "avatar",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/Leaderboard.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "light-rig-control-bar",
       "type": "registry:block",
       "title": "LightRigControlBar",
@@ -782,6 +1466,25 @@
       "files": [
         {
           "path": "prism-ui/blocks/LightRigControlBar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "marketing-showcase",
+      "type": "registry:block",
+      "title": "MarketingShowcase",
+      "description": "Specular Bento product showcase grid combining hero performance highlights, architectural material pillars, live badges, and CTA bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/MarketingShowcase.tsx",
           "type": "registry:block"
         }
       ]
@@ -804,6 +1507,43 @@
       ]
     },
     {
+      "name": "notification-center",
+      "type": "registry:block",
+      "title": "NotificationCenter",
+      "description": "Frosted optical notification inbox with All and Unread filters, mark-all-read action, per-item dismiss, and unread indicator badge.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/NotificationCenter.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "optical-404",
+      "type": "registry:block",
+      "title": "Optical404",
+      "description": "Interactive optical 404 recovery screen with a pointer-following refractive lens revealing hidden coordinates and quick path search.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/Optical404.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "optical-card",
       "type": "registry:block",
       "title": "OpticalCard",
@@ -815,6 +1555,23 @@
       "files": [
         {
           "path": "prism-ui/blocks/OpticalCard.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "optical-chart",
+      "type": "registry:block",
+      "title": "OpticalChart",
+      "description": "Translucent Apple Health and Linear inspired SVG chart supporting area, line, and bar views with luminous gradients and hover readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/OpticalChart.tsx",
           "type": "registry:block"
         }
       ]
@@ -839,6 +1596,24 @@
       ]
     },
     {
+      "name": "palette-picker",
+      "type": "registry:block",
+      "title": "PalettePicker",
+      "description": "Optical lighting and surface tint configurator allowing live switching across all 5 Prism architectural materials, mode toggle, and specular presets.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/PalettePicker.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "pricing-glass-matrix",
       "type": "registry:block",
       "title": "PricingGlassMatrix",
@@ -854,6 +1629,63 @@
       "files": [
         {
           "path": "prism-ui/blocks/PricingGlassMatrix.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "project-checklist",
+      "type": "registry:block",
+      "title": "ProjectChecklist",
+      "description": "Interactive optical milestone checklist with liquid progress indicator, category pills, toggleable tasks, and quick-add input.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge",
+        "liquid-progress-bar"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/ProjectChecklist.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:block",
+      "title": "PromptLibrary",
+      "description": "Filterable optical prompt template gallery with category chips, instant search, favorites, and one-click clipboard copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/PromptLibrary.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:block",
+      "title": "Questionnaire",
+      "description": "Multi-step optical onboarding and calibration wizard with step indicator, selectable glass cards, progress bar, and completion summary.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge",
+        "button",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/Questionnaire.tsx",
           "type": "registry:block"
         }
       ]
@@ -926,6 +1758,24 @@
       ]
     },
     {
+      "name": "spatial-window",
+      "type": "registry:block",
+      "title": "SpatialWindow",
+      "description": "Floating visionOS and macOS inspired spatial window frame with frosted titlebar, interactive window controls, toolbar slot, and status bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-icons",
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/SpatialWindow.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "tactile-dial-control",
       "type": "registry:block",
       "title": "TactileDialControl",
@@ -938,6 +1788,40 @@
       "files": [
         {
           "path": "prism-ui/blocks/TactileDialControl.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:block",
+      "title": "Timeline",
+      "description": "Luminous vertical optical timeline with glowing milestone nodes, timestamps, status badges, and optional expandable metadata.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/Timeline.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "uptime-heatmap",
+      "type": "registry:block",
+      "title": "UptimeHeatmap",
+      "description": "90-day optical reliability matrix with luminous status cells, hover specular inspection bar, and aggregate SLA percentage.",
+      "dependencies": [],
+      "registryDependencies": [
+        "prism-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "prism-ui/blocks/UptimeHeatmap.tsx",
           "type": "registry:block"
         }
       ]

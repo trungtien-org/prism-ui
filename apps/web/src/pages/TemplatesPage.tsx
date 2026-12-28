@@ -154,7 +154,7 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                   {
                     id: "t1",
                     app: "Registry",
-                    title: "51 items synced",
+                    title: "101 items synced",
                     message: "shadcn JSON + llms.txt ready",
                     time: "1m",
                     tone: "accent",

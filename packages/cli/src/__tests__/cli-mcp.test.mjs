@@ -28,6 +28,9 @@ test("CLI init, list, add --dry-run, and skill list work against local registry"
     const listOut = runCli(["list", "--registry", LOCAL_REGISTRY]);
     assert.match(listOut, /optical-card/);
     assert.match(listOut, /spatial-dock/);
+    assert.match(listOut, /action-button/);
+    assert.match(listOut, /data-table/);
+    assert.match(listOut, /optical-404/);
 
     const dryOut = runCli([
       "add",
@@ -78,6 +81,12 @@ test("CLI stdio MCP server handles initialize, tools/list, tools/call, and resou
       method: "resources/read",
       params: { uri: "prism://registry.json" },
     },
+    {
+      jsonrpc: "2.0",
+      id: 6,
+      method: "tools/call",
+      params: { name: "list_components", arguments: { type: "all" } },
+    },
   ];
 
   const responses = await new Promise((resolve, reject) => {
@@ -101,10 +110,12 @@ test("CLI stdio MCP server handles initialize, tools/list, tools/call, and resou
     child.stdin.end();
   });
 
-  assert.equal(responses.length, 5);
+  assert.equal(responses.length, 6);
   assert.equal(responses[0].result.serverInfo.name, "prism-ui-mcp");
   assert.equal(responses[1].result.tools.length, 8);
   assert.match(responses[2].result.content[0].text, /liquid-glass/);
   assert.match(responses[3].result.content[0].text, /--prism-light-angle/);
   assert.match(responses[4].result.contents[0].text, /prism-ui/);
+  const listPayload = JSON.parse(responses[5].result.content[0].text);
+  assert.ok(listPayload.total >= 96, `Expected >= 96 registry items, got ${listPayload.total}`);
 });

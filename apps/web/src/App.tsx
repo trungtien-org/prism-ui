@@ -8,6 +8,7 @@ import {
 } from "prism-ui";
 import { Navbar } from "./components/Navbar";
 import { COPY, type Locale, type PageId } from "./i18n/translations";
+import { BlocksPage } from "./pages/BlocksPage";
 import { ComponentsPage } from "./pages/ComponentsPage";
 import { EcosystemPage } from "./pages/EcosystemPage";
 import { HomePage } from "./pages/HomePage";
@@ -17,6 +18,7 @@ import { TemplatesPage } from "./pages/TemplatesPage";
 const VALID_PAGES: readonly PageId[] = [
   "home",
   "components",
+  "blocks",
   "studios",
   "templates",
   "ecosystem",
@@ -81,6 +83,7 @@ function PrismShowcaseShell({
           <HomePage locale={locale} onNavigate={handlePageChange} />
         ) : null}
         {page === "components" ? <ComponentsPage locale={locale} /> : null}
+        {page === "blocks" ? <BlocksPage locale={locale} /> : null}
         {page === "studios" ? <StudiosPage locale={locale} /> : null}
         {page === "templates" ? <TemplatesPage locale={locale} /> : null}
         {page === "ecosystem" ? <EcosystemPage locale={locale} /> : null}

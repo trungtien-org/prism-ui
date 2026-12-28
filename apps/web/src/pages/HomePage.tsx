@@ -22,7 +22,6 @@ import {
   RefractionLens,
   ShieldIcon,
   SlidersIcon,
-  SparklesIcon,
   SpatialDock,
   TerminalIcon,
   usePrism,
@@ -96,7 +95,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
           locale === "vi"
             ? "Cài gói prism-ui ngay lập tức hoặc chép từng component qua @prism-ui/cli và /r/*.json kèm llms.txt."
             : "Import directly from prism-ui or vendor clean source files via @prism-ui/cli, /r/*.json, and llms.txt.",
-        metric: "51 ITEMS",
+        metric: "101 ITEMS",
         span: "1" as const,
         icon: <LayersIcon size={18} />,
       },
@@ -142,7 +141,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
             <Button
               variant="primary"
               size="lg"
-              onClick={() => onNavigate("studios")}
+              onClick={() => onNavigate("components")}
             >
               {t.hero.ctaPrimary}
               <ArrowRightIcon size={16} />
@@ -150,7 +149,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
             <Button
               variant="glass"
               size="lg"
-              onClick={() => onNavigate("components")}
+              onClick={() => onNavigate("blocks")}
             >
               {t.hero.ctaSecondary}
             </Button>
@@ -230,13 +229,14 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
                   if (id === "studios") onNavigate("studios");
                   if (id === "templates") onNavigate("templates");
                   if (id === "components") onNavigate("components");
+                  if (id === "blocks") onNavigate("blocks");
                 }}
                 items={[
                   { id: "optics", label: "Optics", icon: <ApertureIcon size={18} /> },
                   { id: "components", label: t.nav.components, icon: <GridIcon size={18} /> },
+                  { id: "blocks", label: t.nav.blocks, icon: <LayersIcon size={18} /> },
                   { id: "studios", label: t.nav.studios, icon: <SlidersIcon size={18} /> },
                   { id: "templates", label: t.nav.templates, icon: <HomeIcon size={18} /> },
-                  { id: "ai", label: "AI Orb", icon: <SparklesIcon size={18} />, badge: 2 },
                 ]}
               />
             </div>

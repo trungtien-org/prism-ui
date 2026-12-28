@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input",
+  "type": "registry:ui",
+  "title": "TagInput",
+  "description": "Interactive optical chip and tag input supporting Enter/comma addition, Backspace deletion, duplicate guard, and max-tag limits.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-icons",
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/TagInput.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"tag-input\"\n * type=\"ui\"\n * title=\"TagInput\"\n * description=\"Interactive optical chip and tag input supporting Enter/comma addition, Backspace deletion, duplicate guard, and max-tag limits.\"\n */\nimport * as React from \"react\";\nimport { CloseIcon } from \"../icons/PrismIcon\";\nimport { cn } from \"../lib/cn\";\nimport { usePrism } from \"../provider/PrismProvider\";\n\nexport interface TagInputProps {\n  value?: string[];\n  defaultValue?: string[];\n  onValueChange?: (tags: string[]) => void;\n  placeholder?: string;\n  maxTags?: number;\n  className?: string;\n}\n\nexport function TagInput({\n  value,\n  defaultValue = [],\n  onValueChange,\n  placeholder = \"Add tag and press Enter...\",\n  maxTags = 12,\n  className,\n}: TagInputProps) {\n  const { playSound } = usePrism();\n  const [internal, setInternal] = React.useState<string[]>(defaultValue);\n  const [draft, setDraft] = React.useState(\"\");\n\n  const tags = value !== undefined ? value : internal;\n\n  const commit = (next: string[]) => {\n    setInternal(next);\n    onValueChange?.(next);\n  };\n\n  const addTag = (raw: string) => {\n    const clean = raw.trim();\n    if (!clean) return;\n    if (tags.length >= maxTags) return;\n    if (tags.some((t) => t.toLowerCase() === clean.toLowerCase())) {\n      setDraft(\"\");\n      return;\n    }\n    playSound(\"tap\");\n    commit([...tags, clean]);\n    setDraft(\"\");\n  };\n\n  const removeTag = (tag: string) => {\n    playSound(\"soft\");\n    commit(tags.filter((t) => t !== tag));\n  };\n\n  return (\n    <div\n      className={cn(\n        \"prism-inset flex min-h-10.5 flex-wrap items-center gap-1.5 rounded-[var(--prism-radius-sm)] px-2.5 py-1.5 focus-within:border-[var(--prism-accent)]\",\n        className,\n      )}\n    >\n      {tags.map((tag) => (\n        <span\n          key={tag}\n          className=\"prism-surface inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium text-[var(--prism-fg)]\"\n        >\n          <span>{tag}</span>\n          <button\n            type=\"button\"\n            aria-label={`Remove ${tag}`}\n            onClick={() => removeTag(tag)}\n            className=\"cursor-pointer rounded-full text-[var(--prism-muted)] hover:text-[var(--prism-danger)]\"\n          >\n            <CloseIcon size={11} />\n          </button>\n        </span>\n      ))}\n      <input\n        type=\"text\"\n        value={draft}\n        disabled={tags.length >= maxTags}\n        placeholder={tags.length >= maxTags ? `Max ${maxTags} tags` : placeholder}\n        onChange={(e) => setDraft(e.target.value)}\n        onKeyDown={(e) => {\n          if (e.key === \"Enter\" || e.key === \",\") {\n            e.preventDefault();\n            addTag(draft);\n          } else if (e.key === \"Backspace\" && !draft && tags.length > 0) {\n            removeTag(tags[tags.length - 1]);\n          }\n        }}\n        onBlur={() => {\n          if (draft.trim()) addTag(draft);\n        }}\n        className=\"min-w-28 flex-1 bg-transparent px-1 py-0.5 text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none\"\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

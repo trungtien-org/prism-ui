@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-number",
+  "type": "registry:ui",
+  "title": "AnimatedNumber",
+  "description": "Smooth rAF-interpolated tabular-nums counter with prefix, suffix, decimals, locale formatting, and reduced-motion safeguard.",
+  "dependencies": [],
+  "registryDependencies": [
+    "prism-provider"
+  ],
+  "files": [
+    {
+      "path": "prism-ui/components/AnimatedNumber.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"animated-number\"\n * type=\"ui\"\n * title=\"AnimatedNumber\"\n * description=\"Smooth rAF-interpolated tabular-nums counter with prefix, suffix, decimals, locale formatting, and reduced-motion safeguard.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { usePrism } from \"../provider/PrismProvider\";\n\nexport interface AnimatedNumberProps extends React.HTMLAttributes<HTMLSpanElement> {\n  value: number;\n  durationMs?: number;\n  decimals?: number;\n  prefix?: string;\n  suffix?: string;\n  locale?: string;\n}\n\nexport function AnimatedNumber({\n  value,\n  durationMs = 520,\n  decimals = 0,\n  prefix = \"\",\n  suffix = \"\",\n  locale = \"en-US\",\n  className,\n  ...props\n}: AnimatedNumberProps) {\n  const { reducedMotion } = usePrism();\n  const [display, setDisplay] = React.useState(value);\n  const prevRef = React.useRef(value);\n\n  React.useEffect(() => {\n    const startVal = prevRef.current;\n    const endVal = value;\n    prevRef.current = endVal;\n\n    if (reducedMotion || durationMs <= 0 || startVal === endVal) {\n      setDisplay(endVal);\n      return;\n    }\n\n    let rafId = 0;\n    const startTime = performance.now();\n\n    const tick = (now: number) => {\n      const t = Math.min(1, (now - startTime) / durationMs);\n      const eased = 1 - Math.pow(1 - t, 3);\n      setDisplay(startVal + (endVal - startVal) * eased);\n      if (t < 1) {\n        rafId = requestAnimationFrame(tick);\n      } else {\n        setDisplay(endVal);\n      }\n    };\n\n    rafId = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(rafId);\n  }, [value, durationMs, reducedMotion]);\n\n  const formatted = React.useMemo(() => {\n    return new Intl.NumberFormat(locale, {\n      minimumFractionDigits: decimals,\n      maximumFractionDigits: decimals,\n    }).format(display);\n  }, [display, locale, decimals]);\n\n  return (\n    <span className={cn(\"prism-mono inline-block tabular-nums\", className)} {...props}>\n      {prefix}\n      {formatted}\n      {suffix}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

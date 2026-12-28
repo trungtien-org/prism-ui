@@ -1,5 +1,5 @@
 export type Locale = "en" | "vi";
-export type PageId = "home" | "components" | "studios" | "templates" | "ecosystem";
+export type PageId = "home" | "components" | "blocks" | "studios" | "templates" | "ecosystem";
 
 export interface CopyDictionary {
   nav: Record<PageId, string>;
@@ -40,6 +40,10 @@ export interface CopyDictionary {
     openDialog: string;
     openSheet: string;
   };
+  blocks: {
+    title: string;
+    subtitle: string;
+  };
   studios: {
     title: string;
     subtitle: string;
@@ -72,6 +76,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     nav: {
       home: "Showcase",
       components: "Components",
+      blocks: "Blocks",
       studios: "Studios",
       templates: "Templates",
       ecosystem: "AI & MCP",
@@ -88,8 +93,8 @@ export const COPY: Record<Locale, CopyDictionary> = {
       title: "Optical Glass & Tactile Materials That React To Light.",
       subtitle:
         "One accessible React component API that shifts seamlessly across Liquid Glass, Frosted Acrylic, Japanese Ceramic, CNC Anodized Aluminum, and Smoked Obsidian — powered by a 60fps pointer Light Rig.",
-      ctaPrimary: "Explore Studios",
-      ctaSecondary: "Browse 48+ Components",
+      ctaPrimary: "Explore 101 Live Items",
+      ctaSecondary: "Browse 40 Optical Blocks",
       installHint: "Standalone npm or shadcn-compatible Registry JSON",
       copied: "Copied",
       copy: "Copy",
@@ -109,15 +114,20 @@ export const COPY: Record<Locale, CopyDictionary> = {
         "Built on @base-ui/react, WCAG 2.2 contrast floors, diacritic-safe EN/VI typography, and dual npm + Registry distribution.",
     },
     components: {
-      title: "Interactive Component Catalog",
+      title: "100% Live Interactive Component Catalog",
       subtitle:
-        "33 accessible @base-ui/react primitives, 15 signature optical blocks, and 52 geometric 1.65px icons — all live across 5 materials × Light/Dark.",
+        "Every single item in registry.json (58 accessible Base UI primitives, 40 optical & spatial blocks, 3 foundation kits, and 76 geometric icons) rendered live with JSX & CLI copy.",
       baseTitle: "Accessible Base Primitives",
       blocksTitle: "Signature Optical & Spatial Blocks",
-      iconsTitle: "Minimal Geometric Icon Pack (52)",
+      iconsTitle: "Minimal Geometric Icon Pack (76)",
       searchPlaceholder: "Filter icons by name...",
       openDialog: "Open Optical Dialog",
       openSheet: "Open Glass Sheet",
+    },
+    blocks: {
+      title: "40 Optical Glass & Ceramic Blocks",
+      subtitle:
+        "Production-ready Data, Ops, AI, Workspace, Productivity, SaaS, and Spatial Optical blocks crafted purely in Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian.",
     },
     studios: {
       title: "Interactive Optical Studios",
@@ -153,6 +163,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     nav: {
       home: "Tổng quan",
       components: "Thành phần",
+      blocks: "Khối UI",
       studios: "Phòng Lab",
       templates: "Mẫu Ứng dụng",
       ecosystem: "AI & MCP",
@@ -169,8 +180,8 @@ export const COPY: Record<Locale, CopyDictionary> = {
       title: "Kính Quang Học & Bề Mặt Vật Lý Phản Chiếu Ánh Sáng Thực.",
       subtitle:
         "Một bộ API component chuẩn tiếp cận chuyển đổi mượt giữa Kính Lỏng, Mica Mờ, Gốm Men Lì Nhật Bản, Nhôm Anốt CNC và Đá Đen Bóng — dẫn động bởi hệ thống nguồn sáng 60fps theo con trỏ chuột.",
-      ctaPrimary: "Mở Phòng Lab",
-      ctaSecondary: "Khám phá 48+ Thành phần",
+      ctaPrimary: "Khám phá 101 Mục Trực tiếp",
+      ctaSecondary: "Xem 40 Khối Quang học",
       installHint: "Cài qua gói npm độc lập hoặc Registry JSON tương thích shadcn",
       copied: "Đã chép",
       copy: "Sao chép",
@@ -190,15 +201,20 @@ export const COPY: Record<Locale, CopyDictionary> = {
         "Nền tảng @base-ui/react, sàn tương phản WCAG 2.2 trên nền kính, typography tiếng Việt sắc nét và phân phối kép npm + Registry.",
     },
     components: {
-      title: "Thư Viện Thành Phần Tương Tác",
+      title: "Thư Viện 100% Thành Phần Tương Tác Trực Tiếp",
       subtitle:
-        "33 component nền tảng trên @base-ui/react, 15 khối quang học đặc trưng và 52 biểu tượng hình học nét mảnh — hoạt động trực tiếp trên 5 chất liệu × Sáng/Tối.",
+        "Toàn bộ 101 mục trong registry.json (58 Base UI chuẩn tiếp cận, 40 khối quang học & ứng dụng, 3 gói nền tảng và 76 biểu tượng hình học) đều chạy thật kèm sao chép mã JSX & lệnh CLI.",
       baseTitle: "Thành Phần Nền Tảng Chuẩn Tiếp Cận",
       blocksTitle: "Khối Quang Học & Không Gian Đặc Trưng",
-      iconsTitle: "Bộ Biểu Tượng Hình Học Tối Giản (52)",
+      iconsTitle: "Bộ Biểu Tượng Hình Học Tối Giản (76)",
       searchPlaceholder: "Lọc biểu tượng theo tên...",
       openDialog: "Mở Hộp thoại Kính",
       openSheet: "Mở Ngăn kéo Trượt",
+    },
+    blocks: {
+      title: "40 Khối Giao Diện Kính Quang Học & Gốm",
+      subtitle:
+        "Bộ khối hoàn chỉnh cho Dữ liệu, Vận hành, AI, Không gian làm việc, Năng suất và SaaS chế tác thuần chất liệu Kính Lỏng, Mica Mờ, Gốm Men Lì, Nhôm Anốt và Đá Đen.",
     },
     studios: {
       title: "Phòng Thí Nghiệm Quang Học Tương Tác",
