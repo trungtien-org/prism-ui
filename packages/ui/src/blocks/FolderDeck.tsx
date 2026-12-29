@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="folder-deck"
@@ -74,7 +75,7 @@ export function FolderDeck({
                 playSound("glass");
                 setActiveId(folder.id);
               }}
-              className="group relative cursor-pointer pt-3 text-left outline-none"
+              className="group relative cursor-pointer pt-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
             >
               {/* Back layered glass sheets */}
               <span
@@ -93,7 +94,7 @@ export function FolderDeck({
               />
               <div
                 className={cn(
-                  "prism-surface relative flex flex-col gap-2 rounded-2xl p-3.5 transition-all",
+                  "prism-surface relative flex flex-col gap-2 rounded-2xl p-3.5 transition-[transform,opacity,background-color,border-color,box-shadow]",
                   isSelected &&
                     "border-[var(--prism-accent)] shadow-[0_10px_28px_-8px_var(--prism-accent-glow)]",
                 )}

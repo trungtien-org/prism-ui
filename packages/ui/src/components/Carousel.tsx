@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="carousel"
@@ -62,7 +63,7 @@ export function Carousel({ slides, loop = true, className }: CarouselProps) {
             <div
               key={slide.id}
               aria-hidden={idx !== index}
-              className="w-full shrink-0 px-0.5 transition-all duration-300"
+              className="w-full shrink-0 px-0.5 transition-[transform,opacity,background-color,border-color,box-shadow] duration-300"
               style={{
                 transform: idx === index ? "scale(1)" : "scale(0.96)",
                 opacity: idx === index ? 1 : 0.65,
@@ -103,7 +104,7 @@ export function Carousel({ slides, loop = true, className }: CarouselProps) {
             aria-current={idx === index}
             onClick={() => goTo(idx)}
             className={cn(
-              "h-2 cursor-pointer rounded-full transition-all",
+              "h-2 cursor-pointer rounded-full transition-[transform,opacity,background-color,border-color,box-shadow]",
               idx === index
                 ? "w-7 bg-[var(--prism-accent)] shadow-[0_0_10px_var(--prism-accent-glow)]"
                 : "w-2 bg-[var(--prism-border-strong)] hover:bg-[var(--prism-muted)]",

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="spatial-dock"
@@ -96,7 +97,7 @@ export function SpatialDock({
             >
               {item.icon}
               {item.badge !== undefined ? (
-                <span className="prism-mono absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[var(--prism-danger)] px-1 text-[10px] font-semibold text-white">
+                <span className="prism-mono absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[var(--prism-danger)] px-1 text-[11px] font-semibold text-white">
                   {item.badge}
                 </span>
               ) : null}

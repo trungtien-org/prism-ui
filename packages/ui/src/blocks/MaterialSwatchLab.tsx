@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="material-swatch-lab"
@@ -30,42 +31,42 @@ const SWATCH_STUDIO: Record<PrismTheme, SwatchStudioConfig> = {
   "liquid-glass": {
     stageClass: "prism-swatch-stage-liquid",
     stageMode: "dark",
-    badgeText: "CAUSTIC · BLUR 28PX",
-    badgeTextVi: "KHÚC XẠ · KÍNH LỎNG",
-    specLabel: "26px Pill · Prismatic Rim",
-    specLabelVi: "Bo 26px · Viền cầu vồng",
+    badgeText: "BLUR 28PX",
+    badgeTextVi: "KÍNH 28PX",
+    specLabel: "26px Card · Prismatic",
+    specLabelVi: "Bo 26px · Tán sắc",
   },
   acrylic: {
     stageClass: "prism-swatch-stage-acrylic",
     stageMode: "light",
-    badgeText: "FROSTED · MICRO-NOISE",
-    badgeTextVi: "MICA MỜ · HẠT SƯƠNG",
-    specLabel: "14px Slab · Laser-Cut Edge",
-    specLabelVi: "Bo 14px · Cạnh cắt laser",
+    badgeText: "FROST 16PX",
+    badgeTextVi: "MICA 16PX",
+    specLabel: "14px Slab · Micro-Noise",
+    specLabelVi: "Bo 14px · Hạt sương",
   },
   ceramic: {
     stageClass: "prism-swatch-stage-ceramic",
     stageMode: "light",
-    badgeText: "100% OPAQUE · CLAY",
-    badgeTextVi: "ĐỤC ĐẶC 100% · GỐM SỨ",
-    specLabel: "20px Matte · Terracotta",
-    specLabelVi: "Bo 20px · Men đất nung",
+    badgeText: "OPAQUE CLAY",
+    badgeTextVi: "GỐM ĐỤC 100%",
+    specLabel: "20px Matte · Clay",
+    specLabelVi: "Bo 20px · Men gốm",
   },
   anodized: {
     stageClass: "prism-swatch-stage-anodized",
     stageMode: "light",
-    badgeText: "CNC BRUSHED · 6PX",
-    badgeTextVi: "NHÔM PHAY CNC · 6PX",
-    specLabel: "Brushed Grain · Sheen",
-    specLabelVi: "Vân phay ngang · Ánh kim",
+    badgeText: "CNC METAL",
+    badgeTextVi: "NHÔM CNC",
+    specLabel: "8px Bevel · Brushed",
+    specLabelVi: "Bo 8px · Vân phay",
   },
   obsidian: {
     stageClass: "prism-swatch-stage-obsidian",
     stageMode: "dark",
-    badgeText: "PIANO #050507 · 1PX",
-    badgeTextVi: "ĐÁ ĐEN · HAIRLINE 1PX",
-    specLabel: "12px · Silver Spotlight",
-    specLabelVi: "Bo 12px · Spotlight bạc",
+    badgeText: "PIANO 1PX",
+    badgeTextVi: "ĐÁ ĐEN 1PX",
+    specLabel: "12px · Silver Rim",
+    specLabelVi: "Bo 12px · Viền bạc",
   },
 };
 
@@ -97,14 +98,13 @@ export function MaterialSwatchLab({
             lightMode="fixed"
             includeOpticalFilters={false}
             className={cn(
-              "relative overflow-hidden p-3.5 transition-all duration-300",
+              "relative overflow-hidden p-3.5 transition-[transform,box-shadow] duration-300",
               studio.stageClass,
               selected
                 ? "ring-2 ring-[var(--prism-accent)] ring-offset-2 ring-offset-transparent shadow-xl"
                 : "border border-black/15 shadow-md hover:-translate-y-0.5",
             )}
           >
-            {/* Dedicated backdrop geometry behind translucent glass/acrylic so optical physics are immediately legible */}
             {mat.id === "liquid-glass" ? (
               <>
                 <span
@@ -155,12 +155,12 @@ export function MaterialSwatchLab({
               <span aria-hidden="true" className="prism-noise-layer" />
               <span aria-hidden="true" className="prism-brush-layer" />
 
-              {/* Top row: index + material badge + active check */}
+              {/* Top row: index + single-line badge + active check */}
               <div className="relative z-10 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-1.5">
                   <span
                     className={cn(
-                      "prism-mono text-xs font-bold tracking-wider",
+                      "prism-mono shrink-0 text-xs font-bold tracking-wider",
                       mat.id === "liquid-glass"
                         ? "text-[var(--prism-fg)]"
                         : "text-[var(--prism-accent)]",
@@ -168,7 +168,7 @@ export function MaterialSwatchLab({
                   >
                     {mat.index}
                   </span>
-                  <span className="prism-mono rounded-[var(--prism-radius-badge)] border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[var(--prism-fg-secondary)]">
+                  <span className="prism-mono max-w-full truncate whitespace-nowrap rounded-[var(--prism-radius-badge)] border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--prism-fg-secondary)]">
                     {locale === "vi" ? studio.badgeTextVi : studio.badgeText}
                   </span>
                 </div>
@@ -191,7 +191,7 @@ export function MaterialSwatchLab({
 
               {/* Live tactile micro-specimen showing each material's real control geometry */}
               <div className="relative z-10 flex items-center gap-2">
-                <span className="prism-btn prism-btn-primary inline-flex h-7 items-center bg-[var(--prism-accent)] px-3 text-[11px] font-semibold text-[var(--prism-accent-fg)]">
+                <span className="prism-btn prism-btn-primary inline-flex h-7 shrink-0 items-center whitespace-nowrap bg-[var(--prism-accent)] px-3 text-[11px] font-semibold text-[var(--prism-accent-fg)]">
                   {selected
                     ? locale === "vi"
                       ? "Đang dùng"
@@ -221,7 +221,7 @@ export function MaterialSwatchLab({
 
               {/* Bottom optical spec */}
               <div className="relative z-10 flex items-center justify-between border-t border-[var(--prism-border)] pt-2.5">
-                <span className="prism-mono text-[10px] font-medium text-[var(--prism-muted)]">
+                <span className="prism-mono truncate whitespace-nowrap text-[11px] font-medium text-[var(--prism-muted)]">
                   {locale === "vi" ? studio.specLabelVi : studio.specLabel}
                 </span>
               </div>

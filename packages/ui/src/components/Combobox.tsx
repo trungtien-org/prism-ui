@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="combobox"
@@ -97,6 +98,20 @@ export function Combobox({
 
   const selectedOptions = options.filter((o) => selectedValues.includes(o.value));
 
+  const handleTriggerClick = () => {
+    playSound(open ? "close" : "open");
+    setOpen((p) => !p);
+  };
+
+  const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpen((p) => !p);
+    } else if (e.key === "Escape") {
+      setOpen(false);
+    }
+  };
+
   return (
     <div ref={rootRef} className={cn("relative w-full max-w-sm", className)}>
       <div
@@ -104,18 +119,8 @@ export function Combobox({
         aria-expanded={open}
         aria-haspopup="listbox"
         tabIndex={0}
-        onClick={() => {
-          playSound(open ? "close" : "open");
-          setOpen((p) => !p);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setOpen((p) => !p);
-          } else if (e.key === "Escape") {
-            setOpen(false);
-          }
-        }}
+        onKeyDown={handleTriggerKeyDown}
+        onClick={handleTriggerClick}
         className="prism-inset prism-focus-ring flex min-h-10 w-full cursor-pointer flex-wrap items-center justify-between gap-1.5 rounded-[var(--prism-radius-sm)] px-3 py-1.5 text-sm transition-colors hover:border-[var(--prism-border-strong)]"
       >
         <div className="flex flex-1 flex-wrap items-center gap-1.5">
@@ -179,7 +184,7 @@ export function Combobox({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full bg-transparent text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none"
+              className="w-full rounded bg-transparent px-1 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] focus-visible:outline-2 focus-visible:outline-[var(--prism-ring)]"
             />
           </div>
 

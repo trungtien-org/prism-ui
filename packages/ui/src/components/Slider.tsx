@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="slider"
@@ -67,7 +68,7 @@ export function Slider({
           <BaseSlider.Track className="prism-inset relative h-2 w-full rounded-full overflow-hidden">
             <BaseSlider.Indicator className="h-full rounded-full bg-[var(--prism-accent)] shadow-[0_0_12px_var(--prism-accent-glow)]" />
           </BaseSlider.Track>
-          <BaseSlider.Thumb className="prism-focus-ring block h-5 w-5 rounded-full border border-[var(--prism-border-strong)] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.95)] transition-transform hover:scale-110 active:scale-95" />
+          <BaseSlider.Thumb className="prism-focus-ring block h-5 w-5 rounded-full border-2 border-[var(--prism-accent)] bg-[var(--prism-surface-solid)] shadow-[0_2px_8px_rgba(0,0,0,0.32)] transition-transform hover:scale-110 active:scale-95" />
         </BaseSlider.Control>
       </BaseSlider.Root>
     </div>

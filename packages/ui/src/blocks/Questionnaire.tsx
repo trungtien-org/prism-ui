@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="questionnaire"
@@ -39,9 +40,9 @@ const DEFAULT_STEPS: readonly QuestionnaireStep[] = [
     id: "distribution",
     question: "How will your team consume Prism UI?",
     options: [
-      { value: "npm", label: "Standalone npm Package", hint: "npm install prism-ui with instant updates" },
-      { value: "registry", label: "shadcn Registry JSON", hint: "Own source files via @prism-ui/cli add" },
-      { value: "mcp", label: "AI Agent via MCP Server", hint: "Zero-dependency stdio MCP tools & skills" },
+      { value: "registry", label: "shadcn Registry JSON", hint: "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json" },
+      { value: "scoped", label: "Scoped Package (GitHub/Tarball)", hint: "@trungtien-org/prism-ui & @trungtien-org/prism-ui-cli" },
+      { value: "mcp", label: "AI Agent via MCP Server", hint: "Zero-dependency stdio MCP tools & 10 modular skills" },
     ],
   },
   {
@@ -138,7 +139,7 @@ export function Questionnaire({
                   type="button"
                   onClick={() => choose(opt.value)}
                   className={cn(
-                    "prism-inset flex cursor-pointer items-center justify-between gap-3 rounded-2xl p-3 text-left transition-all",
+                    "prism-inset prism-focus-ring flex cursor-pointer items-center justify-between gap-3 rounded-2xl p-3 text-left transition-colors",
                     selected
                       ? "border-[var(--prism-accent)] bg-[var(--prism-accent-soft)]"
                       : "hover:border-[var(--prism-border-strong)]",

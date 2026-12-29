@@ -7,6 +7,7 @@ import {
   CheckIcon,
   CommandPalette,
   CopyIcon,
+  ExportPanel,
   FloatingCommandOrb,
   LightRigControlBar,
   MaterialSwatchLab,
@@ -19,7 +20,7 @@ import {
   TabsTrigger,
   usePrism,
   type OrbState,
-} from "prism-ui";
+} from "@trungtien-org/prism-ui";
 import { COPY, type Locale } from "../i18n/translations";
 
 interface StudiosPageProps {
@@ -49,9 +50,11 @@ export function StudiosPage({ locale }: StudiosPageProps) {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 pt-8 pb-20">
       <div className="flex flex-col gap-2">
         <Badge variant="accent" className="w-fit">
-          3 SIGNATURE INTERACTIVE STUDIOS
+          {locale === "vi"
+            ? "3 PHÒNG LAB QUANG HỌC TƯƠNG TÁC + BỘ XUẤT TOKEN"
+            : "3 SIGNATURE INTERACTIVE STUDIOS + TOKEN EXPORTER"}
         </Badge>
-        <h1 className="prism-display text-3xl font-bold text-[var(--prism-fg)] sm:text-4xl">
+        <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.studios.title}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
@@ -86,29 +89,25 @@ export function StudiosPage({ locale }: StudiosPageProps) {
               />
             </div>
 
-            <OpticalCard className="flex flex-col justify-between gap-4 lg:col-span-5">
-              <div>
-                <span className="prism-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--prism-accent)]">
-                  LIVE TELEMETRY
-                </span>
-                <h3 className="prism-display mt-1 text-lg font-semibold text-[var(--prism-fg)]">
-                  {locale === "vi" ? "Biến CSS Nguồn sáng" : "Active Light Rig CSS Variables"}
-                </h3>
-              </div>
-
-              <pre className="prism-inset prism-mono overflow-x-auto rounded-xl p-4 text-xs leading-relaxed text-[var(--prism-fg)]">
-{`[data-prism-theme="${theme}"]
-[data-prism-mode="${mode}"]
-[data-prism-refraction="${refraction}"]
-
---prism-light-mode: ${lightMode};
---prism-light-x: ${lightVector.x}%;
---prism-light-y: ${lightVector.y}%;
---prism-light-angle: ${lightVector.angle}deg;
---prism-light-intensity: ${lightVector.intensity};`}
-              </pre>
-            </OpticalCard>
+            <div className="lg:col-span-5">
+              <ExportPanel />
+            </div>
           </div>
+
+          <OpticalCard className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="prism-mono text-xs font-semibold uppercase tracking-wider text-[var(--prism-accent)]">
+                {locale === "vi" ? "THÔNG SỐ NGUỒN SÁNG THỜI GIAN THỰC" : "LIVE TELEMETRY"}
+              </span>
+              <span className="prism-mono text-xs text-[var(--prism-muted)]">
+                {theme} · {mode} · {lightMode} · {Math.round(lightVector.angle)}°
+              </span>
+            </div>
+            <pre className="prism-inset prism-mono overflow-x-auto rounded-xl p-4 text-xs leading-relaxed text-[var(--prism-fg)]">
+{`[data-prism-theme="${theme}"][data-prism-mode="${mode}"][data-prism-refraction="${refraction}"]
+--prism-light-mode: ${lightMode};  --prism-light-x: ${lightVector.x}%;  --prism-light-y: ${lightVector.y}%;  --prism-light-angle: ${lightVector.angle}deg;  --prism-light-intensity: ${lightVector.intensity};`}
+            </pre>
+          </OpticalCard>
 
           <MaterialSwatchLab locale={locale} />
         </TabsContent>
@@ -120,9 +119,9 @@ export function StudiosPage({ locale }: StudiosPageProps) {
               <Badge variant="accent" dot>
                 {orbState.toUpperCase()}
               </Badge>
-              <h3 className="prism-display mt-2 text-lg font-semibold text-[var(--prism-fg)]">
+              <h2 className="prism-display mt-2 text-lg font-semibold text-[var(--prism-fg)]">
                 FloatingCommandOrb
-              </h3>
+              </h2>
               <p className="mt-1 text-xs text-[var(--prism-muted)]">
                 {locale === "vi"
                   ? "Chuyển trạng thái trợ lý quang học theo ngữ cảnh hội thoại."
@@ -177,33 +176,33 @@ export function StudiosPage({ locale }: StudiosPageProps) {
                 {
                   id: "n1",
                   app: "MCP Server",
-                  title: "8 Optical Tools Online",
-                  message: "Ready on stdio JSON-RPC 2.0",
-                  time: "now",
+                  title: locale === "vi" ? "8 Công cụ Quang học Sẵn sàng" : "8 Optical Tools Online",
+                  message: "JSON-RPC 2.0 stdio",
+                  time: locale === "vi" ? "vừa xong" : "now",
                   tone: "success",
                 },
                 {
                   id: "n2",
-                  app: "WCAG Guard",
-                  title: "Contrast Floor Locked",
-                  message: "All glass overlays >= 4.5:1",
+                  app: "WCAG AA",
+                  title: locale === "vi" ? "Đã khóa Sàn Tương phản" : "Contrast Floor Locked",
+                  message: locale === "vi" ? "10/10 tổ hợp ≥ 4.5:1" : "10/10 combos >= 4.5:1",
                   time: "2m",
                   tone: "accent",
                 },
               ]}
             />
             <CommandPalette
-              placeholder="Quick AI actions..."
+              placeholder={locale === "vi" ? "Lệnh AI nhanh..." : "Quick AI actions..."}
               items={[
                 {
                   id: "ai1",
-                  label: "Set Orb -> Listening",
+                  label: locale === "vi" ? "Đổi Orb -> Đang nghe" : "Set Orb -> Listening",
                   shortcut: "L",
                   onSelect: () => setOrbState("listening"),
                 },
                 {
                   id: "ai2",
-                  label: "Set Orb -> Thinking",
+                  label: locale === "vi" ? "Đổi Orb -> Đang suy luận" : "Set Orb -> Thinking",
                   shortcut: "T",
                   onSelect: () => setOrbState("thinking"),
                 },
@@ -232,14 +231,14 @@ export function StudiosPage({ locale }: StudiosPageProps) {
                   variant={bentoColumns === 2 ? "primary" : "glass"}
                   onClick={() => setBentoColumns(2)}
                 >
-                  2 Cols
+                  {locale === "vi" ? "2 Cột" : "2 Cols"}
                 </Button>
                 <Button
                   size="sm"
                   variant={bentoColumns === 3 ? "primary" : "glass"}
                   onClick={() => setBentoColumns(3)}
                 >
-                  3 Cols
+                  {locale === "vi" ? "3 Cột" : "3 Cols"}
                 </Button>
               </div>
             </div>
@@ -254,7 +253,15 @@ export function StudiosPage({ locale }: StudiosPageProps) {
               }}
             >
               {copiedJsx ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-              <span>{copiedJsx ? "JSX Copied" : "Copy React JSX"}</span>
+              <span>
+                {copiedJsx
+                  ? locale === "vi"
+                    ? "Đã chép JSX"
+                    : "JSX Copied"
+                  : locale === "vi"
+                    ? "Chép React JSX"
+                    : "Copy React JSX"}
+              </span>
             </Button>
           </OpticalCard>
 
@@ -265,15 +272,15 @@ export function StudiosPage({ locale }: StudiosPageProps) {
           >
             {[
               {
-                tag: "SURFACE 01",
+                tag: locale === "vi" ? "BỀ MẶT 01" : "SURFACE 01",
                 title: locale === "vi" ? "Kính Khúc Xạ Chủ Đạo" : "Primary Optical Panel",
                 body:
                   locale === "vi"
-                    ? "Di chuột qua bề mặt để quan sát ánh sáng specular và độ nghiêng quang học."
+                    ? "Di chuột qua bề mặt để quan sát ánh sáng phản chiếu và độ nghiêng quang học."
                     : "Move your cursor across this tile to feel local specular lighting and optional 3D tilt.",
               },
               {
-                tag: "SURFACE 02",
+                tag: locale === "vi" ? "BỀ MẶT 02" : "SURFACE 02",
                 title: locale === "vi" ? "Độ Sâu Đa Tầng" : "Multi-Tier Depth",
                 body:
                   locale === "vi"
@@ -281,12 +288,12 @@ export function StudiosPage({ locale }: StudiosPageProps) {
                     : "Contact shadow paired with 1px inset top rim keeps typography razor sharp.",
               },
               {
-                tag: "SURFACE 03",
+                tag: locale === "vi" ? "BỀ MẶT 03" : "SURFACE 03",
                 title: locale === "vi" ? "Sẵn Sàng Thương Mại" : "Production Ready",
                 body:
                   locale === "vi"
-                    ? "Chép mã JSX bên dưới hoặc cài trực tiếp qua @prism-ui/cli."
-                    : "Copy the generated JSX below or install directly via @prism-ui/cli.",
+                    ? "Chép mã JSX bên dưới hoặc cài trực tiếp qua shadcn Registry JSON."
+                    : "Copy the generated JSX below or install directly via shadcn Registry JSON.",
               },
             ].map((card) => (
               <OpticalCard

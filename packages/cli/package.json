@@ -1,6 +1,6 @@
 {
-  "name": "@prism-ui/cli",
-  "version": "1.0.0",
+  "name": "@trungtien-org/prism-ui-cli",
+  "version": "2.2.0",
   "description": "CLI and built-in stdio MCP server for scaffolding Prism UI optical components, registry items, and modular AI skills",
   "license": "MIT",
   "author": "trungtien-org",

@@ -1,25 +1,31 @@
 # Prism UI
 
-> **Optical Glass, Pointer-Reactive Lighting & Tactile Architectural Materials** component library for **React 19** & **Tailwind CSS v4**.
->
-> One unified accessible component API transforming smoothly across **5 physical surface materials** (`liquid-glass`, `acrylic`, `ceramic`, `anodized`, `obsidian`) × **Light / Dark** modes — powered by a 60fps rAF Light Rig, optional SVG optical refraction, subtle ceramic/glass Web Audio acoustics, dual npm + shadcn Registry JSON distribution, a built-in stdio MCP Server, and 10 modular AI Skills.
+[![CI](https://github.com/trungtien-org/prism-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/trungtien-org/prism-ui/actions/workflows/ci.yml)
+[![Deploy Docs](https://github.com/trungtien-org/prism-ui/actions/workflows/pages.yml/badge.svg)](https://trungtien-org.github.io/prism-ui/)
+[![Version](https://img.shields.io/badge/version-2.2.0-0ea5e9)](./CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-10b981)](./LICENSE)
 
-🌐 **Live Bilingual Showcase (EN / VI):** [https://trungtien-org.github.io/prism-ui/](https://trungtien-org.github.io/prism-ui/)  
+> **Free & Open-Source Liquid Glass + 4 Architectural Materials for shadcn, React 19 & Tailwind CSS v4.**
+>
+> **101+ free shadcn-ready registry items** (nearly 5× larger than 21-component kits and 100% MIT open-source vs $99 kits) switching seamlessly across **Liquid Glass**, **Frosted Acrylic**, and **3 exclusive physical materials nobody else builds** — **Japanese Ceramic**, **CNC Anodized Aluminum**, and **Volcanic Obsidian** — powered by a 60fps pointer Light Rig, mathematically verified WCAG 2.2 AA contrast across all 10 material × mode combinations, 76 geometric icons, a standalone CLI + stdio MCP server, and 10 modular AI Skills.
+
+🌐 **Live Bilingual Docs (EN / VI):** [https://trungtien-org.github.io/prism-ui/](https://trungtien-org.github.io/prism-ui/)  
+📋 **Changelog:** [CHANGELOG.md](./CHANGELOG.md) · [Live Releases](https://trungtien-org.github.io/prism-ui/releases)  
 📖 **Design Manifesto & Research:** [docs/research-and-manifesto.md](./docs/research-and-manifesto.md)  
 🤖 **LLMs Catalog:** [apps/web/public/llms.txt](./apps/web/public/llms.txt)
 
 ---
 
-## Showcase
+## Showcase (v2.2)
 
 ### Liquid Glass (Dark) — visionOS Optical Crystal & Pointer-Reactive Light Rig
 ![Prism UI Liquid Glass Dark Showcase](./docs/screenshots/hero-liquid-glass-dark.png)
 
-### Japanese Matte Ceramic (Light · Vietnamese) — Tactile Glazed Porcelain & Diacritic-Safe Typography
+### Japanese Matte Ceramic (Light · Vietnamese) — 100% Opaque Glazed Porcelain & Diacritic-Safe Typography
 ![Prism UI Ceramic Light Vietnamese Showcase](./docs/screenshots/studios-ceramic-light-vi.png)
 
-### Smoked Obsidian (Dark) — Commercial Spatial AI Workspace Template
-![Prism UI Obsidian Dark Templates](./docs/screenshots/templates-obsidian-dark.png)
+### Volcanic Obsidian (Dark) — Monochrome Piano Black & 1px Silver Spotlight Hairline
+![Prism UI Obsidian Dark Showcase](./docs/screenshots/templates-obsidian-dark.png)
 
 ---
 
@@ -27,26 +33,41 @@
 
 Switch globally or inside isolated preview canvases (`<PrismProvider target="self">`) via `data-prism-theme` and `data-prism-mode`:
 
-| Material | `data-prism-theme` | Optical Signature |
-|---|---|---|
-| **Liquid Glass** | `liquid-glass` | visionOS crystal depth, 24px blur, chromatic specular rim, optional SVG `feDisplacementMap` refraction |
-| **Acrylic** | `acrylic` | Architectural frosted mica with fine SVG micro-noise grain and clean edge-light hairlines |
-| **Ceramic** | `ceramic` | Japanese matte glazed porcelain with warm sculpted multi-tier elevation and crisp structural borders |
-| **Anodized** | `anodized` | CNC brushed aluminum with directional grain and pointer-following conic anisotropic sheen |
-| **Obsidian** | `obsidian` | Linear / Raycast / Vercel inspired sub-surface dark slate with razor 1px specular hairlines |
+| Material | `data-prism-theme` | Blur | Card Radius | Button Radius | Optical Signature |
+|---|---|---:|---:|---:|---|
+| **Liquid Glass** | `liquid-glass` | `28px` | `26px` | `9999px` (pill) | visionOS refractive crystal, chromatic specular rim, optional SVG `feDisplacementMap` refraction |
+| **Acrylic** | `acrylic` | `16px` | `14px` | `10px` | Frosted PMMA mica slab with micro-noise diffusion & uniform 4-sided laser-cut edges |
+| **Ceramic** *(exclusive)* | `ceramic` | `0px` (100% opaque) | `20px` | `16px` | Japanese matte glazed stoneware with warm sculpted elevation & terracotta/celadon glazes |
+| **Anodized** *(exclusive)* | `anodized` | `0px` (100% opaque) | `8px` | `6px` | CNC brushed titanium/aluminum with horizontal grain & liquid-metal anisotropic sheen |
+| **Obsidian** *(exclusive)* | `obsidian` | `10px` | `12px` | `8px` | Volcanic piano black (`#050507`) with razor 1px white-silver pointer spotlight hairline |
+
+All **10 material × Light/Dark combinations** are verified mathematically to pass **WCAG 2.1 AA (`>= 4.5:1`, minimum `5.49:1`)** in `npm test`.
 
 ---
 
-## Quick Start (Dual Distribution)
+## Quick Start
 
-### Option 1 — Standalone npm Package
+### Option 1 (Recommended — Works Immediately): shadcn Registry JSON
+
+Install any of the **101 free registry items** directly into any React 19 + Tailwind CSS v4 + shadcn project. Every item uses full HTTPS URL `registryDependencies` and rewrites imports cleanly to `@/components/ui/prism/*` and `@/lib/prism/*`:
+
 ```bash
-npm install prism-ui
+npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json
+npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/spatial-dock.json
+npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/button.json
+```
+
+Import the generated material stylesheet in `src/index.css`:
+
+```css
+@import "tailwindcss";
+@import "./styles/prism/index.css";
 ```
 
 ```tsx
-import { PrismProvider, OpticalCard, FloatingCommandOrb, Button } from "prism-ui";
-import "prism-ui/styles.css";
+import { PrismProvider } from "@/components/ui/prism/PrismProvider";
+import { OpticalCard } from "@/components/ui/prism/OpticalCard";
+import { Button } from "@/components/ui/prism/Button";
 
 export function App() {
   return (
@@ -58,7 +79,6 @@ export function App() {
     >
       <main className="prism-canvas min-h-screen p-8">
         <OpticalCard tilt chromatic>
-          <FloatingCommandOrb state="listening" label="Prism Copilot" />
           <Button variant="primary">Launch Optical Rig</Button>
         </OpticalCard>
       </main>
@@ -67,16 +87,20 @@ export function App() {
 }
 ```
 
-### Option 2 — `@prism-ui/cli` & shadcn-Compatible Registry JSON
-```bash
-npx @prism-ui/cli init
-npx @prism-ui/cli list
-npx @prism-ui/cli add prism-provider optical-card spatial-dock floating-command-orb
-```
+### Option 2 — Scoped Packages (`@trungtien-org/prism-ui` & `@trungtien-org/prism-ui-cli`)
 
-Or install any of the **101 registry items** directly with the shadcn CLI:
+> **Distribution note:** `@trungtien-org/prism-ui` and `@trungtien-org/prism-ui-cli` (`v2.2.0`) are currently distributed via GitHub / local tarball (`npm pack`) and are **not yet published to npmjs.org**. Do not run unscoped `npm install prism-ui`, as that package name belongs to an unrelated third-party author.
+
+The CLI bundles offline `r/*.json`, `llms.txt`, and all `10` modular skills inside `packages/cli/dist/assets/`, so it runs 100% standalone from any directory:
+
 ```bash
-npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json
+# From a cloned repo or local tarball:
+prism-ui init
+prism-ui list
+prism-ui add prism-provider optical-card spatial-dock
+prism-ui skill list
+prism-ui skill add all --claude
+prism-ui mcp
 ```
 
 ---
@@ -90,8 +114,8 @@ Connect Prism UI directly to **Claude Code**, **Cursor**, **Antigravity**, **Cod
 {
   "mcpServers": {
     "prism-ui": {
-      "command": "npx",
-      "args": ["-y", "@prism-ui/cli", "mcp"]
+      "command": "node",
+      "args": ["/path/to/prism-ui/packages/cli/dist/index.js", "mcp"]
     }
   }
 }
@@ -101,12 +125,6 @@ Connect Prism UI directly to **Claude Code**, **Cursor**, **Antigravity**, **Cod
 - **3 MCP Resources:** `prism://llms.txt`, `prism://registry.json`, `prism://skills/SKILL.md`
 
 ### 10 Modular `prism-*` AI Skills
-```bash
-npx @prism-ui/cli skill list
-npx @prism-ui/cli skill add all           # Installs to .agents/skills/
-npx @prism-ui/cli skill add all --claude  # Installs to .claude/skills/
-```
-
 Includes **4 executable audit/generator scripts** (`prism-optical-materials`, `prism-light-rig`, `prism-wcag-glass`, `prism-bilingual-typography`) and **6 optical playbooks** (`prism-refraction-optics`, `prism-spatial-layout`, `prism-tactile-acoustics`, `prism-ai-surfaces`, `prism-registry-authoring`, `prism-mcp-integration`).
 
 ---
@@ -121,7 +139,7 @@ Includes **4 executable audit/generator scripts** (`prism-optical-materials`, `p
   - *AI & Developer (6):* `AiAgentCard`, `ExecutionTrace`, `FullChat`, `PromptLibrary`, `GlassTerminal`, `NotificationCenter`
   - *Workspace & Productivity (9):* `AppShell`, `ControlCenter`, `FocusTimer`, `ProjectChecklist`, `ExportPanel`, `PalettePicker`, `Questionnaire`, `SpatialWindow`, `FolderDeck`
   - *SaaS & Delight (3):* `AuthCard`, `MarketingShowcase`, `Optical404`
-- **76 Minimal Geometric Icons:** `prism-ui/icons` (`1.65px` stroke geometric SVG pack)
+- **76 Minimal Geometric Icons:** `@trungtien-org/prism-ui/icons` (`1.65px` stroke geometric SVG pack)
 
 ---
 

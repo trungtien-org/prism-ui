@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="input"
@@ -31,7 +32,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             aria-invalid={invalid || undefined}
-            className="w-full bg-transparent text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full bg-transparent text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)] disabled:cursor-not-allowed disabled:opacity-50"
             {...props}
           />
           {trailingElement ? (

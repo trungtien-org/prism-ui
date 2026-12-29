@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="light-rig-control-bar"
@@ -99,7 +100,7 @@ export function LightRigControlBar({
                   setLightMode(m.id);
                 }}
                 className={cn(
-                  "cursor-pointer rounded-[var(--prism-radius-xs)] px-2 py-1.5 text-xs font-medium transition-all",
+                  "cursor-pointer rounded-[var(--prism-radius-xs)] px-2 py-1.5 text-xs font-medium transition-[transform,opacity,background-color,border-color,box-shadow]",
                   lightMode === m.id
                     ? "bg-[var(--prism-surface-elevated)] text-[var(--prism-fg)] shadow-[var(--prism-shadow-sm)]"
                     : "text-[var(--prism-muted)] hover:text-[var(--prism-fg)]",
@@ -126,7 +127,7 @@ export function LightRigControlBar({
                   setRefraction(r.id);
                 }}
                 className={cn(
-                  "cursor-pointer rounded-[var(--prism-radius-xs)] px-2 py-1.5 text-xs font-medium transition-all",
+                  "cursor-pointer rounded-[var(--prism-radius-xs)] px-2 py-1.5 text-xs font-medium transition-[transform,opacity,background-color,border-color,box-shadow]",
                   refraction === r.id
                     ? "bg-[var(--prism-surface-elevated)] text-[var(--prism-fg)] shadow-[var(--prism-shadow-sm)]"
                     : "text-[var(--prism-muted)] hover:text-[var(--prism-fg)]",

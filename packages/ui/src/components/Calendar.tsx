@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="calendar"
@@ -183,7 +184,7 @@ export function Calendar({
               onClick={() => handleDayClick(day)}
               aria-pressed={isSelectedSingle || isRangeEdge}
               className={cn(
-                "prism-focus-ring relative flex h-9 w-9 cursor-pointer flex-col items-center justify-center rounded-xl text-xs font-medium transition-all",
+                "prism-focus-ring relative flex h-9 w-9 cursor-pointer flex-col items-center justify-center rounded-xl text-xs font-medium transition-[transform,opacity,background-color,border-color,box-shadow]",
                 isSelectedSingle || isRangeEdge
                   ? "bg-[var(--prism-accent)] font-semibold text-[var(--prism-accent-fg)] shadow-[0_4px_14px_-2px_var(--prism-accent-glow)]"
                   : isInRange

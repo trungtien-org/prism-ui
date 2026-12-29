@@ -8,13 +8,13 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "prism-provider"
+    "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
   ],
   "files": [
     {
-      "path": "prism-ui/components/ScrollArea.tsx",
+      "path": "ui/prism/ScrollArea.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"scroll-area\"\n * type=\"ui\"\n * title=\"ScrollArea\"\n * description=\"Accessible optical scroll container built on @base-ui/react/scroll-area.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { ScrollArea as BaseScrollArea } from \"@base-ui/react/scroll-area\";\nimport { cn } from \"../lib/cn\";\n\nexport interface ScrollAreaProps {\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport function ScrollArea({ children, className }: ScrollAreaProps) {\n  return (\n    <BaseScrollArea.Root className={cn(\"relative overflow-hidden\", className)}>\n      <BaseScrollArea.Viewport className=\"h-full w-full overscroll-contain\">\n        {children}\n      </BaseScrollArea.Viewport>\n      <BaseScrollArea.Scrollbar\n        orientation=\"vertical\"\n        className=\"flex w-2 touch-none select-none p-0.5 transition-opacity\"\n      >\n        <BaseScrollArea.Thumb className=\"w-full rounded-full bg-[var(--prism-border-strong)]\" />\n      </BaseScrollArea.Scrollbar>\n    </BaseScrollArea.Root>\n  );\n}\n"
+      "content": "\"use client\";\n/**\n * @registry\n * name=\"scroll-area\"\n * type=\"ui\"\n * title=\"ScrollArea\"\n * description=\"Accessible optical scroll container built on @base-ui/react/scroll-area.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { ScrollArea as BaseScrollArea } from \"@base-ui/react/scroll-area\";\nimport { cn } from \"@/lib/prism/cn\";\n\nexport interface ScrollAreaProps {\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport function ScrollArea({ children, className }: ScrollAreaProps) {\n  return (\n    <BaseScrollArea.Root className={cn(\"relative overflow-hidden\", className)}>\n      <BaseScrollArea.Viewport className=\"h-full w-full overscroll-contain\">\n        {children}\n      </BaseScrollArea.Viewport>\n      <BaseScrollArea.Scrollbar\n        orientation=\"vertical\"\n        className=\"flex w-2 touch-none select-none p-0.5 transition-opacity\"\n      >\n        <BaseScrollArea.Thumb className=\"w-full rounded-full bg-[var(--prism-border-strong)]\" />\n      </BaseScrollArea.Scrollbar>\n    </BaseScrollArea.Root>\n  );\n}\n"
     }
   ]
 }

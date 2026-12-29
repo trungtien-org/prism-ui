@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="file-dropzone"
@@ -87,18 +88,24 @@ export function FileDropzone({
     onFilesChange?.(next);
   };
 
+  const openFilePicker = () => {
+    inputRef.current?.click();
+  };
+
+  const handleZoneKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      inputRef.current?.click();
+    }
+  };
+
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       <div
         role="button"
         tabIndex={0}
-        onClick={() => inputRef.current?.click()}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            inputRef.current?.click();
-          }
-        }}
+        onKeyDown={handleZoneKeyDown}
+        onClick={openFilePicker}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -110,7 +117,7 @@ export function FileDropzone({
           ingest(e.dataTransfer.files);
         }}
         className={cn(
-          "prism-surface prism-specular-card prism-focus-ring flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[var(--prism-radius-xl)] border-dashed px-6 py-8 text-center transition-all",
+          "prism-surface prism-specular-card prism-focus-ring flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[var(--prism-radius-xl)] border-dashed px-6 py-8 text-center transition-[transform,background-color,border-color,box-shadow]",
           dragging
             ? "scale-[1.01] border-[var(--prism-accent)] bg-[var(--prism-accent-soft)] shadow-[0_0_28px_-4px_var(--prism-accent-glow)]"
             : "border-[var(--prism-border-strong)] hover:border-[var(--prism-accent)]/70",

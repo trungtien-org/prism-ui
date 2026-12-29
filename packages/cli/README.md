@@ -1,14 +1,19 @@
-# @prism-ui/cli
+# @trungtien-org/prism-ui-cli
 
-CLI and built-in zero-dependency stdio MCP server for **Prism UI**.
+Standalone CLI and built-in zero-dependency stdio MCP server for **Prism UI** (v2.2.0), bundled with offline registry JSON (`r/*.json`), `llms.txt`, and 10 modular `prism-*` AI skills.
+
+> **Distribution note:** `@trungtien-org/prism-ui-cli` is currently distributed via GitHub / local tarball (not yet published to npmjs.org). For immediate zero-install component scaffolding, use the hosted shadcn Registry:
+> `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json`
+
+## Usage (from local tarball / built binary)
 
 ```bash
-npx @prism-ui/cli init
-npx @prism-ui/cli list
-npx @prism-ui/cli add prism-provider optical-card spatial-dock
-npx @prism-ui/cli skill list
-npx @prism-ui/cli skill add all
-npx @prism-ui/cli mcp
+prism-ui init
+prism-ui list
+prism-ui add prism-provider optical-card spatial-dock
+prism-ui skill list
+prism-ui skill add all
+prism-ui mcp
 ```
 
 Live docs: https://trungtien-org.github.io/prism-ui/

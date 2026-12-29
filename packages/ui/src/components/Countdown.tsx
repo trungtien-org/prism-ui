@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="countdown"
@@ -109,7 +110,7 @@ export function Countdown({
             >
               {String(u.value).padStart(2, "0")}
             </span>
-            <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-[var(--prism-muted)]">
+            <span className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-[var(--prism-muted)]">
               {u.label}
             </span>
           </div>

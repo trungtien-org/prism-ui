@@ -1,3 +1,4 @@
+"use client";
 import * as React from "react";
 import { cn } from "../lib/cn";
 import {
@@ -32,6 +33,8 @@ export interface PrismContextValue {
   setSound: (enabled: boolean) => void;
   reducedMotion: boolean;
   setReducedMotion: (reduced: boolean) => void;
+  reducedTransparency: boolean;
+  setReducedTransparency: (reduced: boolean) => void;
   playSound: (cue?: PrismSoundCue) => void;
 }
 
@@ -56,6 +59,8 @@ export interface PrismProviderProps {
   onSoundChange?: (enabled: boolean) => void;
   defaultReducedMotion?: boolean;
   reducedMotion?: boolean;
+  defaultReducedTransparency?: boolean;
+  reducedTransparency?: boolean;
   /**
    * "root" syncs data-prism-* attributes and light CSS variables to document.documentElement.
    * "self" isolates all tokens and pointer lighting inside the provider wrapper (ideal for multi-theme previews).
@@ -150,6 +155,8 @@ export function PrismProvider({
   onSoundChange,
   defaultReducedMotion = false,
   reducedMotion: controlledReducedMotion,
+  defaultReducedTransparency = false,
+  reducedTransparency: controlledReducedTransparency,
   target = "root",
   includeOpticalFilters = target === "root",
   className,
@@ -163,6 +170,8 @@ export function PrismProvider({
   const [internalSound, setInternalSound] = React.useState<boolean>(defaultSound);
   const [internalReducedMotion, setInternalReducedMotion] =
     React.useState<boolean>(defaultReducedMotion);
+  const [internalReducedTransparency, setInternalReducedTransparency] =
+    React.useState<boolean>(defaultReducedTransparency);
   const [lightVector, setLightVectorState] =
     React.useState<PrismLightVector>(DEFAULT_LIGHT_VECTOR);
 
@@ -176,6 +185,8 @@ export function PrismProvider({
   const refraction = controlledRefraction ?? internalRefraction;
   const sound = controlledSound ?? internalSound;
   const reducedMotion = controlledReducedMotion ?? internalReducedMotion;
+  const reducedTransparency =
+    controlledReducedTransparency ?? internalReducedTransparency;
 
   // Respect OS prefers-reduced-motion on initial client mount when uncontrolled
   React.useEffect(() => {
@@ -191,6 +202,21 @@ export function PrismProvider({
     mq.addEventListener?.("change", listener);
     return () => mq.removeEventListener?.("change", listener);
   }, [controlledReducedMotion]);
+
+  // Respect OS prefers-reduced-transparency on initial client mount when uncontrolled
+  React.useEffect(() => {
+    if (controlledReducedTransparency !== undefined || typeof window === "undefined") return;
+    if (typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-reduced-transparency: reduce)");
+    if (mq.matches) {
+      setInternalReducedTransparency(true);
+    }
+    const listener = (event: MediaQueryListEvent) => {
+      setInternalReducedTransparency(event.matches);
+    };
+    mq.addEventListener?.("change", listener);
+    return () => mq.removeEventListener?.("change", listener);
+  }, [controlledReducedTransparency]);
 
   const setTheme = React.useCallback(
     (next: PrismTheme) => {
@@ -243,6 +269,15 @@ export function PrismProvider({
     [controlledReducedMotion],
   );
 
+  const setReducedTransparency = React.useCallback(
+    (next: boolean) => {
+      if (controlledReducedTransparency === undefined) {
+        setInternalReducedTransparency(next);
+      }
+    },
+    [controlledReducedTransparency],
+  );
+
   const setLightVector = React.useCallback((partial: Partial<PrismLightVector>) => {
     setLightVectorState((prev) => {
       const next: PrismLightVector = {
@@ -278,8 +313,9 @@ export function PrismProvider({
     root.setAttribute("data-prism-mode", mode);
     root.setAttribute("data-prism-refraction", refraction);
     root.setAttribute("data-prism-reduced-motion", String(reducedMotion));
+    root.setAttribute("data-prism-reduced-transparency", String(reducedTransparency));
     applyLightVectorToElement(root, lightVector);
-  }, [target, theme, mode, refraction, reducedMotion, lightVector]);
+  }, [target, theme, mode, refraction, reducedMotion, reducedTransparency, lightVector]);
 
   // Sync light vector on self wrapper
   React.useEffect(() => {
@@ -390,6 +426,8 @@ export function PrismProvider({
       setSound,
       reducedMotion,
       setReducedMotion,
+      reducedTransparency,
+      setReducedTransparency,
       playSound,
     }),
     [
@@ -408,6 +446,8 @@ export function PrismProvider({
       setSound,
       reducedMotion,
       setReducedMotion,
+      reducedTransparency,
+      setReducedTransparency,
       playSound,
     ],
   );
@@ -421,6 +461,7 @@ export function PrismProvider({
           data-prism-mode={mode}
           data-prism-refraction={refraction}
           data-prism-reduced-motion={String(reducedMotion)}
+          data-prism-reduced-transparency={String(reducedTransparency)}
           className={cn("prism-canvas", className)}
         >
           {includeOpticalFilters ? <PrismOpticalFilters /> : null}
@@ -462,6 +503,8 @@ export function usePrism(): PrismContextValue {
       setSound: () => {},
       reducedMotion: false,
       setReducedMotion: () => {},
+      reducedTransparency: false,
+      setReducedTransparency: () => {},
       playSound: () => {},
     };
   }

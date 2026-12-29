@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="context-menu"
@@ -101,7 +102,7 @@ export function ContextMenu({ items, children, className }: ContextMenuProps) {
                   <span>{item.label}</span>
                 </span>
                 {item.shortcut ? (
-                  <span className="prism-mono text-[10px] text-[var(--prism-muted)]">
+                  <span className="prism-mono text-[11px] text-[var(--prism-muted)]">
                     {item.shortcut}
                   </span>
                 ) : null}

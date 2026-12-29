@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="data-flow"
@@ -134,9 +135,12 @@ export function DataFlow({
                 playSound("glass");
                 setSelectedId(node.id);
               }}
-              style={{ left: `${node.x}%`, top: `${node.y}%` }}
+              style={{
+                left: `calc(${node.x}% - 64px)`,
+                top: `calc(${node.y}% - 22px)`,
+              }}
               className={cn(
-                "prism-surface prism-focus-ring absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-2xl px-3 py-2 text-left transition-all",
+                "prism-surface prism-focus-ring absolute cursor-pointer rounded-2xl px-3 py-2 text-left transition-[transform,border-color,box-shadow]",
                 active
                   ? "z-10 scale-105 border-[var(--prism-accent)] shadow-[0_0_24px_-4px_var(--prism-accent-glow)]"
                   : "hover:border-[var(--prism-border-strong)]",
@@ -150,7 +154,7 @@ export function DataFlow({
                   <p className="text-[11px] font-semibold whitespace-nowrap text-[var(--prism-fg)]">
                     {node.label}
                   </p>
-                  <p className="prism-mono text-[10px] whitespace-nowrap text-[var(--prism-muted)]">
+                  <p className="prism-mono text-[11px] whitespace-nowrap text-[var(--prism-muted)]">
                     {node.metric ?? node.subtitle}
                   </p>
                 </div>

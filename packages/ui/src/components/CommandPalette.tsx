@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="command-palette"
@@ -84,7 +85,7 @@ export function CommandPalette({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           aria-label={placeholder}
-          className="w-full bg-transparent text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] focus:outline-none"
+          className="w-full bg-transparent text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
         />
         <Kbd>ESC</Kbd>
       </div>

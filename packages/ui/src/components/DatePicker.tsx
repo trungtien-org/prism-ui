@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="date-picker"
@@ -89,7 +90,7 @@ export function DatePicker({
 
       <BasePopover.Portal>
         <BasePopover.Positioner align="start" sideOffset={8} className="z-50">
-          <BasePopover.Popup className="outline-none">
+          <BasePopover.Popup className="outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]">
             <div className="flex flex-col gap-2">
               <Calendar
                 selected={selected}

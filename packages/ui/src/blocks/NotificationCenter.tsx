@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="notification-center"
@@ -147,7 +148,7 @@ export function NotificationCenter({
                     <p className="text-xs font-semibold text-[var(--prism-fg)]">
                       {item.title}
                     </p>
-                    <span className="prism-mono text-[10px] text-[var(--prism-muted)]">
+                    <span className="prism-mono text-[11px] text-[var(--prism-muted)]">
                       {item.time}
                     </span>
                   </div>

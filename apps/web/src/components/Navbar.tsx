@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   Button,
   IconButton,
+  MenuIcon,
   MoonIcon,
   PRISM_THEMES,
   PrismLogoIcon,
@@ -9,16 +10,15 @@ import {
   SunIcon,
   VolumeOffIcon,
   VolumeOnIcon,
-  MenuIcon,
   cn,
   usePrism,
   type PrismTheme,
-} from "prism-ui";
+} from "@trungtien-org/prism-ui";
 import { COPY, type Locale, type PageId } from "../i18n/translations";
+import { pageToPath, useRouter } from "../lib/router";
 
 interface NavbarProps {
-  page: PageId;
-  onPageChange: (page: PageId) => void;
+  activePage: PageId | null;
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
 }
@@ -29,16 +29,18 @@ const NAV_ORDER: readonly PageId[] = [
   "blocks",
   "studios",
   "templates",
-  "ecosystem",
+  "icons",
+  "skills",
+  "releases",
 ];
 
 export function Navbar({
-  page,
-  onPageChange,
+  activePage,
   locale,
   onLocaleChange,
 }: NavbarProps) {
   const { theme, setTheme, mode, toggleMode, sound, setSound, playSound } = usePrism();
+  const { navigatePage, hrefFor } = useRouter();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const t = COPY[locale];
 
@@ -49,12 +51,15 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
-      <div className="prism-surface-elevated prism-specular-card mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-[var(--prism-radius-xl)] px-4 py-2.5">
+      <div className="prism-surface-elevated prism-specular-card mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-[var(--prism-radius-xl)] px-3.5 py-2.5 sm:px-4">
         {/* Brand */}
-        <button
-          type="button"
-          onClick={() => onPageChange("home")}
-          className="prism-focus-ring flex cursor-pointer items-center gap-2.5 rounded-xl px-1 py-0.5 text-left"
+        <a
+          href={hrefFor("/")}
+          onClick={(e) => {
+            e.preventDefault();
+            navigatePage("home");
+          }}
+          className="prism-focus-ring flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl px-1 py-0.5 text-left"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] shadow-[0_6px_18px_-4px_var(--prism-accent-glow)]">
             <PrismLogoIcon size={19} />
@@ -63,33 +68,39 @@ export function Navbar({
             <span className="prism-display text-sm font-bold tracking-tight text-[var(--prism-fg)]">
               Prism UI
             </span>
-            <span className="prism-mono text-[10px] text-[var(--prism-muted)]">
-              v2.1 · Optical
+            <span className="prism-mono text-[11px] text-[var(--prism-muted)]">
+              v2.2 · shadcn
             </span>
           </span>
-        </button>
+        </a>
 
         {/* Primary Desktop Navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
-          {NAV_ORDER.map((id) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => {
-                playSound("soft");
-                onPageChange(id);
-              }}
-              aria-current={page === id ? "page" : undefined}
-              className={cn(
-                "prism-focus-ring cursor-pointer rounded-xl px-3.5 py-1.5 text-sm font-medium transition-all",
-                page === id
-                  ? "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
-                  : "text-[var(--prism-fg-secondary)] hover:bg-[var(--prism-surface-inset)] hover:text-[var(--prism-fg)]",
-              )}
-            >
-              {t.nav[id]}
-            </button>
-          ))}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 xl:flex">
+          {NAV_ORDER.map((id) => {
+            const to = pageToPath(id);
+            const active = activePage === id;
+            return (
+              <a
+                key={id}
+                href={hrefFor(to)}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  playSound("soft");
+                  navigatePage(id);
+                }}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "prism-focus-ring whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors",
+                  active
+                    ? "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
+                    : "text-[var(--prism-fg-secondary)] hover:bg-[var(--prism-surface-inset)] hover:text-[var(--prism-fg)]",
+                )}
+              >
+                {t.nav[id]}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right Controls: Material Dots + Mode + Locale + Sound */}
@@ -110,7 +121,7 @@ export function Navbar({
                   aria-pressed={active}
                   onClick={() => handleMaterial(mat.id)}
                   className={cn(
-                    "prism-focus-ring flex h-6 cursor-pointer items-center gap-1.5 rounded-full px-2 text-[11px] font-medium transition-all",
+                    "prism-focus-ring flex h-6 cursor-pointer items-center gap-1.5 rounded-full px-2 text-[11px] font-medium transition-colors",
                     active
                       ? "bg-[var(--prism-surface-elevated)] text-[var(--prism-fg)] shadow-[var(--prism-shadow-sm)]"
                       : "text-[var(--prism-muted)] hover:text-[var(--prism-fg)]",
@@ -124,7 +135,7 @@ export function Navbar({
                     }}
                   />
                   {active ? (
-                    <span className="hidden xl:inline">
+                    <span className="hidden 2xl:inline">
                       {locale === "vi" ? mat.nameVi : mat.name}
                     </span>
                   ) : null}
@@ -139,7 +150,7 @@ export function Navbar({
               playSound("tap");
               onLocaleChange(locale === "en" ? "vi" : "en");
             }}
-            aria-label="Toggle language EN/VI"
+            aria-label={locale === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh"}
             className="prism-interactive prism-focus-ring prism-mono inline-flex h-8.5 cursor-pointer items-center justify-center rounded-xl border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2.5 text-xs font-semibold text-[var(--prism-fg)]"
           >
             {locale === "en" ? "VI" : "EN"}
@@ -168,15 +179,15 @@ export function Navbar({
             {sound ? <VolumeOnIcon size={15} /> : <VolumeOffIcon size={15} />}
           </IconButton>
 
-          {/* Mobile drawer trigger */}
-          <div className="lg:hidden">
+          {/* Mobile & Tablet drawer trigger */}
+          <div className="xl:hidden">
             <Sheet
               open={mobileOpen}
               onOpenChange={setMobileOpen}
-              title="Prism UI"
-              description={locale === "vi" ? "Điều hướng & Chất liệu" : "Navigation & Materials"}
+              title="Prism UI v2.2"
+              description={locale === "vi" ? "Điều hướng & 5 Chất liệu" : "Navigation & 5 Materials"}
               trigger={
-                <IconButton size="sm" variant="glass" aria-label="Open menu">
+                <IconButton size="sm" variant="glass" aria-label={locale === "vi" ? "Mở menu" : "Open menu"}>
                   <MenuIcon size={16} />
                 </IconButton>
               }
@@ -186,10 +197,10 @@ export function Navbar({
                   {NAV_ORDER.map((id) => (
                     <Button
                       key={id}
-                      variant={page === id ? "primary" : "glass"}
+                      variant={activePage === id ? "primary" : "glass"}
                       className="justify-start"
                       onClick={() => {
-                        onPageChange(id);
+                        navigatePage(id);
                         setMobileOpen(false);
                       }}
                     >

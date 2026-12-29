@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="action-button"
@@ -85,7 +86,7 @@ export function ActionButton({
       aria-busy={status === "loading"}
       onClick={handleClick}
       className={cn(
-        "min-w-32 transition-all",
+        "min-w-32 transition-[transform,opacity,background-color,border-color,box-shadow]",
         status === "success" &&
           "border-[var(--prism-success)] bg-[var(--prism-success-soft)] text-[var(--prism-success)]",
         className,

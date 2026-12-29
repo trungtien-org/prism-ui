@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="app-shell"
@@ -61,7 +62,7 @@ export function AppShell({
       {/* Frosted Sidebar */}
       <aside
         className={cn(
-          "flex shrink-0 flex-col gap-2 border-r border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] p-3 transition-all",
+          "flex shrink-0 flex-col gap-2 border-r border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] p-3 transition-[transform,opacity,background-color,border-color,box-shadow]",
           collapsed ? "w-16" : "w-48",
         )}
       >
@@ -108,7 +109,7 @@ export function AppShell({
                   {!collapsed ? <span className="truncate">{item.label}</span> : null}
                 </span>
                 {!collapsed && item.badge ? (
-                  <span className="prism-mono text-[10px] opacity-75">{item.badge}</span>
+                  <span className="prism-mono text-[11px] opacity-75">{item.badge}</span>
                 ) : null}
               </button>
             );

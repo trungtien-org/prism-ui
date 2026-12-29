@@ -6,13 +6,13 @@
   "description": "Tactile sculpted keycap badge for keyboard shortcuts.",
   "dependencies": [],
   "registryDependencies": [
-    "prism-provider"
+    "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
   ],
   "files": [
     {
-      "path": "prism-ui/components/Kbd.tsx",
+      "path": "ui/prism/Kbd.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"kbd\"\n * type=\"ui\"\n * title=\"Kbd\"\n * description=\"Tactile sculpted keycap badge for keyboard shortcuts.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Kbd({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLElement>) {\n  return (\n    <kbd\n      className={cn(\n        \"prism-mono inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-[6px] border border-[var(--prism-border-strong)] bg-[var(--prism-surface-subtle)] px-1.5 text-[11px] font-medium text-[var(--prism-fg-secondary)] shadow-[inset_0_-1px_0_var(--prism-inner-shadow)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n/**\n * @registry\n * name=\"kbd\"\n * type=\"ui\"\n * title=\"Kbd\"\n * description=\"Tactile sculpted keycap badge for keyboard shortcuts.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/prism/cn\";\n\nexport function Kbd({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLElement>) {\n  return (\n    <kbd\n      className={cn(\n        \"prism-mono inline-flex h-5.5 min-w-5.5 items-center justify-center rounded-[6px] border border-[var(--prism-border-strong)] bg-[var(--prism-surface-subtle)] px-1.5 text-[11px] font-medium text-[var(--prism-fg-secondary)] shadow-[inset_0_-1px_0_var(--prism-inner-shadow)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

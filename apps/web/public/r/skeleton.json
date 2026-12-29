@@ -6,13 +6,13 @@
   "description": "Translucent light-sweep loading placeholder honoring reduced-motion.",
   "dependencies": [],
   "registryDependencies": [
-    "prism-provider"
+    "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
   ],
   "files": [
     {
-      "path": "prism-ui/components/Skeleton.tsx",
+      "path": "ui/prism/Skeleton.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"skeleton\"\n * type=\"ui\"\n * title=\"Skeleton\"\n * description=\"Translucent light-sweep loading placeholder honoring reduced-motion.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {\n  rounded?: \"sm\" | \"md\" | \"lg\" | \"full\";\n}\n\nexport function Skeleton({\n  className,\n  rounded = \"md\",\n  ...props\n}: SkeletonProps) {\n  const radius =\n    rounded === \"full\"\n      ? \"rounded-full\"\n      : rounded === \"sm\"\n        ? \"rounded-[var(--prism-radius-xs)]\"\n        : rounded === \"lg\"\n          ? \"rounded-[var(--prism-radius-lg)]\"\n          : \"rounded-[var(--prism-radius-sm)]\";\n\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\"prism-skeleton-shimmer border border-[var(--prism-border)]/50\", radius, className)}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n/**\n * @registry\n * name=\"skeleton\"\n * type=\"ui\"\n * title=\"Skeleton\"\n * description=\"Translucent light-sweep loading placeholder honoring reduced-motion.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/prism/cn\";\n\nexport interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {\n  rounded?: \"sm\" | \"md\" | \"lg\" | \"full\";\n}\n\nexport function Skeleton({\n  className,\n  rounded = \"md\",\n  ...props\n}: SkeletonProps) {\n  const radius =\n    rounded === \"full\"\n      ? \"rounded-full\"\n      : rounded === \"sm\"\n        ? \"rounded-[var(--prism-radius-xs)]\"\n        : rounded === \"lg\"\n          ? \"rounded-[var(--prism-radius-lg)]\"\n          : \"rounded-[var(--prism-radius-sm)]\";\n\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\"prism-skeleton-shimmer border border-[var(--prism-border)]/50\", radius, className)}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

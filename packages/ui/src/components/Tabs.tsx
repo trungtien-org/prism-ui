@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="tabs"
@@ -77,7 +78,7 @@ export function TabsTrigger({
       value={value}
       disabled={disabled}
       className={cn(
-        "prism-focus-ring inline-flex cursor-pointer items-center gap-2 rounded-[var(--prism-radius-sm)] px-3.5 py-1.5 text-sm font-medium text-[var(--prism-muted)] transition-all",
+        "prism-focus-ring inline-flex cursor-pointer items-center gap-2 rounded-[var(--prism-radius-sm)] px-3.5 py-1.5 text-sm font-medium text-[var(--prism-muted)] transition-[transform,opacity,background-color,border-color,box-shadow]",
         "hover:text-[var(--prism-fg)]",
         "data-[selected]:bg-[var(--prism-surface-elevated)] data-[selected]:text-[var(--prism-fg)] data-[selected]:shadow-[var(--prism-shadow-sm)]",
         "disabled:pointer-events-none disabled:opacity-45",
@@ -99,7 +100,7 @@ export function TabsContent({
   children: React.ReactNode;
 }) {
   return (
-    <BaseTabs.Panel value={value} className={cn("outline-none", className)}>
+    <BaseTabs.Panel value={value} className={cn("outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]", className)}>
       {children}
     </BaseTabs.Panel>
   );

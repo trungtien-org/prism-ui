@@ -36,7 +36,7 @@ import {
   TerminalIcon,
   ThermometerIcon,
   WalletIcon,
-} from "prism-ui";
+} from "@trungtien-org/prism-ui";
 import { COPY, type Locale } from "../i18n/translations";
 
 interface TemplatesPageProps {
@@ -46,7 +46,6 @@ interface TemplatesPageProps {
 export function TemplatesPage({ locale }: TemplatesPageProps) {
   const t = COPY[locale];
 
-  // Smart Home state
   const [cabinTemp, setCabinTemp] = React.useState(22);
   const [devices, setDevices] = React.useState({
     atelierLamp: true,
@@ -55,19 +54,18 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
     smartLock: true,
   });
 
-  // Fintech state
   const [cardFrozen, setCardFrozen] = React.useState(false);
-
-  // Spatial AI state
   const [aiDock, setAiDock] = React.useState("copilot");
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 pt-8 pb-20">
       <div className="flex flex-col gap-2">
         <Badge variant="accent" className="w-fit">
-          3 FULL-APP COMMERCIAL TEMPLATES
+          {locale === "vi"
+            ? "3 MẪU ỨNG DỤNG THƯƠNG MẠI HOÀN CHỈNH"
+            : "3 FULL-APP COMMERCIAL TEMPLATES"}
         </Badge>
-        <h1 className="prism-display text-3xl font-bold text-[var(--prism-fg)] sm:text-4xl">
+        <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.templates.title}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
@@ -91,7 +89,7 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                   <Avatar alt="Prism Lead" status="online" />
                   <div>
                     <p className="text-sm font-semibold text-[var(--prism-fg)]">
-                      Spatial Studio
+                      {locale === "vi" ? "Không gian Studio" : "Spatial Studio"}
                     </p>
                     <p className="text-xs text-[var(--prism-muted)]">
                       {locale === "vi" ? "Phiên làm việc quang học" : "Active Optical Session"}
@@ -99,7 +97,7 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                   </div>
                 </div>
                 <Badge variant="success" dot>
-                  Live
+                  {locale === "vi" ? "Trực tuyến" : "Live"}
                 </Badge>
               </div>
 
@@ -108,7 +106,7 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                   size="lg"
                   state="listening"
                   label={locale === "vi" ? "Trợ lý Quang học" : "Optical Copilot"}
-                  sublabel="128k Context · 14ms TTFT"
+                  sublabel={locale === "vi" ? "Ngữ cảnh 128k · 14ms" : "128k Context · 14ms TTFT"}
                 />
               </div>
 
@@ -129,14 +127,17 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
 
             <div className="lg:col-span-5">
               <AiPromptConsole
-                title="Prism Spatial Copilot"
+                title={locale === "vi" ? "Trợ lý Điều phối Prism" : "Prism Spatial Copilot"}
                 modelLabel="Optical-4.5"
+                placeholder={
+                  locale === "vi" ? "Nhập yêu cầu cho Prism AI…" : "Ask Prism AI…"
+                }
                 suggestions={
                   locale === "vi"
                     ? [
-                        "Tạo dashboard kính lỏng",
+                        "Tạo bảng điều khiển kính lỏng",
                         "Kiểm tra tương phản WCAG",
-                        "Cấu hình MCP Server",
+                        "Cấu hình máy chủ MCP",
                       ]
                     : [
                         "Draft liquid-glass dashboard",
@@ -154,24 +155,24 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                   {
                     id: "t1",
                     app: "Registry",
-                    title: "101 items synced",
-                    message: "shadcn JSON + llms.txt ready",
+                    title: locale === "vi" ? "Đã đồng bộ 101 mục" : "101 items synced",
+                    message: locale === "vi" ? "shadcn JSON + llms.txt sẵn sàng" : "shadcn JSON + llms.txt ready",
                     time: "1m",
                     tone: "accent",
                   },
                   {
                     id: "t2",
                     app: "Visual QA",
-                    title: "10/10 scenes verified",
-                    message: "5 materials × Light & Dark",
+                    title: locale === "vi" ? "Đạt 10/10 cảnh quay" : "10/10 scenes verified",
+                    message: locale === "vi" ? "5 chất liệu × Sáng & Tối" : "5 materials × Light & Dark",
                     time: "4m",
                     tone: "success",
                   },
                   {
                     id: "t3",
                     app: "Light Rig",
-                    title: "60fps rAF throttle",
-                    message: "Auto-pauses on hidden tabs",
+                    title: locale === "vi" ? "Tối ưu rAF 60fps" : "60fps rAF throttle",
+                    message: locale === "vi" ? "Tự nghỉ khi ẩn tab" : "Auto-pauses on hidden tabs",
                     time: "9m",
                     tone: "info",
                   },
@@ -185,10 +186,10 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
               activeId={aiDock}
               onSelect={setAiDock}
               items={[
-                { id: "copilot", label: "Copilot", icon: <SparklesIcon size={18} /> },
-                { id: "optics", label: "Optics", icon: <ApertureIcon size={18} /> },
+                { id: "copilot", label: locale === "vi" ? "Trợ lý" : "Copilot", icon: <SparklesIcon size={18} /> },
+                { id: "optics", label: locale === "vi" ? "Quang học" : "Optics", icon: <ApertureIcon size={18} /> },
                 { id: "terminal", label: "CLI", icon: <TerminalIcon size={18} /> },
-                { id: "compute", label: "Compute", icon: <CpuIcon size={18} /> },
+                { id: "compute", label: locale === "vi" ? "Tính toán" : "Compute", icon: <CpuIcon size={18} /> },
               ]}
             />
           </div>
@@ -241,15 +242,15 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                     <TableHead>{locale === "vi" ? "Tài sản" : "Asset"}</TableHead>
                     <TableHead>{locale === "vi" ? "Tỷ trọng" : "Allocation"}</TableHead>
                     <TableHead>{locale === "vi" ? "Giá trị" : "Valuation"}</TableHead>
-                    <TableHead>{locale === "vi" ? "24h" : "24h"}</TableHead>
+                    <TableHead>24h</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {[
-                    ["US Treasury T-Bills", "42%", "$1,041,986", "+0.18%", true],
-                    ["Global Tech Index", "34%", "$843,512", "+2.42%", true],
-                    ["Architectural Real Estate", "15%", "$372,138", "+0.65%", true],
-                    ["Multi-Currency Cash", "9%", "$223,284", "+0.04%", true],
+                    [locale === "vi" ? "Trái phiếu Kho bạc Mỹ" : "US Treasury T-Bills", "42%", "$1,041,986", "+0.18%"],
+                    [locale === "vi" ? "Chỉ số Công nghệ Toàn cầu" : "Global Tech Index", "34%", "$843,512", "+2.42%"],
+                    [locale === "vi" ? "Bất động sản Kiến trúc" : "Architectural Real Estate", "15%", "$372,138", "+0.65%"],
+                    [locale === "vi" ? "Tiền mặt Đa ngoại tệ" : "Multi-Currency Cash", "9%", "$223,284", "+0.04%"],
                   ].map(([name, alloc, val, change]) => (
                     <TableRow key={String(name)}>
                       <TableCell className="font-semibold text-[var(--prism-fg)]">
@@ -292,7 +293,7 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                   TITANIUM ANODIZED · **** 4829
                 </span>
                 <span className="prism-display prism-mono text-2xl font-semibold text-[var(--prism-fg)]">
-                  $48,500 / mo
+                  $48,500 / {locale === "vi" ? "tháng" : "mo"}
                 </span>
                 <LiquidProgressBar value={34} size="sm" tone="accent" />
               </div>
@@ -341,7 +342,7 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
             <SmartDeviceTile
               name={locale === "vi" ? "Đèn Gốm Atelier" : "Atelier Floor Lamp"}
               room={locale === "vi" ? "Phòng khách" : "Living Room"}
-              statusText={devices.atelierLamp ? "2700K · 74%" : "Off"}
+              statusText={devices.atelierLamp ? "2700K · 74%" : locale === "vi" ? "Đã tắt" : "Off"}
               metric={devices.atelierLamp ? "18W" : "0W"}
               icon={<LampIcon size={20} />}
               active={devices.atelierLamp}
@@ -350,7 +351,15 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
             <SmartDeviceTile
               name={locale === "vi" ? "Lọc khí HEPA" : "HEPA Air Purifier"}
               room={locale === "vi" ? "Phòng ngủ" : "Studio Suite"}
-              statusText={devices.airPurifier ? "AQI 12 · Quiet" : "Standby"}
+              statusText={
+                devices.airPurifier
+                  ? locale === "vi"
+                    ? "AQI 12 · Êm dịu"
+                    : "AQI 12 · Quiet"
+                  : locale === "vi"
+                    ? "Chế độ chờ"
+                    : "Standby"
+              }
               metric={devices.airPurifier ? "24 dB" : "—"}
               icon={<FanIcon size={20} />}
               active={devices.airPurifier}
@@ -359,7 +368,15 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
             <SmartDeviceTile
               name={locale === "vi" ? "Sưởi Sàn Gốm" : "Radiant Floor"}
               room={locale === "vi" ? "Phòng tắm" : "Spa Bath"}
-              statusText={devices.ceramicHeater ? "26°C Warm" : "Eco Idle"}
+              statusText={
+                devices.ceramicHeater
+                  ? locale === "vi"
+                    ? "26°C Ấm"
+                    : "26°C Warm"
+                  : locale === "vi"
+                    ? "Tiết kiệm"
+                    : "Eco Idle"
+              }
               metric={devices.ceramicHeater ? "26°C" : "21°C"}
               icon={<ThermometerIcon size={20} />}
               active={devices.ceramicHeater}
@@ -368,13 +385,21 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
             <SmartDeviceTile
               name={locale === "vi" ? "Khóa An ninh Cửa" : "Entry Smart Lock"}
               room={locale === "vi" ? "Sảnh chính" : "Foyer"}
-              statusText={devices.smartLock ? "Deadbolt Locked" : "Unlocked"}
+              statusText={
+                devices.smartLock
+                  ? locale === "vi"
+                    ? "Đã chốt an toàn"
+                    : "Deadbolt Locked"
+                  : locale === "vi"
+                    ? "Đang mở"
+                    : "Unlocked"
+              }
               metric="FaceID"
               icon={<LockIcon size={20} />}
               active={devices.smartLock}
               onToggle={(v) => setDevices((d) => ({ ...d, smartLock: v }))}
             />
-            <OpticalCard className="sm:col-span-2 flex items-center justify-between gap-4">
+            <OpticalCard className="flex items-center justify-between gap-4 sm:col-span-2">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]">
                   <HomeIcon size={18} />
@@ -390,7 +415,7 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                   </p>
                 </div>
               </div>
-              <Badge variant="accent">Scene</Badge>
+              <Badge variant="accent">{locale === "vi" ? "Ngữ cảnh" : "Scene"}</Badge>
             </OpticalCard>
           </div>
 

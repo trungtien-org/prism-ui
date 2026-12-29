@@ -1,17 +1,18 @@
 ---
 name: prism-mcp-integration
-description: Connect @prism-ui/cli's built-in stdio MCP server to Claude Code, Cursor, Antigravity, Codex, and Windsurf.
+description: Connect @trungtien-org/prism-ui-cli's built-in stdio MCP server to Claude Code, Cursor, Antigravity, Codex, and Windsurf.
 ---
 
 # Built-in `prism-ui mcp` & Multi-Agent Setup
 
-Configure any MCP-capable IDE or agent:
+Configure any MCP-capable IDE or agent using the local `@trungtien-org/prism-ui-cli` binary (bundled with offline registry & skills):
+
 ```json
 {
   "mcpServers": {
     "prism-ui": {
-      "command": "npx",
-      "args": ["-y", "@prism-ui/cli", "mcp"]
+      "command": "node",
+      "args": ["/path/to/prism-ui/packages/cli/dist/index.js", "mcp"]
     }
   }
 }

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="kanban-board"
@@ -99,7 +100,7 @@ export function KanbanBoard({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Quick add card..."
-            className="prism-inset h-8.5 w-44 rounded-xl px-3 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none"
+            className="prism-inset h-8.5 w-44 rounded-xl px-3 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
           />
           <button
             type="submit"
@@ -124,7 +125,7 @@ export function KanbanBoard({
                 <span className="text-xs font-semibold text-[var(--prism-fg)]">
                   {col.label}
                 </span>
-                <span className="prism-mono rounded-full bg-[var(--prism-surface)] px-2 py-0.5 text-[10px] text-[var(--prism-muted)]">
+                <span className="prism-mono rounded-full bg-[var(--prism-surface)] px-2 py-0.5 text-[11px] text-[var(--prism-muted)]">
                   {colCards.length}
                 </span>
               </div>

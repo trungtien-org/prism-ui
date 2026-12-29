@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="glass-terminal"
@@ -28,7 +29,7 @@ export function GlassTerminal({
   const { theme, mode, refraction, playSound } = usePrism();
   const [input, setInput] = React.useState("");
   const [lines, setLines] = React.useState<TerminalLine[]>([
-    { id: "init-1", kind: "accent", text: "Prism UI Optical Shell v2.0 · Type 'help' to list commands." },
+    { id: "init-1", kind: "accent", text: "Prism UI Optical Shell v2.2 · Type 'help' to list commands." },
     { id: "init-2", kind: "out", text: "Ready: 101 registry items · 5 physical materials · MCP stdio online." },
   ]);
 
@@ -57,7 +58,7 @@ export function GlassTerminal({
     } else if (cmd === "ls") {
       response = "packages/ui (58 ui, 40 blocks, 76 icons)  packages/cli  apps/web  skills/";
     } else if (cmd === "prism") {
-      response = "npx @prism-ui/cli add optical-card data-table ai-agent-card";
+      response = "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json";
       kind = "accent";
     }
 
@@ -86,7 +87,7 @@ export function GlassTerminal({
           <TerminalIcon size={12} />
           {title}
         </span>
-        <span className="prism-mono text-[10px] text-[var(--prism-accent)]">{theme}</span>
+        <span className="prism-mono text-[11px] text-[var(--prism-accent)]">{theme}</span>
       </div>
 
       <div className="prism-mono flex h-48 flex-col gap-1.5 overflow-y-auto p-4 text-xs">
@@ -120,7 +121,7 @@ export function GlassTerminal({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type 'help', 'status', or 'prism'..."
-          className="prism-mono w-full bg-transparent text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none"
+          className="prism-mono prism-focus-ring w-full rounded bg-transparent px-1 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)]"
         />
       </form>
     </div>

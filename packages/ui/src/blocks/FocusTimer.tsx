@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="focus-timer"
@@ -114,7 +115,7 @@ export function FocusTimer({ className }: FocusTimerProps) {
           <span className="prism-mono text-2xl font-bold text-[var(--prism-fg)] tabular-nums">
             {String(mins).padStart(2, "0")}:{String(secs).padStart(2, "0")}
           </span>
-          <span className="text-[10px] font-medium uppercase tracking-wider text-[var(--prism-muted)]">
+          <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--prism-muted)]">
             Session #{sessions}
           </span>
         </div>

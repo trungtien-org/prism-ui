@@ -1,6 +1,6 @@
 {
-  "name": "prism-ui",
-  "version": "1.0.0",
+  "name": "@trungtien-org/prism-ui",
+  "version": "2.2.0",
   "description": "Optical Glass, Pointer-Reactive Lighting & Tactile Architectural Materials component library for React 19 & Tailwind CSS v4 (liquid-glass, acrylic, ceramic, anodized, obsidian)",
   "license": "MIT",
   "author": "trungtien-org",

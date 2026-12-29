@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prism UI — Redirecting…</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var pathSegmentsToKeep = l.pathname.indexOf("/prism-ui/") === 0 ? 1 : 0;
+        var base = pathSegmentsToKeep
+          ? "/" + l.pathname.split("/").slice(1, 1 + pathSegmentsToKeep).join("/")
+          : "";
+        var route = l.pathname.slice(base.length) || "/";
+        var target =
+          l.protocol +
+          "//" +
+          l.hostname +
+          (l.port ? ":" + l.port : "") +
+          base +
+          "/?__p=" +
+          encodeURIComponent(route + l.search + l.hash);
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

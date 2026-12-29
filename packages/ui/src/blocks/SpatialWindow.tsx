@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="spatial-window"
@@ -35,7 +36,7 @@ export function SpatialWindow({
   return (
     <div
       className={cn(
-        "prism-surface-elevated prism-specular-card flex flex-col overflow-hidden rounded-[var(--prism-radius-xl)] transition-all",
+        "prism-surface-elevated prism-specular-card flex flex-col overflow-hidden rounded-[var(--prism-radius-xl)] transition-[transform,opacity,background-color,border-color,box-shadow]",
         expanded && "ring-2 ring-[var(--prism-accent)]/50",
         className,
       )}

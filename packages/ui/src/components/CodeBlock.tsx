@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="code-block"
@@ -65,7 +66,7 @@ export function CodeBlock({
             {filename ?? language}
           </span>
           {filename ? (
-            <span className="prism-mono rounded-md bg-[var(--prism-surface-inset)] px-1.5 py-0.5 text-[10px] uppercase">
+            <span className="prism-mono rounded-md bg-[var(--prism-surface-inset)] px-1.5 py-0.5 text-[11px] uppercase">
               {language}
             </span>
           ) : null}

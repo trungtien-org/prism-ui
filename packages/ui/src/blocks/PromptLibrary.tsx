@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="prompt-library"
@@ -108,7 +109,7 @@ export function PromptLibrary({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search prompts..."
-            className="w-full bg-transparent text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none"
+            className="w-full bg-transparent text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
           />
         </div>
       </div>

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="spatial-notification-stack"
@@ -69,7 +70,7 @@ export function SpatialNotificationStack({
             <div
               key={item.id}
               style={stackedStyle}
-              className="prism-surface prism-specular-card rounded-[var(--prism-radius-lg)] p-4 transition-all duration-300 ease-[var(--prism-ease-spring)]"
+              className="prism-surface prism-specular-card rounded-[var(--prism-radius-lg)] p-4 transition-[transform,opacity,background-color,border-color,box-shadow] duration-300 ease-[var(--prism-ease-spring)]"
             >
               <div className="flex items-center justify-between gap-2">
                 <Badge variant={item.tone ?? "glass"}>{item.app}</Badge>

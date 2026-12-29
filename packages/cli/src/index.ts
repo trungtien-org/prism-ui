@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { runMcpServer } from "./commands/mcp";
-import { handleSkillCommand } from "./commands/skill";
+import { findLocalRegistryDir, handleSkillCommand } from "./commands/skill";
 
+const CLI_VERSION = "2.2.0";
 const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/prism-ui/r";
 const COMPONENTS_CONFIG_FILE = "components.json";
 const BASE_ITEM_NAMES = new Set([
@@ -194,13 +195,24 @@ function readComponentsConfig(cwd: string): ComponentsConfig | null {
 function resolveRegistry(args: ParsedArgs): string {
   if (args.registry) return stripTemplateFromRegistry(args.registry);
   const config = readComponentsConfig(args.cwd);
-  const configured = config?.registries?.["@prism-ui"];
+  const configured =
+    config?.registries?.["@trungtien-org/prism-ui"] ??
+    config?.registries?.["@prism-ui"];
   if (configured) return stripTemplateFromRegistry(configured);
+  const bundledOrLocal = findLocalRegistryDir(args.cwd);
+  if (bundledOrLocal) return bundledOrLocal;
   return DEFAULT_REGISTRY_URL;
 }
 
 function normalizeItemName(raw: string): string {
-  return raw.trim().replace(/^@prism-ui\//, "").replace(/\.json$/, "");
+  const trimmed = raw.trim();
+  if (/^https?:\/\/.+\/r\/[^/]+\.json$/.test(trimmed)) {
+    return trimmed.replace(/^.*\/r\//, "").replace(/\.json$/, "");
+  }
+  return trimmed
+    .replace(/^@trungtien-org\/prism-ui\//, "")
+    .replace(/^@prism-ui\//, "")
+    .replace(/\.json$/, "");
 }
 
 function resolveSafeOutputPath(cwd: string, targetRel: string): string {
@@ -231,7 +243,7 @@ async function fetchJson<T>(registry: string, filename: string): Promise<T> {
 }
 
 function printHelp(): void {
-  console.log(`prism-ui CLI v1.0.0
+  console.log(`@trungtien-org/prism-ui-cli v${CLI_VERSION}
 
 Usage:
   prism-ui init [--cwd <dir>] [--registry <url|path>] [-y] [-o]
@@ -345,7 +357,12 @@ async function handleAdd(args: ParsedArgs): Promise<void> {
     }
 
     for (const file of payload.files ?? []) {
-      const targetRel = file.target ?? path.join("src/components", file.path);
+      const strippedPath = file.path.replace(/^(?:ui|lib)\//, "");
+      const targetRel =
+        file.target ??
+        (file.type === "registry:lib"
+          ? path.join("src/lib", strippedPath)
+          : path.join("src/components/ui", strippedPath));
       const outPath = resolveSafeOutputPath(args.cwd, targetRel);
       const exists = fs.existsSync(outPath);
 
@@ -420,7 +437,7 @@ async function main(): Promise<void> {
       await runMcpServer({ registry: args.registry, cwd: args.cwd });
       break;
     case "version":
-      console.log("1.0.0");
+      console.log(CLI_VERSION);
       break;
     case "help":
     default:

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="refraction-lens"
@@ -107,23 +108,25 @@ export function RefractionLens({
         style={{
           width: lensSize,
           height: lensSize,
-          left: `${pos.x}%`,
-          top: `${pos.y}%`,
-          transform: `translate(-50%, -50%) scale(${dragging ? 1.05 : 1})`,
+          left: `calc(${pos.x}% - ${Math.round(lensSize / 2)}px)`,
+          top: `calc(${pos.y}% - ${Math.round(lensSize / 2)}px)`,
+          transform: `scale(${dragging ? 1.05 : 1})`,
           backdropFilter: "blur(3px) saturate(210%) brightness(1.08) contrast(1.06)",
           WebkitBackdropFilter: "blur(3px) saturate(210%) brightness(1.08) contrast(1.06)",
+          background: "var(--prism-specular-soft)",
           boxShadow:
             "0 20px 44px -10px rgba(0,0,0,0.42), inset 0 2px 4px rgba(255,255,255,0.85), inset 0 -4px 10px rgba(56,189,248,0.32), inset 2px 0 6px rgba(244,114,182,0.28)",
         }}
         className={cn(
-          "prism-refract-lens prism-focus-ring absolute z-20 flex cursor-grab items-center justify-center rounded-full border border-white/60 bg-white/12 transition-transform duration-150 active:cursor-grabbing",
+          "prism-refract-lens prism-focus-ring absolute z-20 flex cursor-grab items-center justify-center rounded-full border border-white/60 transition-transform duration-150 active:cursor-grabbing",
         )}
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-[12%] left-[18%] h-[20%] w-[46%] -rotate-20 rounded-full bg-white/65 blur-[1.5px]"
+          style={{ background: "var(--prism-specular)" }}
+          className="pointer-events-none absolute top-[12%] left-[18%] h-[20%] w-[46%] -rotate-20 rounded-full opacity-65 blur-[2px]"
         />
-        <span className="prism-mono rounded-full bg-black/35 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
+        <span className="prism-mono rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
           1.48×
         </span>
       </button>

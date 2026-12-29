@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="optical-chart"
@@ -181,7 +182,7 @@ export function OpticalChart({
           )}
         </svg>
 
-        <div className="mt-1 flex items-center justify-between px-2 text-[10px] text-[var(--prism-muted)]">
+        <div className="mt-1 flex items-center justify-between px-2 text-[11px] text-[var(--prism-muted)]">
           {data.map((d, idx) => (
             <button
               key={d.label}

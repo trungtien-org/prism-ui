@@ -1,9 +1,10 @@
+"use client";
 /**
  * @registry
  * name="floating-command-orb"
  * type="block"
  * title="FloatingCommandOrb"
- * description="Multi-state optical AI companion sphere (idle, listening, thinking, speaking) with caustic spectral core and specular glass shell."
+ * description="Multi-state material-aware AI companion sphere (idle, listening, thinking, speaking) adapting to Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian surfaces."
  */
 import { MicIcon, SparklesIcon } from "../icons/PrismIcon";
 import { cn } from "../lib/cn";
@@ -20,11 +21,11 @@ export interface FloatingCommandOrbProps {
   className?: string;
 }
 
-const STATE_RING: Record<OrbState, string> = {
-  idle: "from-sky-400/75 via-indigo-400/65 to-cyan-300/70",
-  listening: "from-emerald-400/85 via-cyan-400/80 to-sky-400/80",
-  thinking: "from-violet-400/90 via-fuchsia-400/80 to-indigo-400/85",
-  speaking: "from-amber-300/85 via-rose-400/80 to-violet-400/85",
+const STATE_VAR: Record<OrbState, string> = {
+  idle: "var(--prism-orb-idle)",
+  listening: "var(--prism-orb-listening)",
+  thinking: "var(--prism-orb-thinking)",
+  speaking: "var(--prism-orb-speaking)",
 };
 
 const STATE_COPY: Record<OrbState, string> = {
@@ -42,34 +43,41 @@ export function FloatingCommandOrb({
   onActivate,
   className,
 }: FloatingCommandOrbProps) {
-  const { playSound, reducedMotion } = usePrism();
+  const { theme, playSound, reducedMotion } = usePrism();
   const orbDims =
     size === "sm" ? "h-14 w-14" : size === "lg" ? "h-24 w-24" : "h-18 w-18";
+
+  const isOpaqueSolid = theme === "ceramic" || theme === "anodized";
 
   return (
     <div className={cn("inline-flex flex-col items-center gap-3", className)}>
       <button
         type="button"
         onClick={() => {
-          playSound("glass");
+          playSound(theme === "ceramic" ? "ceramic" : "glass");
           onActivate?.();
         }}
         aria-label={label ?? `AI Companion (${state})`}
         className={cn(
-          "prism-focus-ring group relative flex cursor-pointer items-center justify-center rounded-full border border-white/35 transition-transform duration-300 hover:scale-105 active:scale-95",
+          "prism-focus-ring group relative flex cursor-pointer items-center justify-center rounded-full border transition-transform duration-300 hover:scale-105 active:scale-95",
           orbDims,
         )}
         style={{
+          borderColor: "var(--prism-orb-border)",
           boxShadow:
-            "0 18px 40px -10px var(--prism-accent-glow), inset 0 2px 6px rgba(255,255,255,0.68), inset 0 -6px 14px rgba(15,23,42,0.45)",
+            theme === "obsidian"
+              ? "0 16px 36px -8px rgba(0,0,0,0.85), 0 0 0 1px var(--prism-border-strong), inset 0 1px 2px rgba(255,255,255,0.42)"
+              : theme === "ceramic"
+                ? "8px 10px 24px -4px rgba(60,40,24,0.28), inset 0 2px 4px rgba(255,250,242,0.55), inset 0 -4px 10px rgba(40,20,10,0.32)"
+                : "0 18px 40px -10px var(--prism-accent-glow), inset 0 2px 6px rgba(255,255,255,0.62), inset 0 -6px 14px rgba(15,23,42,0.42)",
         }}
       >
-        {/* Spectral refracting interior */}
+        {/* Material-native core surface */}
         <span
           aria-hidden="true"
+          style={{ background: STATE_VAR[state] }}
           className={cn(
-            "absolute inset-0 rounded-full bg-gradient-to-br opacity-90",
-            STATE_RING[state],
+            "absolute inset-0 rounded-full opacity-95",
             !reducedMotion && state === "thinking"
               ? "prism-animate-spin-slow"
               : !reducedMotion
@@ -77,17 +85,29 @@ export function FloatingCommandOrb({
                 : "",
           )}
         />
-        {/* Inner optical lens caustic */}
+        {/* Inner optical lens caustic (subtle on solid ceramic/anodized, vivid on glass) */}
         <span
           aria-hidden="true"
-          className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle_at_30%_26%,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.22)_40%,rgba(10,16,32,0.32)_100%)] backdrop-blur-[2px]"
+          className={cn(
+            "absolute inset-[10%] rounded-full",
+            isOpaqueSolid
+              ? "bg-[radial-gradient(circle_at_30%_26%,rgba(255,255,255,0.34)_0%,transparent_54%,rgba(0,0,0,0.22)_100%)]"
+              : "bg-[radial-gradient(circle_at_30%_26%,rgba(255,255,255,0.84)_0%,rgba(255,255,255,0.16)_42%,rgba(10,16,32,0.30)_100%)] backdrop-blur-[2px]",
+          )}
         />
         {/* Specular highlight crescent */}
         <span
           aria-hidden="true"
-          className="absolute top-[11%] left-[18%] h-[22%] w-[44%] -rotate-18 rounded-full bg-white/75 blur-[1px]"
+          style={{ background: "var(--prism-specular-soft)" }}
+          className={cn(
+            "absolute top-[11%] left-[18%] h-[22%] w-[44%] -rotate-18 rounded-full blur-[1px]",
+            theme === "ceramic" ? "opacity-45" : "opacity-85",
+          )}
         />
-        <span className="relative z-10 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
+        <span
+          style={{ color: "var(--prism-orb-fg)" }}
+          className="relative z-10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+        >
           {state === "listening" ? (
             <MicIcon size={size === "lg" ? 26 : 20} />
           ) : (

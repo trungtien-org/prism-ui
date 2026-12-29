@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="drawer"
@@ -60,17 +61,23 @@ export function Drawer({
   return (
     <>
       {trigger ? (
-        <span onClick={() => setOpen(true)} className="inline-flex">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="prism-focus-ring inline-flex cursor-pointer border-0 bg-transparent p-0"
+        >
           {trigger}
-        </span>
+        </button>
       ) : null}
 
       {isOpen ? (
         <div className="fixed inset-0 z-50 flex">
-          <div
-            aria-hidden="true"
+          <button
+            type="button"
+            aria-label="Close drawer backdrop"
+            tabIndex={-1}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 bg-black/45 backdrop-blur-md"
+            className="fixed inset-0 border-0 bg-black/45 p-0 backdrop-blur-md"
           />
           <div
             role="dialog"

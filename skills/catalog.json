@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updated": "2026-12-28",
+  "version": "2.2.0",
+  "updated": "2026-12-29",
   "repo": "trungtien-org/prism-ui",
   "total": 10,
   "counts": {
@@ -39,7 +39,7 @@
       "path": "skills/prism-optical-materials/SKILL.md",
       "script": "skills/prism-optical-materials/scripts/audit-tokens.mjs",
       "scriptCommand": "node .agents/skills/prism-optical-materials/scripts/audit-tokens.mjs packages/ui/src/components",
-      "installCommand": "npx @prism-ui/cli skill add optical-materials",
+      "installCommand": "prism-ui skill add optical-materials",
       "tags": ["materials", "liquid-glass", "acrylic", "ceramic", "anodized", "obsidian", "audit"]
     },
     {
@@ -56,7 +56,7 @@
       "path": "skills/prism-light-rig/SKILL.md",
       "script": "skills/prism-light-rig/scripts/generate-light-rig.mjs",
       "scriptCommand": "node .agents/skills/prism-light-rig/scripts/generate-light-rig.mjs --angle 135 --intensity 0.82",
-      "installCommand": "npx @prism-ui/cli skill add light-rig",
+      "installCommand": "prism-ui skill add light-rig",
       "tags": ["light-rig", "specular", "raf", "pointer", "ambient", "css"]
     },
     {
@@ -73,7 +73,7 @@
       "path": "skills/prism-refraction-optics/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @prism-ui/cli skill add refraction-optics",
+      "installCommand": "prism-ui skill add refraction-optics",
       "tags": ["svg", "refraction", "feDisplacementMap", "visionos", "backdrop-filter"]
     },
     {
@@ -90,7 +90,7 @@
       "path": "skills/prism-wcag-glass/SKILL.md",
       "script": "skills/prism-wcag-glass/scripts/audit-contrast.mjs",
       "scriptCommand": "node .agents/skills/prism-wcag-glass/scripts/audit-contrast.mjs packages/ui/src/styles",
-      "installCommand": "npx @prism-ui/cli skill add wcag-glass",
+      "installCommand": "prism-ui skill add wcag-glass",
       "tags": ["wcag", "a11y", "contrast", "glass", "reduced-transparency"]
     },
     {
@@ -107,7 +107,7 @@
       "path": "skills/prism-bilingual-typography/SKILL.md",
       "script": "skills/prism-bilingual-typography/scripts/audit-diacritics.mjs",
       "scriptCommand": "node .agents/skills/prism-bilingual-typography/scripts/audit-diacritics.mjs apps/web/src",
-      "installCommand": "npx @prism-ui/cli skill add bilingual-typography",
+      "installCommand": "prism-ui skill add bilingual-typography",
       "tags": ["typography", "vietnamese", "diacritics", "i18n", "fonts"]
     },
     {
@@ -124,7 +124,7 @@
       "path": "skills/prism-spatial-layout/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @prism-ui/cli skill add spatial-layout",
+      "installCommand": "prism-ui skill add spatial-layout",
       "tags": ["bento", "spatial-dock", "responsive", "elevation"]
     },
     {
@@ -141,7 +141,7 @@
       "path": "skills/prism-tactile-acoustics/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @prism-ui/cli skill add tactile-acoustics",
+      "installCommand": "prism-ui skill add tactile-acoustics",
       "tags": ["web-audio", "sound", "ceramic", "glass", "acoustics"]
     },
     {
@@ -158,7 +158,7 @@
       "path": "skills/prism-ai-surfaces/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @prism-ui/cli skill add ai-surfaces",
+      "installCommand": "prism-ui skill add ai-surfaces",
       "tags": ["ai", "orb", "command-palette", "console", "companion"]
     },
     {
@@ -175,7 +175,7 @@
       "path": "skills/prism-registry-authoring/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @prism-ui/cli skill add registry-authoring",
+      "installCommand": "prism-ui skill add registry-authoring",
       "tags": ["registry", "shadcn", "jsdoc", "npm"]
     },
     {
@@ -192,7 +192,7 @@
       "path": "skills/prism-mcp-integration/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @prism-ui/cli skill add mcp-integration",
+      "installCommand": "prism-ui skill add mcp-integration",
       "tags": ["mcp", "cli", "claude", "cursor", "antigravity", "codex"]
     }
   ]

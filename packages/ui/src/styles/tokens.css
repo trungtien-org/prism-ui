@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Prism UI — Core Design Tokens & Physical Material Primitives (v2.1)
+   Prism UI — Core Design Tokens & Physical Material Primitives (v2.2)
    Five Distinct Physical Substances:
    Liquid Glass · Frosted Acrylic · Japanese Ceramic · CNC Anodized · Obsidian
    ========================================================================== */
@@ -10,6 +10,7 @@
   --prism-font-display: "Plus Jakarta Sans", "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
   --prism-font-body: "Be Vietnam Pro", "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --prism-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --prism-display-tracking: -0.024em;
 
   /* Dynamic Light Rig coordinates (updated by <PrismProvider> / <LightRig>) */
   --prism-light-x: 50%;
@@ -23,10 +24,11 @@
   --prism-radius-sm: 12px;
   --prism-radius-md: 18px;
   --prism-radius-lg: 24px;
-  --prism-radius-xl: 28px;
+  --prism-radius-xl: 26px;
   --prism-radius-btn: 14px;
   --prism-radius-badge: 9999px;
   --prism-radius-full: 9999px;
+  --prism-rim-width: 1px;
 
   --prism-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --prism-ease-tactile: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -40,29 +42,38 @@
     radial-gradient(640px circle at 14% 10%, rgba(14, 165, 233, 0.34), transparent 52%),
     radial-gradient(620px circle at 86% 16%, rgba(99, 102, 241, 0.30), transparent 50%),
     radial-gradient(560px circle at 52% 92%, rgba(236, 72, 153, 0.22), transparent 52%);
-  --prism-surface: rgba(255, 255, 255, 0.48);
-  --prism-surface-elevated: rgba(255, 255, 255, 0.66);
-  --prism-surface-subtle: rgba(255, 255, 255, 0.32);
+  --prism-surface: rgba(255, 255, 255, 0.52);
+  --prism-surface-elevated: rgba(255, 255, 255, 0.68);
+  --prism-surface-subtle: rgba(255, 255, 255, 0.36);
   --prism-surface-inset: rgba(15, 23, 42, 0.06);
   --prism-surface-solid: #f8fbff;
   --prism-surface-texture: none;
 
   --prism-fg: #0b1221;
-  --prism-fg-secondary: #28364f;
-  --prism-muted: #4b5d7a;
+  --prism-fg-secondary: #24324a;
+  --prism-muted: #3d4f6b;
 
   --prism-border: rgba(15, 23, 42, 0.14);
-  --prism-border-strong: rgba(15, 23, 42, 0.26);
+  --prism-border-strong: rgba(15, 23, 42, 0.28);
   --prism-specular: rgba(255, 255, 255, 0.92);
   --prism-specular-soft: rgba(255, 255, 255, 0.46);
   --prism-specular-tint: rgba(125, 211, 252, 0.34);
   --prism-inner-shadow: rgba(15, 23, 42, 0.09);
 
-  --prism-accent: #2563eb;
-  --prism-accent-hover: #1d4ed8;
+  --prism-accent: #1d4ed8;
+  --prism-accent-hover: #1e40af;
   --prism-accent-fg: #ffffff;
-  --prism-accent-soft: rgba(37, 99, 235, 0.12);
-  --prism-accent-glow: rgba(37, 99, 235, 0.30);
+  --prism-accent-soft: rgba(29, 78, 216, 0.12);
+  --prism-accent-glow: rgba(29, 78, 216, 0.30);
+
+  /* Material-native Orb & Progress Spectrum defaults */
+  --prism-orb-idle: linear-gradient(135deg, #38bdf8 0%, #818cf8 52%, #22d3ee 100%);
+  --prism-orb-listening: linear-gradient(135deg, #34d399 0%, #22d3ee 52%, #38bdf8 100%);
+  --prism-orb-thinking: linear-gradient(135deg, #a78bfa 0%, #f472b6 52%, #6366f1 100%);
+  --prism-orb-speaking: linear-gradient(135deg, #fbbf24 0%, #fb7185 52%, #a78bfa 100%);
+  --prism-orb-fg: #ffffff;
+  --prism-orb-border: rgba(255, 255, 255, 0.42);
+  --prism-spectrum-fill: linear-gradient(90deg, #38bdf8 0%, #818cf8 52%, #f472b6 100%);
 
   --prism-success: #0f766e;
   --prism-success-soft: rgba(15, 118, 110, 0.13);
@@ -73,8 +84,8 @@
   --prism-info: #0284c7;
   --prism-info-soft: rgba(2, 132, 199, 0.13);
 
-  --prism-blur: 24px;
-  --prism-saturate: 190%;
+  --prism-blur: 28px;
+  --prism-saturate: 215%;
   --prism-brightness: 1.04;
   --prism-surface-backdrop: blur(var(--prism-blur)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
 
@@ -93,11 +104,17 @@
     inset 0 1px 0 var(--prism-specular),
     inset 0 -1px 0 var(--prism-inner-shadow);
 
-  --prism-ring: rgba(37, 99, 235, 0.55);
+  --prism-ring: #1d4ed8;
   --prism-noise-opacity: 0;
   --prism-brush-opacity: 0;
   --prism-chromatic-opacity: 0.45;
   --prism-rim-opacity: 0.88;
+}
+
+/* Prevent accidental horizontal overflow from ambient caustic halos on narrow viewports */
+html,
+body {
+  overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -111,6 +128,7 @@
   background-attachment: fixed;
   color: var(--prism-fg);
   font-family: var(--prism-font-body);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition:
@@ -125,8 +143,8 @@
 
 .prism-display {
   font-family: var(--prism-font-display);
-  letter-spacing: -0.024em;
-  line-height: 1.22;
+  letter-spacing: var(--prism-display-tracking, -0.024em);
+  line-height: 1.24;
 }
 
 .prism-mono {
@@ -227,7 +245,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
+  padding: var(--prism-rim-width);
   pointer-events: none;
   z-index: 2;
   background: linear-gradient(
@@ -244,7 +262,8 @@
   opacity: var(--prism-rim-opacity);
 }
 
-.prism-specular-card > :not(.absolute):not(.fixed) {
+/* Exclude decorative absolute overlays (.prism-noise-layer, .prism-brush-layer) so they never create phantom flex gaps */
+.prism-specular-card > :not(.absolute):not(.fixed):not(.prism-noise-layer):not(.prism-brush-layer) {
   position: relative;
   z-index: 3;
 }
@@ -264,7 +283,7 @@
 }
 
 .prism-interactive:active:not(:disabled) {
-  transform: translateY(0.5px) scale(0.985);
+  transform: translateY(1px) scale(0.985);
 }
 
 .prism-focus-ring:focus-visible {
@@ -307,16 +326,16 @@
       rgba(255, 255, 255, 0.09) 0px,
       rgba(255, 255, 255, 0.09) 1px,
       transparent 1px,
-      transparent 2.5px,
-      rgba(0, 0, 0, 0.07) 2.5px,
-      rgba(0, 0, 0, 0.07) 3.5px
+      transparent 3px,
+      rgba(0, 0, 0, 0.07) 3px,
+      rgba(0, 0, 0, 0.07) 4px
     ),
     linear-gradient(
       115deg,
       transparent 10%,
-      rgba(255, 255, 255, 0.16) calc(var(--prism-local-x, var(--prism-light-x)) - 18%),
-      rgba(255, 255, 255, 0.34) var(--prism-local-x, var(--prism-light-x)),
-      rgba(255, 255, 255, 0.12) calc(var(--prism-local-x, var(--prism-light-x)) + 16%),
+      rgba(255, 255, 255, 0.18) calc(var(--prism-local-x, var(--prism-light-x)) - 18%),
+      rgba(255, 255, 255, 0.36) var(--prism-local-x, var(--prism-light-x)),
+      rgba(255, 255, 255, 0.14) calc(var(--prism-local-x, var(--prism-light-x)) + 16%),
       transparent 92%
     );
   mix-blend-mode: overlay;
@@ -329,8 +348,8 @@
 
 .prism-chromatic-rim::before {
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(125, 211, 252, calc(var(--prism-chromatic-opacity) * 0.85)),
-    inset -1.5px -1.5px 0 rgba(244, 114, 182, calc(var(--prism-chromatic-opacity) * 0.65));
+    inset 2px 2px 0 rgba(125, 211, 252, calc(var(--prism-chromatic-opacity) * 0.85)),
+    inset -2px -2px 0 rgba(244, 114, 182, calc(var(--prism-chromatic-opacity) * 0.65));
 }
 
 /* Native physical studio stages for MaterialSwatchLab (5 distinct materials) */
@@ -341,7 +360,7 @@
     radial-gradient(140px circle at 50% 88%, rgba(236, 72, 153, 0.86), transparent 62%),
     radial-gradient(120px circle at 14% 80%, rgba(45, 212, 191, 0.72), transparent 60%),
     linear-gradient(145deg, #060b24 0%, #101642 52%, #1d0c3a 100%);
-  border-radius: 30px;
+  border-radius: 26px;
 }
 
 .prism-swatch-stage-acrylic {
@@ -356,14 +375,14 @@
       rgba(56, 189, 248, 0.18) 48px
     ),
     linear-gradient(160deg, #dde6f2 0%, #c8d6ea 100%);
-  border-radius: 18px;
+  border-radius: 14px;
 }
 
 .prism-swatch-stage-ceramic {
   background:
     radial-gradient(220px circle at 20% 15%, rgba(255, 251, 242, 0.85), transparent 68%),
     linear-gradient(160deg, #ede5d6 0%, #dfd4c1 100%);
-  border-radius: 24px;
+  border-radius: 20px;
 }
 
 .prism-swatch-stage-anodized {
@@ -378,14 +397,14 @@
       rgba(15, 23, 42, 0.08) 4px
     ),
     linear-gradient(120deg, #aeb7c4 0%, #dde3ec 36%, #9fa9b8 68%, #cfd6e0 100%);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .prism-swatch-stage-obsidian {
   background:
     radial-gradient(180px circle at 50% 0%, rgba(255, 255, 255, 0.14), transparent 62%),
     #050507;
-  border-radius: 16px;
+  border-radius: 12px;
 }
 }
 
@@ -462,6 +481,13 @@
   }
 }
 
+[data-prism-reduced-transparency="true"] .prism-surface,
+[data-prism-reduced-transparency="true"] .prism-surface-elevated {
+  background-color: var(--prism-surface-solid) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 @supports not (backdrop-filter: blur(12px)) {
   .prism-surface,
   .prism-surface-elevated {
@@ -486,4 +512,5 @@
 [data-prism-reduced-motion="true"] .prism-animate-caustic,
 [data-prism-reduced-motion="true"] .prism-skeleton-shimmer {
   animation: none !important;
+  transition-duration: 0.01ms !important;
 }

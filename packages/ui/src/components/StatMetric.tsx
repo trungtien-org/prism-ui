@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="stat-metric"

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="leaderboard"
@@ -91,7 +92,7 @@ export function Leaderboard({
 
                 <div className="text-right">
                   <p className="prism-mono text-sm font-bold text-[var(--prism-fg)]">
-                    {entry.score.toLocaleString()}
+                    {entry.score.toLocaleString("en-US")}
                   </p>
                   <p className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[var(--prism-success)]">
                     <TrendUpIcon size={11} />
