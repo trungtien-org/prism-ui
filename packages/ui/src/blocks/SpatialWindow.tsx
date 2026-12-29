@@ -35,7 +35,7 @@ export function SpatialWindow({
   return (
     <div
       className={cn(
-        "prism-surface-elevated prism-specular-card flex flex-col overflow-hidden rounded-[24px] transition-all",
+        "prism-surface-elevated prism-specular-card flex flex-col overflow-hidden rounded-[var(--prism-radius-xl)] transition-all",
         expanded && "ring-2 ring-[var(--prism-accent)]/50",
         className,
       )}

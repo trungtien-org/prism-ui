@@ -44,7 +44,7 @@ export function AuthCard({
   return (
     <div
       className={cn(
-        "prism-surface-elevated prism-specular-card mx-auto flex w-full max-w-md flex-col gap-5 rounded-[28px] p-6",
+        "prism-surface-elevated prism-specular-card mx-auto flex w-full max-w-md flex-col gap-5 rounded-[var(--prism-radius-xl)] p-6",
         className,
       )}
     >

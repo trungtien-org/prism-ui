@@ -102,7 +102,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     sections: {
       materialsTitle: "Five Physical Materials, One Unified API",
       materialsSubtitle:
-        "Every swatch below runs inside an isolated scoped <PrismProvider target='self'>. Click any material to transform the entire interface live.",
+        "Each specimen sits inside its native physical lighting studio (<PrismProvider target='self'>) — transparent caustic crystal, frosted micro-noise mica, 100% opaque Japanese stoneware, CNC brushed aluminum, and volcanic piano obsidian. Click any material to transform all 101 live items.",
       lightRigTitle: "Global Pointer-Reactive Light Rig",
       lightRigSubtitle:
         "Move your pointer or switch between Pointer, Ambient Orbit, and Fixed Azimuth lighting to see chamfered specular rims respond in real time.",
@@ -189,7 +189,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     sections: {
       materialsTitle: "Năm Chất Liệu Kiến Trúc, Một Chuẩn API Thống Nhất",
       materialsSubtitle:
-        "Mỗi ô vật liệu bên dưới chạy độc lập qua <PrismProvider target='self'>. Nhấn vào bất kỳ chất liệu nào để chuyển đổi toàn bộ giao diện tức thì.",
+        "Mỗi vật liệu được đặt trong phòng sáng vật lý đặc trưng (<PrismProvider target='self'>) — kính lỏng khúc xạ caustic, mica mờ hạt sương, gốm sứ đục đặc 100%, nhôm phay xước CNC và đá đen piano hairline. Nhấn vào bất kỳ chất liệu nào để biến hóa toàn bộ 101 thành phần trực tiếp.",
       lightRigTitle: "Hệ Thống Nguồn Sáng Phản Ứng Theo Con Trỏ",
       lightRigSubtitle:
         "Di chuyển chuột hoặc chuyển giữa chế độ Theo chuột, Quỹ đạo tự nhiên và Góc cố định để quan sát viền specular phản xạ theo thời gian thực.",

@@ -20,7 +20,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       return (
         <div
           className={cn(
-            "prism-inset flex h-10 w-full items-center gap-2 rounded-[var(--prism-radius-sm)] px-3 transition-colors focus-within:border-[var(--prism-border-strong)] focus-within:ring-2 focus-within:ring-[var(--prism-ring)]/40",
+            "prism-input prism-inset flex h-10 w-full items-center gap-2 rounded-[var(--prism-radius-sm)] px-3 transition-colors focus-within:border-[var(--prism-border-strong)] focus-within:ring-2 focus-within:ring-[var(--prism-ring)]/40",
             invalid && "border-[var(--prism-danger)]",
             className,
           )}
@@ -46,7 +46,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         ref={ref}
         aria-invalid={invalid || undefined}
         className={cn(
-          "prism-inset prism-focus-ring flex h-10 w-full rounded-[var(--prism-radius-sm)] px-3.5 text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+          "prism-input prism-inset prism-focus-ring flex h-10 w-full rounded-[var(--prism-radius-sm)] px-3.5 text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] transition-colors disabled:cursor-not-allowed disabled:opacity-50",
           invalid && "border-[var(--prism-danger)]",
           className,
         )}

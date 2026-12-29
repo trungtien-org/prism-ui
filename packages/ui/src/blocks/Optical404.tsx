@@ -56,7 +56,7 @@ export function Optical404({
       ref={stageRef}
       onPointerMove={handleMove}
       className={cn(
-        "prism-surface-elevated prism-specular-card relative flex flex-col items-center justify-center gap-5 overflow-hidden rounded-[28px] px-6 py-10 text-center",
+        "prism-surface-elevated prism-specular-card relative flex flex-col items-center justify-center gap-5 overflow-hidden rounded-[var(--prism-radius-xl)] px-6 py-10 text-center",
         className,
       )}
     >

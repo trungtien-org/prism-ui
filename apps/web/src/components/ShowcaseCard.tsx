@@ -40,7 +40,7 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
       data-showcase-slug={item.slug}
       data-showcase-group={item.group}
       className={cn(
-        "prism-surface prism-specular-card flex flex-col gap-4 rounded-[24px] p-5",
+        "prism-surface prism-specular-card flex flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5",
         item.span === "full" && "lg:col-span-2",
       )}
     >
@@ -112,7 +112,7 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
       </div>
 
       {/* Live Interactive Stage */}
-      <div className="prism-inset flex min-h-28 w-full items-center justify-center rounded-[18px] p-4">
+      <div className="prism-inset flex min-h-28 w-full items-center justify-center rounded-[var(--prism-radius-md)] p-4">
         <div className="w-full">{item.renderDemo(locale)}</div>
       </div>
 

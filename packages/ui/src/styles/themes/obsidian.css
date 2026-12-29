@@ -1,110 +1,163 @@
-/* Theme 5: Obsidian — Linear / Raycast / Vercel Precision Smoked Glass */
+/* ==========================================================================
+   Material 05: OBSIDIAN — Volcanic Piano Black & Precision Smoked Glass
+   Physics: Pitch-black volcanic piano depth (#050507 canvas / #0F0F15 cards),
+   razor 1px silver/white hairline border with a pure white-silver spotlight
+   beam sweeping near pointer coordinates, sharp 12px geometry, extreme
+   monochrome restraint & pure white + silver + pearl-amethyst contrast.
+   ========================================================================== */
+
+[data-prism-theme="obsidian"] {
+  --prism-radius-xs: 6px;
+  --prism-radius-sm: 8px;
+  --prism-radius-md: 12px;
+  --prism-radius-lg: 12px;
+  --prism-radius-xl: 14px;
+  --prism-radius-btn: 8px;
+  --prism-radius-badge: 6px;
+}
 
 [data-prism-theme="obsidian"][data-prism-mode="light"],
 [data-prism-theme="obsidian"]:not([data-prism-mode="dark"]) {
-  --prism-bg: #f5f6f9;
+  /* Architectural Alabaster & Ink Monochrome */
+  --prism-bg: #f6f6f8;
   --prism-bg-ambient:
-    radial-gradient(620px circle at 18% 8%, rgba(124, 58, 237, 0.10), transparent 52%),
-    radial-gradient(540px circle at 86% 84%, rgba(15, 23, 42, 0.05), transparent 52%);
-  --prism-surface: rgba(255, 255, 255, 0.90);
+    radial-gradient(680px circle at 50% -10%, rgba(15, 15, 22, 0.05), transparent 58%),
+    linear-gradient(180deg, #fafafa 0%, #f1f1f5 100%);
+  --prism-surface: #ffffff;
   --prism-surface-elevated: #ffffff;
-  --prism-surface-subtle: rgba(248, 249, 252, 0.85);
-  --prism-surface-inset: rgba(9, 13, 22, 0.048);
+  --prism-surface-subtle: #f4f4f7;
+  --prism-surface-inset: #ededf2;
   --prism-surface-solid: #ffffff;
+  --prism-surface-texture:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.9) 0%, rgba(244, 244, 248, 0.35) 100%);
 
-  --prism-fg: #090d16;
-  --prism-fg-secondary: #30384a;
-  --prism-muted: #555f75;
+  --prism-fg: #07070a;
+  --prism-fg-secondary: #2e2f38;
+  --prism-muted: #5c5e6c;
 
-  --prism-border: rgba(9, 13, 22, 0.11);
-  --prism-border-strong: rgba(109, 40, 217, 0.34);
-  --prism-specular: rgba(255, 255, 255, 0.98);
-  --prism-specular-soft: rgba(124, 58, 237, 0.10);
-  --prism-specular-tint: rgba(139, 92, 246, 0.18);
-  --prism-inner-shadow: rgba(9, 13, 22, 0.07);
+  --prism-border: rgba(9, 9, 14, 0.14);
+  --prism-border-strong: rgba(9, 9, 14, 0.44);
+  --prism-specular: rgba(255, 255, 255, 1);
+  --prism-specular-soft: rgba(15, 15, 22, 0.05);
+  --prism-specular-tint: rgba(109, 40, 217, 0.10);
+  --prism-inner-shadow: rgba(9, 9, 14, 0.08);
 
-  --prism-accent: #6d28d9;
-  --prism-accent-hover: #5b21b6;
+  --prism-accent: #14141c;
+  --prism-accent-hover: #272736;
   --prism-accent-fg: #ffffff;
-  --prism-accent-soft: rgba(109, 40, 217, 0.10);
-  --prism-accent-glow: rgba(109, 40, 217, 0.24);
-  --prism-ring: rgba(109, 40, 217, 0.55);
+  --prism-accent-soft: rgba(20, 20, 28, 0.08);
+  --prism-accent-glow: rgba(20, 20, 28, 0.22);
+  --prism-ring: rgba(20, 20, 28, 0.55);
 
-  --prism-blur: 18px;
-  --prism-saturate: 140%;
+  --prism-blur: 10px;
+  --prism-saturate: 110%;
   --prism-brightness: 1;
+  --prism-surface-backdrop: blur(10px) saturate(110%);
   --prism-noise-opacity: 0;
   --prism-brush-opacity: 0;
-  --prism-chromatic-opacity: 0.22;
+  --prism-chromatic-opacity: 0;
+  --prism-rim-opacity: 0.72;
 
   --prism-shadow-sm:
-    0 1px 3px rgba(9, 13, 22, 0.08),
-    0 1px 2px rgba(9, 13, 22, 0.04);
+    0 1px 2px rgba(7, 7, 10, 0.06),
+    0 0 0 1px rgba(7, 7, 10, 0.04);
   --prism-shadow-md:
-    0 10px 30px -10px rgba(9, 13, 22, 0.12),
-    0 2px 6px rgba(9, 13, 22, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    0 10px 28px -10px rgba(7, 7, 10, 0.12),
+    0 2px 6px rgba(7, 7, 10, 0.05);
   --prism-shadow-lg:
-    0 24px 56px -14px rgba(9, 13, 22, 0.18),
-    0 4px 12px rgba(9, 13, 22, 0.08);
+    0 24px 56px -14px rgba(7, 7, 10, 0.18),
+    0 4px 12px rgba(7, 7, 10, 0.07);
 }
 
 [data-prism-theme="obsidian"][data-prism-mode="dark"] {
-  --prism-bg: #07080c;
+  /* True Volcanic Piano Black — Linear / Raycast Minimal Luxury */
+  --prism-bg: #050507;
   --prism-bg-ambient:
-    radial-gradient(640px circle at 22% 8%, rgba(139, 92, 246, 0.16), transparent 48%),
-    radial-gradient(560px circle at 82% 18%, rgba(236, 72, 153, 0.09), transparent 48%),
-    radial-gradient(540px circle at 50% 94%, rgba(56, 189, 248, 0.08), transparent 52%);
-  --prism-surface: rgba(14, 16, 23, 0.86);
-  --prism-surface-elevated: rgba(20, 23, 33, 0.92);
-  --prism-surface-subtle: rgba(11, 13, 19, 0.72);
-  --prism-surface-inset: rgba(4, 5, 8, 0.72);
-  --prism-surface-solid: #10121b;
+    radial-gradient(640px circle at 50% -12%, rgba(255, 255, 255, 0.065), transparent 56%);
+  --prism-surface: #0e0e13;
+  --prism-surface-elevated: #14141c;
+  --prism-surface-subtle: #09090d;
+  --prism-surface-inset: #050507;
+  --prism-surface-solid: #0e0e13;
+  /* Piano lacquer subtle diagonal smoked-mirror reflection */
+  --prism-surface-texture:
+    linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.055) 0%,
+      rgba(255, 255, 255, 0.015) 28%,
+      transparent 48%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
 
-  --prism-fg: #f5f7fb;
-  --prism-fg-secondary: #cfd5e3;
-  --prism-muted: #919ab0;
+  --prism-fg: #ffffff;
+  --prism-fg-secondary: #c9cbd6;
+  --prism-muted: #858899;
 
-  --prism-border: rgba(255, 255, 255, 0.09);
-  --prism-border-strong: rgba(167, 139, 250, 0.42);
-  --prism-specular: rgba(255, 255, 255, 0.22);
-  --prism-specular-soft: rgba(167, 139, 250, 0.12);
-  --prism-specular-tint: rgba(167, 139, 250, 0.24);
-  --prism-inner-shadow: rgba(0, 0, 0, 0.58);
+  /* Razor 1px crisp silver hairline border */
+  --prism-border: rgba(255, 255, 255, 0.13);
+  --prism-border-strong: rgba(255, 255, 255, 0.42);
+  --prism-specular: rgba(255, 255, 255, 0.92);
+  --prism-specular-soft: rgba(255, 255, 255, 0.08);
+  --prism-specular-tint: rgba(212, 212, 232, 0.14);
+  --prism-inner-shadow: rgba(0, 0, 0, 0.85);
 
-  --prism-accent: #a78bfa;
-  --prism-accent-hover: #c4b5fd;
-  --prism-accent-fg: #0c0618;
-  --prism-accent-soft: rgba(167, 139, 250, 0.16);
-  --prism-accent-glow: rgba(167, 139, 250, 0.34);
-  --prism-ring: rgba(167, 139, 250, 0.65);
+  /* Ultra-restrained pearl-white / smoked-silver accent */
+  --prism-accent: #e6e6f2;
+  --prism-accent-hover: #ffffff;
+  --prism-accent-fg: #060609;
+  --prism-accent-soft: rgba(230, 230, 242, 0.12);
+  --prism-accent-glow: rgba(255, 255, 255, 0.22);
+  --prism-ring: rgba(230, 230, 242, 0.65);
 
-  --prism-success: #34d399;
-  --prism-success-soft: rgba(52, 211, 153, 0.16);
+  --prism-success: #4ade80;
+  --prism-success-soft: rgba(74, 222, 128, 0.13);
   --prism-warning: #fbbf24;
-  --prism-warning-soft: rgba(251, 191, 36, 0.16);
+  --prism-warning-soft: rgba(251, 191, 36, 0.13);
   --prism-danger: #fb7185;
-  --prism-danger-soft: rgba(251, 113, 133, 0.16);
-  --prism-info: #60a5fa;
-  --prism-info-soft: rgba(96, 165, 250, 0.16);
+  --prism-danger-soft: rgba(251, 113, 133, 0.13);
+  --prism-info: #c4b5fd;
+  --prism-info-soft: rgba(196, 181, 253, 0.13);
 
-  --prism-blur: 20px;
-  --prism-saturate: 165%;
-  --prism-brightness: 1.03;
+  --prism-blur: 10px;
+  --prism-saturate: 110%;
+  --prism-brightness: 1;
+  --prism-surface-backdrop: blur(10px) saturate(110%);
   --prism-noise-opacity: 0;
   --prism-brush-opacity: 0;
-  --prism-chromatic-opacity: 0.34;
+  --prism-chromatic-opacity: 0;
+  --prism-rim-opacity: 1;
 
   --prism-shadow-sm:
-    0 2px 10px rgba(0, 0, 0, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    0 2px 10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
   --prism-shadow-md:
-    0 20px 44px -14px rgba(0, 0, 0, 0.78),
-    0 0 0 1px rgba(0, 0, 0, 0.50),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.52);
+    0 20px 48px -12px rgba(0, 0, 0, 0.90),
+    0 0 0 1px rgba(0, 0, 0, 0.70),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --prism-shadow-lg:
-    0 32px 72px -14px rgba(0, 0, 0, 0.88),
-    0 0 0 1px rgba(0, 0, 0, 0.60),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 32px 76px -14px rgba(0, 0, 0, 0.96),
+    0 0 0 1px rgba(0, 0, 0, 0.80),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Signature Obsidian razor 1px white/silver spotlight beam sweeping along perimeter */
+[data-prism-theme="obsidian"] .prism-specular-card::after {
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--prism-local-x, var(--prism-light-x)) var(--prism-local-y, 0%),
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(216, 218, 232, 0.42) 32%,
+    rgba(255, 255, 255, 0.08) 64%,
+    transparent 100%
+  );
+}
+
+/* Tight monochrome spotlight glow on Obsidian surface */
+[data-prism-theme="obsidian"] .prism-specular-card::before {
+  background: radial-gradient(
+    320px circle at var(--prism-local-x, var(--prism-light-x)) var(--prism-local-y, var(--prism-light-y)),
+    rgba(255, 255, 255, 0.09) 0%,
+    transparent 62%
+  );
+  opacity: 0.9;
 }

@@ -160,7 +160,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
             <span className="text-xs font-medium text-[var(--prism-muted)]">
               {t.hero.installHint}
             </span>
-            <div className="prism-surface flex w-full max-w-md items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
+            <div className="prism-surface flex w-full max-w-md items-center justify-between gap-3 rounded-[var(--prism-radius-md)] px-4 py-2.5">
               <div className="flex items-center gap-2.5 overflow-x-auto">
                 <TerminalIcon size={15} className="shrink-0 text-[var(--prism-accent)]" />
                 <code className="prism-mono text-xs font-medium text-[var(--prism-fg)]">
@@ -176,8 +176,33 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
         </div>
 
         {/* Interactive Optical Hero Stage */}
-        <div className="flex flex-col gap-4 lg:col-span-5">
-          <OpticalCard tilt chromatic elevation="lg" className="flex flex-col gap-6">
+        <div className="relative flex flex-col gap-4 lg:col-span-5">
+          {/* Material-specific stage atmosphere behind the Hero card */}
+          {theme === "liquid-glass" ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 -z-0 overflow-visible"
+            >
+              <span className="prism-animate-caustic absolute -top-6 -left-6 h-48 w-48 rounded-full bg-cyan-400/55 blur-3xl" />
+              <span className="prism-animate-caustic absolute top-1/3 -right-6 h-52 w-52 rounded-full bg-fuchsia-500/45 blur-3xl" />
+              <span className="absolute -bottom-6 left-1/4 h-44 w-56 rounded-full bg-indigo-500/50 blur-3xl" />
+            </div>
+          ) : null}
+          {theme === "acrylic" ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 -z-0 overflow-hidden rounded-[var(--prism-radius-xl)] opacity-60"
+            >
+              <span className="absolute top-6 right-8 h-24 w-24 rounded-lg bg-indigo-400/40" />
+              <span className="absolute bottom-8 left-8 h-20 w-36 rounded-lg bg-sky-400/35" />
+            </div>
+          ) : null}
+          <OpticalCard
+            tilt
+            chromatic={theme === "liquid-glass"}
+            elevation="lg"
+            className="relative z-10 flex flex-col gap-6"
+          >
             <div className="flex items-center justify-between gap-3">
               <div>
                 <span className="prism-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--prism-accent)]">

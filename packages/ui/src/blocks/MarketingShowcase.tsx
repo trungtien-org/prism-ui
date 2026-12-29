@@ -52,7 +52,7 @@ export function MarketingShowcase({
 
   return (
     <div className={cn("grid gap-4 lg:grid-cols-12", className)}>
-      <div className="prism-surface-elevated prism-specular-card flex flex-col justify-between gap-5 rounded-[28px] p-6 lg:col-span-5">
+      <div className="prism-surface-elevated prism-specular-card flex flex-col justify-between gap-5 rounded-[var(--prism-radius-xl)] p-6 lg:col-span-5">
         <div className="flex flex-col gap-3">
           <Badge variant="accent" dot className="w-fit">
             Prism UI v2.0
@@ -82,7 +82,7 @@ export function MarketingShowcase({
           return (
             <div
               key={item.title}
-              className="prism-surface prism-specular-card flex flex-col justify-between gap-4 rounded-[24px] p-5"
+              className="prism-surface prism-specular-card flex flex-col justify-between gap-4 rounded-[var(--prism-radius-lg)] p-5"
             >
               <div className="flex flex-col gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]">

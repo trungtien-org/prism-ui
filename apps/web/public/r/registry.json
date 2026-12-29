@@ -1493,7 +1493,7 @@
       "name": "material-swatch-lab",
       "type": "registry:block",
       "title": "MaterialSwatchLab",
-      "description": "Side-by-side live optical comparison of all 5 architectural materials (liquid-glass, acrylic, ceramic, anodized, obsidian) using isolated scoped providers.",
+      "description": "Side-by-side live optical comparison of all 5 architectural materials (liquid-glass, acrylic, ceramic, anodized, obsidian), each showcased in its native lighting studio with isolated scoped providers.",
       "dependencies": [],
       "registryDependencies": [
         "prism-icons",
