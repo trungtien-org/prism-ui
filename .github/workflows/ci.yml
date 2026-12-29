@@ -25,20 +25,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build UI and CLI packages
-        run: npm run build --workspace=packages/ui && npm run build --workspace=packages/cli
+      - name: Build UI, Registry, and Standalone CLI
+        run: npm run build --workspace=packages/ui && npm run build:registry && npm run build --workspace=packages/cli
 
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Test
+      - name: Run Tests, Registry Integrity, WCAG Contrast & Typography Audits
         run: npm test
 
-      - name: Build full workspaces
+      - name: Build Full Workspaces
         run: npm run build
 
-      - name: Rebuild registry
-        run: npm run build:registry
-
-      - name: Check generated registry is up to date
+      - name: Check generated registry and public metadata are up to date
         run: git diff --exit-code apps/web/public/

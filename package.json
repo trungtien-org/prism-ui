@@ -1,7 +1,7 @@
 {
   "name": "prism-ui-monorepo",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.2.0",
   "description": "Prism UI — Optical Glass, Pointer-Reactive Lighting & Tactile Architectural Materials UI library for React 19 & Tailwind CSS v4",
   "engines": {
     "node": ">=22"
@@ -13,10 +13,13 @@
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
     "typecheck": "npm run typecheck --workspace=packages/ui && npm run typecheck --workspace=packages/cli && npm run typecheck --workspace=apps/web",
-    "test": "npm run test --workspace=packages/ui && npm run test --workspace=packages/cli && npm run verify:showcase",
+    "test": "npm run test --workspace=packages/ui && npm run test --workspace=packages/cli && npm run verify:showcase && npm run verify:registry && npm run audit:contrast && npm run audit:diacritics",
     "verify:showcase": "node scripts/verify-showcase-coverage.mjs",
-    "build": "npm run build --workspace=packages/ui && npm run build --workspace=packages/cli && npm run build:registry && npm run build --workspace=apps/web",
-    "build:registry": "node scripts/build-registry.mjs && node scripts/verify-showcase-coverage.mjs"
+    "verify:registry": "node scripts/verify-registry-integrity.mjs",
+    "audit:contrast": "node skills/prism-wcag-glass/scripts/audit-contrast.mjs packages/ui/src/styles",
+    "audit:diacritics": "node skills/prism-bilingual-typography/scripts/audit-diacritics.mjs packages/ui/src apps/web/src",
+    "build": "npm run build --workspace=packages/ui && npm run build:registry && npm run build --workspace=packages/cli && npm run build --workspace=apps/web",
+    "build:registry": "node scripts/build-registry.mjs && node scripts/verify-showcase-coverage.mjs && node scripts/verify-registry-integrity.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

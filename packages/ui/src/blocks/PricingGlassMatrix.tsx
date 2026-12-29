@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="pricing-glass-matrix"
@@ -58,7 +59,7 @@ export function PricingGlassMatrix({
             </div>
 
             <div className="flex items-baseline gap-1.5">
-              <span className="prism-display prism-mono text-4xl font-semibold text-[var(--prism-fg)]">
+              <span className="prism-display prism-mono text-4xl font-semibold leading-[1.2] text-[var(--prism-fg)]">
                 {tier.price}
               </span>
               {tier.period ? (

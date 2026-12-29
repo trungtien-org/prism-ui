@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="popover"
@@ -32,7 +33,7 @@ export function Popover({
         <BasePopover.Positioner align={align} sideOffset={sideOffset} className="z-50">
           <BasePopover.Popup
             className={cn(
-              "prism-surface-elevated prism-specular-card w-72 rounded-[var(--prism-radius-lg)] p-4 text-sm text-[var(--prism-fg)] outline-none",
+              "prism-surface-elevated prism-specular-card w-72 rounded-[var(--prism-radius-lg)] p-4 text-sm text-[var(--prism-fg)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]",
               className,
             )}
           >

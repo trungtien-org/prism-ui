@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="optical-media-player"
@@ -84,7 +85,7 @@ export function OpticalMediaPlayer({
         {BARS.map((height, idx) => (
           <span
             key={idx}
-            className="flex-1 rounded-full bg-[var(--prism-accent)] transition-all duration-300"
+            className="flex-1 rounded-full bg-[var(--prism-accent)] transition-[transform,opacity,background-color,border-color,box-shadow] duration-300"
             style={{
               height: `${playing && !reducedMotion ? ((height + ((elapsed * 19 + idx * 17) % 35)) % 85) + 15 : Math.round(height * 0.55)}%`,
               opacity: playing ? 0.92 : 0.42,

@@ -21,6 +21,9 @@ function runCli(args, cwd = REPO_ROOT) {
 test("CLI init, list, add --dry-run, and skill list work against local registry", () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "prism-cli-test-"));
   try {
+    const versionOut = runCli(["--version"], tmpDir).trim();
+    assert.equal(versionOut, "2.2.0");
+
     const initOut = runCli(["init", "--cwd", tmpDir, "--registry", LOCAL_REGISTRY]);
     assert.match(initOut, /Created/);
     assert.ok(fs.existsSync(path.join(tmpDir, "components.json")));
@@ -50,72 +53,134 @@ test("CLI init, list, add --dry-run, and skill list work against local registry"
   }
 });
 
-test("CLI stdio MCP server handles initialize, tools/list, tools/call, and resources/read", async () => {
-  const child = spawn(
-    process.execPath,
-    [CLI_BIN, "mcp", "--registry", LOCAL_REGISTRY, "--cwd", REPO_ROOT],
-    { stdio: ["pipe", "pipe", "pipe"] },
-  );
+test("CLI & MCP run 100% standalone from outside the monorepo (os.tmpdir) using bundled dist/assets", async () => {
+  const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), "prism-outside-"));
+  try {
+    // 1. CLI list from outside repo with NO --registry flag
+    const listOut = runCli(["list"], outsideDir);
+    assert.match(listOut, /101 items/);
+    assert.match(listOut, /optical-card/);
+    assert.match(listOut, /spatial-dock/);
 
-  const requests = [
-    { jsonrpc: "2.0", id: 1, method: "initialize", params: {} },
-    { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
-    {
-      jsonrpc: "2.0",
-      id: 3,
-      method: "tools/call",
-      params: { name: "list_materials_and_tokens", arguments: {} },
-    },
-    {
-      jsonrpc: "2.0",
-      id: 4,
-      method: "tools/call",
-      params: {
-        name: "generate_light_rig_spec",
-        arguments: { theme: "liquid-glass", mode: "dark", angle: 120 },
+    // 2. CLI skill list & skill add from outside repo
+    const skillListOut = runCli(["skill", "list"], outsideDir);
+    assert.match(skillListOut, /10 skills/);
+    assert.match(skillListOut, /prism-wcag-glass/);
+
+    const skillAddOut = runCli(["skill", "add", "all", "--cwd", outsideDir], outsideDir);
+    assert.match(skillAddOut, /Installed 10 modular skill/);
+    assert.ok(
+      fs.existsSync(
+        path.join(outsideDir, ".agents/skills/prism-wcag-glass/SKILL.md"),
+      ),
+    );
+    assert.ok(
+      fs.existsSync(
+        path.join(
+          outsideDir,
+          ".agents/skills/prism-wcag-glass/scripts/audit-contrast.mjs",
+        ),
+      ),
+    );
+
+    // 3. CLI add resolving full-URL registryDependencies from outside repo
+    const addOut = runCli(["add", "optical-card", "--cwd", outsideDir], outsideDir);
+    assert.match(addOut, /items resolved/);
+    assert.ok(
+      fs.existsSync(path.join(outsideDir, "src/components/ui/prism/OpticalCard.tsx")),
+    );
+    assert.ok(
+      fs.existsSync(path.join(outsideDir, "src/components/ui/prism/PrismProvider.tsx")),
+    );
+    assert.ok(
+      fs.existsSync(path.join(outsideDir, "src/styles/prism/tokens.css")),
+    );
+
+    // 4. MCP server started from outsideDir with NO --registry flag
+    const child = spawn(process.execPath, [CLI_BIN, "mcp"], {
+      cwd: outsideDir,
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+
+    const requests = [
+      { jsonrpc: "2.0", id: 1, method: "initialize", params: {} },
+      { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
+      {
+        jsonrpc: "2.0",
+        id: 3,
+        method: "tools/call",
+        params: { name: "list_components", arguments: { type: "all" } },
       },
-    },
-    {
-      jsonrpc: "2.0",
-      id: 5,
-      method: "resources/read",
-      params: { uri: "prism://registry.json" },
-    },
-    {
-      jsonrpc: "2.0",
-      id: 6,
-      method: "tools/call",
-      params: { name: "list_components", arguments: { type: "all" } },
-    },
-  ];
+      {
+        jsonrpc: "2.0",
+        id: 4,
+        method: "tools/call",
+        params: { name: "list_skills", arguments: { kind: "all" } },
+      },
+      {
+        jsonrpc: "2.0",
+        id: 5,
+        method: "tools/call",
+        params: { name: "get_skill", arguments: { name: "wcag-glass", includeScript: true } },
+      },
+      {
+        jsonrpc: "2.0",
+        id: 6,
+        method: "tools/call",
+        params: { name: "list_materials_and_tokens", arguments: {} },
+      },
+      {
+        jsonrpc: "2.0",
+        id: 7,
+        method: "resources/read",
+        params: { uri: "prism://llms.txt" },
+      },
+    ];
 
-  const responses = await new Promise((resolve, reject) => {
-    let stdout = "";
-    child.stdout.on("data", (chunk) => {
-      stdout += chunk.toString("utf8");
+    const responses = await new Promise((resolve, reject) => {
+      let stdout = "";
+      child.stdout.on("data", (chunk) => {
+        stdout += chunk.toString("utf8");
+      });
+      child.on("error", reject);
+      child.on("close", () => {
+        const lines = stdout
+          .trim()
+          .split("\n")
+          .filter(Boolean)
+          .map((line) => JSON.parse(line));
+        resolve(lines);
+      });
+
+      for (const req of requests) {
+        child.stdin.write(`${JSON.stringify(req)}\n`);
+      }
+      child.stdin.end();
     });
-    child.on("error", reject);
-    child.on("close", () => {
-      const lines = stdout
-        .trim()
-        .split("\n")
-        .filter(Boolean)
-        .map((line) => JSON.parse(line));
-      resolve(lines);
-    });
 
-    for (const req of requests) {
-      child.stdin.write(`${JSON.stringify(req)}\n`);
-    }
-    child.stdin.end();
-  });
+    assert.equal(responses.length, 7);
+    assert.equal(responses[0].result.serverInfo.version, "2.2.0");
+    assert.equal(responses[1].result.tools.length, 8);
 
-  assert.equal(responses.length, 6);
-  assert.equal(responses[0].result.serverInfo.name, "prism-ui-mcp");
-  assert.equal(responses[1].result.tools.length, 8);
-  assert.match(responses[2].result.content[0].text, /liquid-glass/);
-  assert.match(responses[3].result.content[0].text, /--prism-light-angle/);
-  assert.match(responses[4].result.contents[0].text, /prism-ui/);
-  const listPayload = JSON.parse(responses[5].result.content[0].text);
-  assert.ok(listPayload.total >= 96, `Expected >= 96 registry items, got ${listPayload.total}`);
+    const compPayload = JSON.parse(responses[2].result.content[0].text);
+    assert.equal(compPayload.degraded, false);
+    assert.ok(compPayload.total >= 101, `Expected >= 101 items, got ${compPayload.total}`);
+
+    const skillPayload = JSON.parse(responses[3].result.content[0].text);
+    assert.equal(skillPayload.total, 10);
+
+    const oneSkill = JSON.parse(responses[4].result.content[0].text);
+    assert.equal(oneSkill.entry.name, "prism-wcag-glass");
+    assert.ok(oneSkill.scriptSource.includes("contrastRatio"));
+
+    const materials = JSON.parse(responses[5].result.content[0].text);
+    assert.equal(materials.materials.length, 5);
+    assert.equal(materials.materials[0].blur, "28px");
+
+    const llmsText = responses[6].result.contents[0].text;
+    assert.match(llmsText, /shadcn@latest add/);
+    assert.doesNotMatch(llmsText, /\bnpm install prism-ui\b/);
+  } finally {
+    fs.rmSync(outsideDir, { recursive: true, force: true });
+  }
 });

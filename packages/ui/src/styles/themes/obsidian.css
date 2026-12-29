@@ -1,9 +1,9 @@
 /* ==========================================================================
    Material 05: OBSIDIAN — Volcanic Piano Black & Precision Smoked Glass
-   Physics: Pitch-black volcanic piano depth (#050507 canvas / #0F0F15 cards),
+   Physics: Pitch-black volcanic piano depth (#050507 canvas / #0E0E13 cards),
    razor 1px silver/white hairline border with a pure white-silver spotlight
    beam sweeping near pointer coordinates, sharp 12px geometry, extreme
-   monochrome restraint & pure white + silver + pearl-amethyst contrast.
+   monochrome restraint & pure white + silver contrast.
    ========================================================================== */
 
 [data-prism-theme="obsidian"] {
@@ -11,9 +11,20 @@
   --prism-radius-sm: 8px;
   --prism-radius-md: 12px;
   --prism-radius-lg: 12px;
-  --prism-radius-xl: 14px;
+  --prism-radius-xl: 12px;
   --prism-radius-btn: 8px;
   --prism-radius-badge: 6px;
+  --prism-rim-width: 1px;
+  --prism-display-tracking: -0.032em;
+  --prism-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --prism-orb-idle: linear-gradient(145deg, #272733 0%, #111118 58%, #050507 100%);
+  --prism-orb-listening: linear-gradient(145deg, #34d399 0%, #0f2922 62%, #050507 100%);
+  --prism-orb-thinking: linear-gradient(145deg, #e6e6f2 0%, #3f3f52 46%, #09090d 100%);
+  --prism-orb-speaking: linear-gradient(145deg, #c4b5fd 0%, #2b2440 58%, #07070a 100%);
+  --prism-orb-fg: #f8f8fc;
+  --prism-orb-border: rgba(255, 255, 255, 0.55);
+  --prism-spectrum-fill: linear-gradient(90deg, #71717a 0%, #e4e4e7 65%, #ffffff 100%);
 }
 
 [data-prism-theme="obsidian"][data-prism-mode="light"],
@@ -33,7 +44,7 @@
 
   --prism-fg: #07070a;
   --prism-fg-secondary: #2e2f38;
-  --prism-muted: #5c5e6c;
+  --prism-muted: #525461;
 
   --prism-border: rgba(9, 9, 14, 0.14);
   --prism-border-strong: rgba(9, 9, 14, 0.44);
@@ -47,7 +58,8 @@
   --prism-accent-fg: #ffffff;
   --prism-accent-soft: rgba(20, 20, 28, 0.08);
   --prism-accent-glow: rgba(20, 20, 28, 0.22);
-  --prism-ring: rgba(20, 20, 28, 0.55);
+  --prism-ring: #14141c;
+  --prism-spectrum-fill: linear-gradient(90deg, #14141c 0%, #3f3f4e 60%, #71717a 100%);
 
   --prism-blur: 10px;
   --prism-saturate: 110%;
@@ -90,12 +102,12 @@
     );
 
   --prism-fg: #ffffff;
-  --prism-fg-secondary: #c9cbd6;
-  --prism-muted: #858899;
+  --prism-fg-secondary: #cfd1dc;
+  --prism-muted: #989bad;
 
   /* Razor 1px crisp silver hairline border */
-  --prism-border: rgba(255, 255, 255, 0.13);
-  --prism-border-strong: rgba(255, 255, 255, 0.42);
+  --prism-border: rgba(255, 255, 255, 0.14);
+  --prism-border-strong: rgba(255, 255, 255, 0.44);
   --prism-specular: rgba(255, 255, 255, 0.92);
   --prism-specular-soft: rgba(255, 255, 255, 0.08);
   --prism-specular-tint: rgba(212, 212, 232, 0.14);
@@ -105,9 +117,9 @@
   --prism-accent: #e6e6f2;
   --prism-accent-hover: #ffffff;
   --prism-accent-fg: #060609;
-  --prism-accent-soft: rgba(230, 230, 242, 0.12);
+  --prism-accent-soft: rgba(230, 230, 242, 0.14);
   --prism-accent-glow: rgba(255, 255, 255, 0.22);
-  --prism-ring: rgba(230, 230, 242, 0.65);
+  --prism-ring: #ffffff;
 
   --prism-success: #4ade80;
   --prism-success-soft: rgba(74, 222, 128, 0.13);
@@ -142,7 +154,6 @@
 
 /* Signature Obsidian razor 1px white/silver spotlight beam sweeping along perimeter */
 [data-prism-theme="obsidian"] .prism-specular-card::after {
-  padding: 1px;
   background: radial-gradient(
     260px circle at var(--prism-local-x, var(--prism-light-x)) var(--prism-local-y, 0%),
     rgba(255, 255, 255, 0.95) 0%,

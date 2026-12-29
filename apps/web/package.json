@@ -1,7 +1,7 @@
 {
-  "name": "@prism-ui/web",
+  "name": "@trungtien-org/prism-ui-web",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "prism-ui": "*",
+    "@trungtien-org/prism-ui": "*",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

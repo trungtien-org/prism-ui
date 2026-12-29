@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="toggle-group"
@@ -81,7 +82,7 @@ export function ToggleGroup({
             aria-pressed={pressed}
             onClick={() => toggle(item.value)}
             className={cn(
-              "prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--prism-radius-sm)] font-medium transition-all disabled:pointer-events-none disabled:opacity-40",
+              "prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--prism-radius-sm)] font-medium transition-[transform,opacity,background-color,border-color,box-shadow] disabled:pointer-events-none disabled:opacity-40",
               size === "sm" ? "h-7.5 px-2.5 text-xs" : "h-8.5 px-3.5 text-xs",
               pressed
                 ? "prism-surface-elevated text-[var(--prism-fg)] shadow-[var(--prism-shadow-sm)]"

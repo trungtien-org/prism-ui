@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="auth-card"
@@ -73,7 +74,7 @@ export function AuthCard({
               setAuthMode(id);
             }}
             className={cn(
-              "cursor-pointer rounded-lg py-1.5 font-medium transition-all",
+              "cursor-pointer rounded-lg py-1.5 font-medium transition-[transform,opacity,background-color,border-color,box-shadow]",
               authMode === id
                 ? "prism-surface text-[var(--prism-fg)] shadow-[var(--prism-shadow-sm)]"
                 : "text-[var(--prism-muted)] hover:text-[var(--prism-fg)]",

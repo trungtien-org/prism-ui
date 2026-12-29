@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="select"
@@ -83,7 +84,7 @@ export function Select({
                 key={opt.value}
                 value={opt.value}
                 disabled={opt.disabled}
-                className="flex cursor-pointer items-center justify-between gap-3 rounded-[var(--prism-radius-xs)] px-3 py-2 text-sm text-[var(--prism-fg)] outline-none transition-colors data-[highlighted]:bg-[var(--prism-accent-soft)] data-[highlighted]:text-[var(--prism-accent)] data-[disabled]:opacity-40"
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-[var(--prism-radius-xs)] px-3 py-2 text-sm text-[var(--prism-fg)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)] transition-colors data-[highlighted]:bg-[var(--prism-accent-soft)] data-[highlighted]:text-[var(--prism-accent)] data-[disabled]:opacity-40"
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator>

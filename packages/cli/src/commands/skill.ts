@@ -63,7 +63,28 @@ function getModuleDir(): string {
   }
 }
 
+export function findBundledAssetsDir(): string | null {
+  const modDir = getModuleDir();
+  const candidates = [
+    path.join(modDir, "assets"),
+    path.resolve(modDir, "..", "assets"),
+    path.resolve(modDir, "..", "dist", "assets"),
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(dir)) return dir;
+  }
+  return null;
+}
+
 export function findSkillsRootDir(cwd: string = process.cwd()): string | null {
+  const bundled = findBundledAssetsDir();
+  if (bundled) {
+    const bundledSkills = path.join(bundled, "skills");
+    if (fs.existsSync(path.join(bundledSkills, "catalog.json"))) {
+      return bundledSkills;
+    }
+  }
+
   const roots = [cwd, getModuleDir()];
   const visited = new Set<string>();
 
@@ -106,6 +127,24 @@ export function findLocalRegistryDir(cwd: string = process.cwd()): string | null
       current = parent;
     }
   }
+
+  const bundled = findBundledAssetsDir();
+  if (bundled) {
+    const bundledReg = path.join(bundled, "r");
+    if (fs.existsSync(path.join(bundledReg, "registry.json"))) {
+      return bundledReg;
+    }
+  }
+
+  return null;
+}
+
+export function findBundledLlmsPath(): string | null {
+  const bundled = findBundledAssetsDir();
+  if (bundled) {
+    const llms = path.join(bundled, "llms.txt");
+    if (fs.existsSync(llms)) return llms;
+  }
   return null;
 }
 
@@ -119,23 +158,24 @@ export function loadSkillCatalog(cwd: string = process.cwd()): {
   catalog: SkillCatalog;
   skillsRoot: string | null;
   repoRoot: string | null;
-  source: "local" | "empty";
+  source: "local" | "bundled" | "empty";
 } {
   const skillsRoot = findSkillsRootDir(cwd);
   if (skillsRoot) {
     const catalogPath = path.join(skillsRoot, "catalog.json");
     const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8")) as SkillCatalog;
+    const isBundled = skillsRoot.includes(`${path.sep}assets${path.sep}skills`);
     return {
       catalog,
       skillsRoot,
       repoRoot: path.dirname(skillsRoot),
-      source: "local",
+      source: isBundled ? "bundled" : "local",
     };
   }
   return {
     catalog: {
-      version: "1.0.0",
-      updated: "2026-12-28",
+      version: "2.2.0",
+      updated: "2026-12-29",
       repo: "trungtien-org/prism-ui",
       total: 0,
       counts: { executable: 0, playbook: 0 },
@@ -256,7 +296,8 @@ export function loadOpticalGuide(
     source: "embedded",
     content: `# Prism UI Optical Guide (${topic})
 
-Use \`<PrismProvider defaultTheme="liquid-glass" defaultMode="dark" defaultLightMode="pointer">\` and import \`"prism-ui/styles.css"\`.
+Install via shadcn Registry: \`npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json\`.
+Wrap your app in \`<PrismProvider defaultTheme="liquid-glass" defaultMode="dark" defaultLightMode="pointer">\` and import \`"./styles/prism/index.css"\` (or \`"@trungtien-org/prism-ui/styles.css"\`).
 Supported materials: \`liquid-glass\`, \`acrylic\`, \`ceramic\`, \`anodized\`, \`obsidian\`.
 Honor WCAG AA contrast floors (>= 4.5:1), \`prefers-reduced-transparency\`, \`prefers-reduced-motion\`, and Vietnamese diacritic-safe line-heights (>= 1.22 display, >= 1.5 body).
 `,

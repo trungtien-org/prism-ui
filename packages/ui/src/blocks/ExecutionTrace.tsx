@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="execution-trace"
@@ -88,7 +89,7 @@ export function ExecutionTrace({
         </div>
         <div className="flex items-center gap-2">
           <Badge variant="glass">{totalMs}ms</Badge>
-          <Badge variant="accent">{totalTokens.toLocaleString()} tok</Badge>
+          <Badge variant="accent">{totalTokens.toLocaleString("en-US")} tok</Badge>
         </div>
       </div>
 
@@ -113,7 +114,7 @@ export function ExecutionTrace({
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--prism-success-soft)] text-[var(--prism-success)]">
                     <CheckIcon size={11} />
                   </span>
-                  <span className="prism-mono rounded-md bg-[var(--prism-surface)] px-1.5 py-0.5 text-[10px] uppercase text-[var(--prism-accent)]">
+                  <span className="prism-mono rounded-md bg-[var(--prism-surface)] px-1.5 py-0.5 text-[11px] uppercase text-[var(--prism-accent)]">
                     {span.kind}
                   </span>
                   <span className="truncate text-xs font-semibold text-[var(--prism-fg)]">
@@ -146,7 +147,7 @@ export function ExecutionTrace({
                   <p className="prism-mono break-all text-[11px] leading-relaxed text-[var(--prism-fg-secondary)]">
                     {span.detail}
                   </p>
-                  <p className="prism-mono mt-1.5 text-[10px] text-[var(--prism-muted)]">
+                  <p className="prism-mono mt-1.5 text-[11px] text-[var(--prism-muted)]">
                     Tokens consumed: {span.tokens} · Status: {span.status}
                   </p>
                 </div>

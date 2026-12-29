@@ -6,14 +6,14 @@
   "description": "Tabular-numeral optical KPI metric card with delta pill and subtle trend indicator.",
   "dependencies": [],
   "registryDependencies": [
-    "prism-provider",
-    "badge"
+    "https://trungtien-org.github.io/prism-ui/r/badge.json",
+    "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
   ],
   "files": [
     {
-      "path": "prism-ui/components/StatMetric.tsx",
+      "path": "ui/prism/StatMetric.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"stat-metric\"\n * type=\"ui\"\n * title=\"StatMetric\"\n * description=\"Tabular-numeral optical KPI metric card with delta pill and subtle trend indicator.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { Badge } from \"./Badge\";\n\nexport interface StatMetricProps {\n  label: string;\n  value: string;\n  delta?: string;\n  deltaTone?: \"success\" | \"danger\" | \"info\" | \"glass\";\n  footnote?: string;\n  icon?: React.ReactNode;\n  className?: string;\n}\n\nexport function StatMetric({\n  label,\n  value,\n  delta,\n  deltaTone = \"success\",\n  footnote,\n  icon,\n  className,\n}: StatMetricProps) {\n  return (\n    <div\n      className={cn(\n        \"prism-surface prism-specular-card flex flex-col gap-3 rounded-[var(--prism-radius-lg)] p-5\",\n        className,\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-xs font-medium text-[var(--prism-muted)]\">{label}</span>\n        {icon ? (\n          <span className=\"text-[var(--prism-accent)] opacity-90\">{icon}</span>\n        ) : null}\n      </div>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"prism-display prism-mono text-2xl font-semibold text-[var(--prism-fg)]\">\n          {value}\n        </span>\n        {delta ? <Badge variant={deltaTone}>{delta}</Badge> : null}\n      </div>\n      {footnote ? (\n        <span className=\"text-xs text-[var(--prism-muted)]\">{footnote}</span>\n      ) : null}\n    </div>\n  );\n}\n"
+      "content": "\"use client\";\n/**\n * @registry\n * name=\"stat-metric\"\n * type=\"ui\"\n * title=\"StatMetric\"\n * description=\"Tabular-numeral optical KPI metric card with delta pill and subtle trend indicator.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/prism/cn\";\nimport { Badge } from \"@/components/ui/prism/Badge\";\n\nexport interface StatMetricProps {\n  label: string;\n  value: string;\n  delta?: string;\n  deltaTone?: \"success\" | \"danger\" | \"info\" | \"glass\";\n  footnote?: string;\n  icon?: React.ReactNode;\n  className?: string;\n}\n\nexport function StatMetric({\n  label,\n  value,\n  delta,\n  deltaTone = \"success\",\n  footnote,\n  icon,\n  className,\n}: StatMetricProps) {\n  return (\n    <div\n      className={cn(\n        \"prism-surface prism-specular-card flex flex-col gap-3 rounded-[var(--prism-radius-lg)] p-5\",\n        className,\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-xs font-medium text-[var(--prism-muted)]\">{label}</span>\n        {icon ? (\n          <span className=\"text-[var(--prism-accent)] opacity-90\">{icon}</span>\n        ) : null}\n      </div>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"prism-display prism-mono text-2xl font-semibold text-[var(--prism-fg)]\">\n          {value}\n        </span>\n        {delta ? <Badge variant={deltaTone}>{delta}</Badge> : null}\n      </div>\n      {footnote ? (\n        <span className=\"text-xs text-[var(--prism-muted)]\">{footnote}</span>\n      ) : null}\n    </div>\n  );\n}\n"
     }
   ]
 }

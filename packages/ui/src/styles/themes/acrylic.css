@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Material 02: ACRYLIC — Architectural Frosted PMMA Slab
-   Physics: Milky diffused translucency (blur 16px, low saturation) + visible
-   fine micro-noise frost grain baked into surfaces + uniform 4-sided
+   Material 02: ACRYLIC — Architectural Frosted PMMA Slab (Ti UI inspired)
+   Physics: Clean milky diffused translucency (blur 16px, pure luminance scatter)
+   + crisp fine micro-noise frost grain baked into surfaces + uniform 4-sided
    laser-cut bright frosted perimeter edges + slab thickness rim.
    NO rainbow dispersion gloss. Clean architectural 14px geometry.
    ========================================================================== */
@@ -11,69 +11,80 @@
   --prism-radius-sm: 10px;
   --prism-radius-md: 14px;
   --prism-radius-lg: 14px;
-  --prism-radius-xl: 16px;
+  --prism-radius-xl: 14px;
   --prism-radius-btn: 10px;
   --prism-radius-badge: 8px;
+  --prism-rim-width: 2px;
+  --prism-display-tracking: -0.02em;
+  --prism-ease-spring: cubic-bezier(0.25, 0.9, 0.35, 1);
+
+  --prism-orb-idle: linear-gradient(145deg, #e0e7ff 0%, #818cf8 55%, #6366f1 100%);
+  --prism-orb-listening: linear-gradient(145deg, #d1fae5 0%, #34d399 55%, #0d9488 100%);
+  --prism-orb-thinking: linear-gradient(145deg, #ede9fe 0%, #a5b4fc 55%, #4f46e5 100%);
+  --prism-orb-speaking: linear-gradient(145deg, #e0f2fe 0%, #7dd3fc 55%, #4f46e5 100%);
+  --prism-orb-fg: #ffffff;
+  --prism-orb-border: rgba(255, 255, 255, 0.78);
+  --prism-spectrum-fill: linear-gradient(90deg, #4f46e5 0%, #6366f1 55%, #38bdf8 100%);
 }
 
 [data-prism-theme="acrylic"][data-prism-mode="light"],
 [data-prism-theme="acrylic"]:not([data-prism-mode="dark"]) {
   --prism-bg: #e7edf5;
   --prism-bg-ambient:
-    linear-gradient(90deg, rgba(148, 163, 184, 0.10) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(148, 163, 184, 0.10) 1px, transparent 1px),
-    radial-gradient(640px circle at 22% 14%, rgba(255, 255, 255, 0.90), transparent 56%),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    radial-gradient(640px circle at 22% 14%, rgba(255, 255, 255, 0.94), transparent 56%),
     radial-gradient(600px circle at 82% 80%, rgba(148, 163, 184, 0.24), transparent 54%),
-    linear-gradient(180deg, #eff3f8 0%, #dde5f0 100%);
-  --prism-surface: rgba(248, 250, 254, 0.72);
-  --prism-surface-elevated: rgba(252, 253, 255, 0.84);
-  --prism-surface-subtle: rgba(242, 246, 252, 0.64);
+    linear-gradient(180deg, #f1f5fa 0%, #dce4f0 100%);
+  --prism-surface: rgba(248, 250, 254, 0.76);
+  --prism-surface-elevated: rgba(252, 253, 255, 0.88);
+  --prism-surface-subtle: rgba(242, 246, 252, 0.68);
   --prism-surface-inset: rgba(15, 23, 42, 0.055);
   --prism-surface-solid: #f4f7fb;
   --prism-surface-texture:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.14'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(226, 232, 240, 0.18) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(226, 232, 240, 0.20) 100%);
 
   --prism-fg: #101828;
-  --prism-fg-secondary: #344054;
-  --prism-muted: #526074;
+  --prism-fg-secondary: #2e3a4e;
+  --prism-muted: #475467;
 
-  --prism-border: rgba(255, 255, 255, 0.94);
-  --prism-border-strong: rgba(99, 102, 241, 0.42);
-  --prism-specular: rgba(255, 255, 255, 0.96);
-  --prism-specular-soft: rgba(255, 255, 255, 0.42);
-  --prism-specular-tint: rgba(203, 213, 225, 0.28);
+  --prism-border: rgba(255, 255, 255, 0.96);
+  --prism-border-strong: rgba(79, 70, 229, 0.46);
+  --prism-specular: rgba(255, 255, 255, 0.98);
+  --prism-specular-soft: rgba(255, 255, 255, 0.48);
+  --prism-specular-tint: rgba(203, 213, 225, 0.30);
   --prism-inner-shadow: rgba(15, 23, 42, 0.08);
 
-  --prism-accent: #4f46e5;
-  --prism-accent-hover: #4338ca;
+  --prism-accent: #4338ca;
+  --prism-accent-hover: #3730a3;
   --prism-accent-fg: #ffffff;
-  --prism-accent-soft: rgba(79, 70, 229, 0.11);
-  --prism-accent-glow: rgba(79, 70, 229, 0.24);
-  --prism-ring: rgba(79, 70, 229, 0.55);
+  --prism-accent-soft: rgba(67, 56, 202, 0.11);
+  --prism-accent-glow: rgba(67, 56, 202, 0.24);
+  --prism-ring: #4338ca;
 
   --prism-blur: 16px;
-  --prism-saturate: 125%;
-  --prism-brightness: 1.02;
-  --prism-surface-backdrop: blur(16px) saturate(125%) brightness(1.02);
+  --prism-saturate: 128%;
+  --prism-brightness: 1.03;
+  --prism-surface-backdrop: blur(16px) saturate(128%) brightness(1.03);
   --prism-noise-opacity: 0.36;
   --prism-brush-opacity: 0;
   --prism-chromatic-opacity: 0;
-  --prism-rim-opacity: 0.72;
+  --prism-rim-opacity: 0.76;
 
   /* Laser-cut uniform 4-side frosted edge + PMMA slab thickness */
   --prism-shadow-sm:
-    0 0 0 1px rgba(100, 116, 139, 0.22),
-    0 3px 10px -2px rgba(15, 23, 42, 0.08),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.94);
-  --prism-shadow-md:
     0 0 0 1px rgba(100, 116, 139, 0.24),
-    0 3px 0 0 rgba(255, 255, 255, 0.78),
+    0 3px 10px -2px rgba(15, 23, 42, 0.08),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.94);
+  --prism-shadow-md:
+    0 0 0 1px rgba(100, 116, 139, 0.26),
+    0 3px 0 0 rgba(255, 255, 255, 0.80),
     0 12px 28px -8px rgba(15, 23, 42, 0.14),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.96);
+    inset 0 0 0 2px rgba(255, 255, 255, 0.96);
   --prism-shadow-lg:
-    0 0 0 1px rgba(100, 116, 139, 0.28),
-    0 4px 0 0 rgba(255, 255, 255, 0.84),
+    0 0 0 1px rgba(100, 116, 139, 0.30),
+    0 4px 0 0 rgba(255, 255, 255, 0.86),
     0 22px 48px -12px rgba(15, 23, 42, 0.18),
     inset 0 0 0 2px rgba(255, 255, 255, 0.98);
 }
@@ -81,38 +92,38 @@
 [data-prism-theme="acrylic"][data-prism-mode="dark"] {
   --prism-bg: #171e2b;
   --prism-bg-ambient:
-    linear-gradient(90deg, rgba(203, 213, 225, 0.06) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(203, 213, 225, 0.06) 1px, transparent 1px),
-    radial-gradient(660px circle at 20% 14%, rgba(203, 213, 225, 0.20), transparent 56%),
-    radial-gradient(600px circle at 84% 78%, rgba(129, 140, 248, 0.16), transparent 54%),
+    linear-gradient(90deg, rgba(203, 213, 225, 0.065) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(203, 213, 225, 0.065) 1px, transparent 1px),
+    radial-gradient(660px circle at 20% 14%, rgba(203, 213, 225, 0.22), transparent 56%),
+    radial-gradient(600px circle at 84% 78%, rgba(129, 140, 248, 0.18), transparent 54%),
     linear-gradient(180deg, #1d2536 0%, #121824 100%);
   /* Milky frosted cool-slate PMMA — noticeably lighter and frostier than dark glass/obsidian */
-  --prism-surface: rgba(54, 66, 88, 0.56);
-  --prism-surface-elevated: rgba(66, 80, 106, 0.68);
-  --prism-surface-subtle: rgba(44, 54, 74, 0.50);
-  --prism-surface-inset: rgba(16, 22, 34, 0.48);
+  --prism-surface: rgba(48, 60, 82, 0.62);
+  --prism-surface-elevated: rgba(58, 72, 98, 0.72);
+  --prism-surface-subtle: rgba(40, 50, 70, 0.56);
+  --prism-surface-inset: rgba(16, 22, 34, 0.52);
   --prism-surface-solid: #2b3548;
   --prism-surface-texture:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.22'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.04) 100%);
 
   --prism-fg: #f8fafc;
-  --prism-fg-secondary: #dbe3f0;
-  --prism-muted: #b0bed4;
+  --prism-fg-secondary: #e2e8f4;
+  --prism-muted: #b9c6da;
 
   --prism-border: rgba(241, 245, 249, 0.36);
-  --prism-border-strong: rgba(165, 180, 252, 0.62);
-  --prism-specular: rgba(248, 250, 252, 0.52);
-  --prism-specular-soft: rgba(248, 250, 252, 0.14);
-  --prism-specular-tint: rgba(203, 213, 225, 0.16);
+  --prism-border-strong: rgba(165, 180, 252, 0.64);
+  --prism-specular: rgba(248, 250, 252, 0.54);
+  --prism-specular-soft: rgba(248, 250, 252, 0.16);
+  --prism-specular-tint: rgba(203, 213, 225, 0.18);
   --prism-inner-shadow: rgba(8, 12, 22, 0.40);
 
-  --prism-accent: #818cf8;
-  --prism-accent-hover: #a5b4fc;
+  --prism-accent: #a5b4fc;
+  --prism-accent-hover: #c7d2fe;
   --prism-accent-fg: #0b0f1e;
-  --prism-accent-soft: rgba(129, 140, 248, 0.20);
-  --prism-accent-glow: rgba(129, 140, 248, 0.34);
-  --prism-ring: rgba(165, 180, 252, 0.68);
+  --prism-accent-soft: rgba(165, 180, 252, 0.20);
+  --prism-accent-glow: rgba(165, 180, 252, 0.36);
+  --prism-ring: #c7d2fe;
 
   --prism-success: #34d399;
   --prism-success-soft: rgba(52, 211, 153, 0.18);
@@ -124,29 +135,29 @@
   --prism-info-soft: rgba(125, 211, 252, 0.18);
 
   --prism-blur: 16px;
-  --prism-saturate: 130%;
-  --prism-brightness: 1.04;
-  --prism-surface-backdrop: blur(16px) saturate(130%) brightness(1.04);
+  --prism-saturate: 132%;
+  --prism-brightness: 1.05;
+  --prism-surface-backdrop: blur(16px) saturate(132%) brightness(1.05);
   --prism-noise-opacity: 0.42;
   --prism-brush-opacity: 0;
   --prism-chromatic-opacity: 0;
-  --prism-rim-opacity: 0.78;
+  --prism-rim-opacity: 0.80;
 
   /* Uniform 4-side bright laser-cut frosted edge + slab thickness */
   --prism-shadow-sm:
-    0 0 0 1px rgba(241, 245, 249, 0.22),
+    0 0 0 1px rgba(241, 245, 249, 0.24),
     0 4px 12px rgba(6, 10, 18, 0.34),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34);
   --prism-shadow-md:
-    0 0 0 1px rgba(241, 245, 249, 0.26),
-    0 3px 0 0 rgba(226, 232, 240, 0.16),
+    0 0 0 1px rgba(241, 245, 249, 0.28),
+    0 3px 0 0 rgba(226, 232, 240, 0.18),
     0 14px 34px -8px rgba(6, 10, 18, 0.52),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.36);
+    inset 0 0 0 2px rgba(255, 255, 255, 0.36);
   --prism-shadow-lg:
-    0 0 0 1px rgba(241, 245, 249, 0.30),
-    0 4px 0 0 rgba(226, 232, 240, 0.20),
+    0 0 0 1px rgba(241, 245, 249, 0.32),
+    0 4px 0 0 rgba(226, 232, 240, 0.22),
     0 24px 52px -10px rgba(6, 10, 18, 0.64),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.42);
+    inset 0 0 0 2px rgba(255, 255, 255, 0.42);
 }
 
 /* Architectural grid scale for Acrylic canvas */
@@ -157,15 +168,14 @@
 
 /* Uniform laser-cut perimeter edge (no rainbow specular cone) */
 [data-prism-theme="acrylic"] .prism-specular-card::after {
-  padding: 1.5px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(226, 232, 240, 0.34) 50%,
-    rgba(255, 255, 255, 0.50) 100%
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(226, 232, 240, 0.36) 50%,
+    rgba(255, 255, 255, 0.52) 100%
   );
 }
 
 [data-prism-theme="acrylic"] .prism-specular-card::before {
-  opacity: 0.32;
+  opacity: 0.34;
 }

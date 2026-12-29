@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="control-center"
@@ -85,7 +86,7 @@ export function ControlCenter({ className }: ControlCenterProps) {
                 tile.toggle();
               }}
               className={cn(
-                "prism-interactive prism-focus-ring flex cursor-pointer items-center gap-3 rounded-2xl border p-3 text-left transition-all",
+                "prism-interactive prism-focus-ring flex cursor-pointer items-center gap-3 rounded-2xl border p-3 text-left transition-[transform,opacity,background-color,border-color,box-shadow]",
                 tile.active
                   ? "border-[var(--prism-accent)]/40 bg-[var(--prism-accent-soft)]"
                   : "prism-inset border-[var(--prism-border)]",

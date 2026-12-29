@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Input, SearchIcon, SparklesIcon, cn, usePrism } from "prism-ui";
+import { Badge, Input, SearchIcon, SparklesIcon, cn, usePrism } from "@trungtien-org/prism-ui";
 import registryIndex from "../../public/r/registry.json";
 import { SHOWCASE_BLOCK_ITEMS } from "../data/showcase-blocks";
 import { SHOWCASE_BASE_ITEMS, SHOWCASE_UI_ITEMS } from "../data/showcase-ui";
@@ -77,7 +77,7 @@ export function ShowcaseCatalog({
     },
     {
       id: "ui",
-      label: locale === "vi" ? "Base UI" : "Base UI",
+      label: locale === "vi" ? "Thành phần UI" : "Base UI",
       count: SHOWCASE_UI_ITEMS.length,
     },
     {
@@ -87,7 +87,7 @@ export function ShowcaseCatalog({
     },
     {
       id: "base",
-      label: locale === "vi" ? "Nền tảng & Icons" : "Foundation & Icons",
+      label: locale === "vi" ? "Nền tảng & Biểu tượng" : "Foundation & Icons",
       count: SHOWCASE_BASE_ITEMS.length,
     },
   ];
@@ -102,11 +102,13 @@ export function ShowcaseCatalog({
             {locale === "vi" ? "MỤC CHẠY TRỰC TIẾP (100%)" : "ITEMS LIVE (100%)"}
           </Badge>
           <Badge variant="success">
-            {SHOWCASE_UI_ITEMS.length} BASE UI · {SHOWCASE_BLOCK_ITEMS.length} BLOCKS · 76 ICONS
+            {locale === "vi"
+              ? `${SHOWCASE_UI_ITEMS.length} THÀNH PHẦN · ${SHOWCASE_BLOCK_ITEMS.length} KHỐI · 76 BIỂU TƯỢNG`
+              : `${SHOWCASE_UI_ITEMS.length} BASE UI · ${SHOWCASE_BLOCK_ITEMS.length} BLOCKS · 76 ICONS`}
           </Badge>
         </div>
 
-        <h1 className="prism-display text-3xl font-bold text-[var(--prism-fg)] sm:text-4xl">
+        <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {title}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
@@ -114,7 +116,7 @@ export function ShowcaseCatalog({
         </p>
       </div>
 
-      {/* Sticky Filter Bar */}
+      {/* Filter Bar */}
       <div className="prism-surface-elevated flex flex-col gap-3 rounded-[var(--prism-radius-xl)] p-4">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -130,14 +132,14 @@ export function ShowcaseCatalog({
                     setCategory("all");
                   }}
                   className={cn(
-                    "prism-btn prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--prism-radius-btn)] px-3 py-1.5 text-xs font-semibold transition-all",
+                    "prism-btn prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--prism-radius-btn)] px-3 py-1.5 text-xs font-semibold transition-colors",
                     active
                       ? "bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] shadow-[0_4px_14px_-2px_var(--prism-accent-glow)]"
                       : "prism-inset text-[var(--prism-fg-secondary)] hover:text-[var(--prism-fg)]",
                   )}
                 >
                   <span>{tab.label}</span>
-                  <span className="prism-mono text-[10px] opacity-80">{tab.count}</span>
+                  <span className="prism-mono text-[11px] opacity-80">{tab.count}</span>
                 </button>
               );
             })}
@@ -171,7 +173,7 @@ export function ShowcaseCatalog({
               setCategory("all");
             }}
             className={cn(
-              "cursor-pointer rounded-full px-3 py-1 text-[11px] font-medium transition-colors",
+              "prism-focus-ring cursor-pointer rounded-full px-3 py-1 text-[11px] font-medium transition-colors",
               category === "all"
                 ? "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
                 : "text-[var(--prism-muted)] hover:bg-[var(--prism-surface-inset)] hover:text-[var(--prism-fg)]",
@@ -188,7 +190,7 @@ export function ShowcaseCatalog({
                 setCategory(key);
               }}
               className={cn(
-                "cursor-pointer rounded-full px-3 py-1 text-[11px] font-medium transition-colors",
+                "prism-focus-ring cursor-pointer rounded-full px-3 py-1 text-[11px] font-medium transition-colors",
                 category === key
                   ? "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
                   : "text-[var(--prism-muted)] hover:bg-[var(--prism-surface-inset)] hover:text-[var(--prism-fg)]",
@@ -202,7 +204,10 @@ export function ShowcaseCatalog({
 
       {/* Live Demo Grid */}
       {filtered.length === 0 ? (
-        <div className="prism-surface flex flex-col items-center justify-center gap-2 rounded-[var(--prism-radius-xl)] py-16 text-center">
+        <div
+          role="status"
+          className="prism-surface flex flex-col items-center justify-center gap-2 rounded-[var(--prism-radius-xl)] py-16 text-center"
+        >
           <SparklesIcon size={22} className="text-[var(--prism-accent)]" />
           <p className="text-sm font-semibold text-[var(--prism-fg)]">
             {locale === "vi"

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="otp-input"
@@ -107,7 +108,7 @@ export function OtpInput({
             onKeyDown={(e) => handleKeyDown(idx, e)}
             onPaste={handlePaste}
             className={cn(
-              "prism-surface prism-focus-ring prism-mono h-12 w-10 rounded-[var(--prism-radius-md)] text-center text-lg font-bold text-[var(--prism-fg)] outline-none transition-all sm:w-11",
+              "prism-surface prism-focus-ring prism-mono h-12 w-10 rounded-[var(--prism-radius-md)] text-center text-lg font-bold text-[var(--prism-fg)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)] transition-[transform,opacity,background-color,border-color,box-shadow] sm:w-11",
               digit && "border-[var(--prism-accent)] shadow-[0_0_16px_-4px_var(--prism-accent-glow)]",
             )}
           />

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="form-field"
@@ -78,7 +79,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
         <input
           ref={ref}
           type={visible ? "text" : "password"}
-          className="h-full w-full bg-transparent text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none"
+          className="h-full w-full bg-transparent text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
           {...props}
         />
         <button
@@ -137,7 +138,7 @@ export function SearchInput({
           update(e.target.value);
           onChange?.(e);
         }}
-        className="h-full w-full bg-transparent text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none"
+        className="h-full w-full bg-transparent text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
         {...props}
       />
       {current ? (

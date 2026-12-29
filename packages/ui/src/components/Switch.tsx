@@ -1,9 +1,10 @@
+"use client";
 /**
  * @registry
  * name="switch"
  * type="ui"
  * title="Switch"
- * description="Accessible optical toggle switch built on @base-ui/react/switch."
+ * description="Accessible optical toggle switch built on @base-ui/react/switch with calibrated light/dark/obsidian checked state contrast."
  * dependencies="@base-ui/react"
  */
 import * as React from "react";
@@ -51,7 +52,7 @@ export function Switch({
         className,
       )}
     >
-      <BaseSwitch.Thumb className="pointer-events-none block h-4.5 w-4.5 rounded-full bg-white shadow-sm transition-transform duration-200 ease-[var(--prism-ease-spring)] data-[checked]:translate-x-5" />
+      <BaseSwitch.Thumb className="pointer-events-none block h-4.5 w-4.5 rounded-full border border-[var(--prism-border-strong)] bg-[var(--prism-surface-elevated)] shadow-sm transition-[transform,background-color] duration-200 ease-[var(--prism-ease-spring)] data-[checked]:translate-x-5 data-[checked]:border-transparent data-[checked]:bg-[var(--prism-accent-fg)]" />
     </BaseSwitch.Root>
   );
 

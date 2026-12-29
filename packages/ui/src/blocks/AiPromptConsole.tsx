@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="ai-prompt-console"
@@ -114,7 +115,7 @@ export function AiPromptConsole({
             {msg.meta ? (
               <span
                 className={cn(
-                  "prism-mono text-[10px]",
+                  "prism-mono text-[11px]",
                   msg.role === "user"
                     ? "text-white/75"
                     : "text-[var(--prism-muted)]",

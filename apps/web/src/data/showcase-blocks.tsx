@@ -48,7 +48,7 @@ import {
   TactileDialControl,
   Timeline,
   UptimeHeatmap,
-} from "prism-ui";
+} from "@trungtien-org/prism-ui";
 import type { ShowcaseItem } from "./showcase-types";
 
 function TactileDialDemo() {

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="full-chat"
@@ -132,7 +133,7 @@ export function FullChat({ className }: FullChatProps) {
                 setActiveRoomId(room.id);
               }}
               className={cn(
-                "flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition-all",
+                "flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition-[transform,opacity,background-color,border-color,box-shadow]",
                 active
                   ? "bg-[var(--prism-accent-soft)] font-semibold text-[var(--prism-accent)]"
                   : "text-[var(--prism-fg-secondary)] hover:bg-[var(--prism-surface-inset)]",
@@ -142,7 +143,7 @@ export function FullChat({ className }: FullChatProps) {
                 <HashIcon size={12} />
                 <span className="truncate">{room.name}</span>
               </span>
-              <span className="prism-mono text-[10px] opacity-70">
+              <span className="prism-mono text-[11px] opacity-70">
                 {room.messages.length}
               </span>
             </button>
@@ -174,7 +175,7 @@ export function FullChat({ className }: FullChatProps) {
               )}
             >
               <p>{msg.text}</p>
-              <span className="prism-mono mt-1 block text-[10px] opacity-70">
+              <span className="prism-mono mt-1 block text-[11px] opacity-70">
                 {msg.time}
               </span>
             </div>
@@ -193,7 +194,7 @@ export function FullChat({ className }: FullChatProps) {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder={`Message #${activeRoom.name}...`}
-            className="prism-inset h-9.5 flex-1 rounded-xl px-3 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none"
+            className="prism-inset h-9.5 flex-1 rounded-xl px-3 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
           />
           <button
             type="submit"

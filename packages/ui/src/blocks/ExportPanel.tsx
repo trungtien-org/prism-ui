@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="export-panel"
@@ -36,7 +37,7 @@ export function ExportPanel({ className }: ExportPanelProps) {
       2,
     ),
     jsx: `<PrismProvider\n  defaultTheme="${theme}"\n  defaultMode="${mode}"\n  defaultRefraction="${refraction}"\n>\n  <OpticalCard tilt>Ready</OpticalCard>\n</PrismProvider>`,
-    cli: `npx @prism-ui/cli init\nnpx @prism-ui/cli add prism-provider optical-card data-table`,
+    cli: `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json\nnpx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/data-table.json`,
   };
 
   const activeSnippet = snippets[format];

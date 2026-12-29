@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="smart-device-tile"
@@ -33,7 +34,7 @@ export function SmartDeviceTile({
   return (
     <div
       className={cn(
-        "prism-surface prism-specular-card flex flex-col justify-between gap-4 rounded-[var(--prism-radius-xl)] p-5 transition-all",
+        "prism-surface prism-specular-card flex flex-col justify-between gap-4 rounded-[var(--prism-radius-xl)] p-5 transition-[transform,opacity,background-color,border-color,box-shadow]",
         active &&
           "border-[var(--prism-border-strong)] shadow-[var(--prism-shadow-lg)]",
         className,
@@ -42,7 +43,7 @@ export function SmartDeviceTile({
       <div className="flex items-start justify-between gap-3">
         <span
           className={cn(
-            "flex h-11 w-11 items-center justify-center rounded-2xl border transition-all",
+            "flex h-11 w-11 items-center justify-center rounded-2xl border transition-[transform,opacity,background-color,border-color,box-shadow]",
             active
               ? "bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] border-transparent shadow-[0_8px_22px_-4px_var(--prism-accent-glow)]"
               : "bg-[var(--prism-surface-inset)] text-[var(--prism-muted)] border-[var(--prism-border)]",
@@ -53,6 +54,7 @@ export function SmartDeviceTile({
         <CeramicToggle
           checked={active}
           onCheckedChange={onToggle}
+          ariaLabel={`Toggle ${name}`}
           size="sm"
         />
       </div>

@@ -1,9 +1,10 @@
+"use client";
 /**
  * @registry
  * name="ceramic-toggle"
  * type="ui"
  * title="CeramicToggle"
- * description="Signature tactile ceramic/glass physical rocker toggle with inner sculpted thumb shadow and acoustic cue."
+ * description="Signature tactile ceramic/glass physical rocker toggle with high-contrast thumb across all 10 material x mode pairs and acoustic cue."
  * dependencies="@base-ui/react"
  */
 import * as React from "react";
@@ -17,6 +18,7 @@ export interface CeramicToggleProps {
   onCheckedChange?: (checked: boolean) => void;
   disabled?: boolean;
   label?: string;
+  ariaLabel?: string;
   description?: string;
   size?: "sm" | "md" | "lg";
   className?: string;
@@ -29,6 +31,7 @@ export function CeramicToggle({
   onCheckedChange,
   disabled,
   label,
+  ariaLabel,
   description,
   size = "md",
   className,
@@ -50,6 +53,7 @@ export function CeramicToggle({
   const control = (
     <BaseSwitch.Root
       id={controlId}
+      aria-label={ariaLabel ?? label ?? "Toggle switch"}
       checked={checked}
       defaultChecked={defaultChecked}
       disabled={disabled}
@@ -58,7 +62,7 @@ export function CeramicToggle({
         onCheckedChange?.(val);
       }}
       className={cn(
-        "prism-focus-ring relative inline-flex shrink-0 cursor-pointer items-center rounded-full border border-[var(--prism-border-strong)] p-0.5 transition-all duration-200",
+        "prism-focus-ring relative inline-flex shrink-0 cursor-pointer items-center rounded-full border border-[var(--prism-border-strong)] p-0.5 transition-[background-color,border-color,box-shadow] duration-200",
         "bg-[var(--prism-surface-inset)] shadow-[inset_0_2px_4px_var(--prism-inner-shadow)]",
         "data-[checked]:bg-[var(--prism-accent)] data-[checked]:border-transparent data-[checked]:shadow-[0_0_16px_var(--prism-accent-glow),inset_0_1px_1px_rgba(255,255,255,0.28)]",
         "disabled:cursor-not-allowed disabled:opacity-45",
@@ -68,8 +72,9 @@ export function CeramicToggle({
     >
       <BaseSwitch.Thumb
         className={cn(
-          "pointer-events-none block rounded-full bg-white transition-transform duration-200 ease-[var(--prism-ease-tactile)]",
-          "shadow-[0_2px_6px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(0,0,0,0.12)]",
+          "pointer-events-none block rounded-full bg-[var(--prism-surface-elevated)] border border-[var(--prism-border-strong)] transition-[transform,background-color,border-color] duration-200 ease-[var(--prism-ease-tactile)]",
+          "data-[checked]:bg-[var(--prism-accent-fg)] data-[checked]:border-transparent",
+          "shadow-[0_2px_6px_rgba(0,0,0,0.28)]",
           thumbSize,
         )}
       />

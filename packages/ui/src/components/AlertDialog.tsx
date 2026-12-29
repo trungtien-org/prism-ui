@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="alert-dialog"
@@ -73,60 +74,62 @@ export function AlertDialog({
       ) : null}
       <BaseAlertDialog.Portal>
         <BaseAlertDialog.Backdrop className="fixed inset-0 z-50 bg-black/50 backdrop-blur-md transition-opacity" />
-        <BaseAlertDialog.Popup
-          className={cn(
-            "prism-surface-elevated prism-specular-card fixed top-1/2 left-1/2 z-50 w-[min(92vw,460px)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--prism-radius-xl)] p-6 outline-none",
-            className,
-          )}
-        >
-          <div className="flex items-start gap-3.5">
-            <span
-              className={cn(
-                "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--prism-border)]",
-                TONE_BADGE[tone],
-              )}
-            >
-              <Icon size={18} />
-            </span>
-            <div className="flex flex-col gap-1.5">
-              <BaseAlertDialog.Title className="prism-display text-base font-semibold text-[var(--prism-fg)]">
-                {title}
-              </BaseAlertDialog.Title>
-              <BaseAlertDialog.Description className="text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
-                {description}
-              </BaseAlertDialog.Description>
+        <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
+          <BaseAlertDialog.Popup
+            className={cn(
+              "prism-surface-elevated prism-specular-card prism-focus-ring pointer-events-auto relative w-[min(92vw,460px)] rounded-[var(--prism-radius-xl)] p-6",
+              className,
+            )}
+          >
+            <div className="flex items-start gap-3.5">
+              <span
+                className={cn(
+                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--prism-border)]",
+                  TONE_BADGE[tone],
+                )}
+              >
+                <Icon size={18} />
+              </span>
+              <div className="flex flex-col gap-1.5">
+                <BaseAlertDialog.Title className="prism-display text-base font-semibold text-[var(--prism-fg)]">
+                  {title}
+                </BaseAlertDialog.Title>
+                <BaseAlertDialog.Description className="text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
+                  {description}
+                </BaseAlertDialog.Description>
+              </div>
             </div>
-          </div>
-          <div className="mt-6 flex items-center justify-end gap-2.5">
-            <BaseAlertDialog.Close
-              render={
-                <Button
-                  variant="glass"
-                  size="sm"
-                  onClick={() => {
-                    onCancel?.();
-                  }}
-                >
-                  {cancelLabel}
-                </Button>
-              }
-            />
-            <BaseAlertDialog.Close
-              render={
-                <Button
-                  variant={tone === "danger" ? "danger" : "primary"}
-                  size="sm"
-                  onClick={() => {
-                    playSound("confirm");
-                    onConfirm?.();
-                  }}
-                >
-                  {confirmLabel}
-                </Button>
-              }
-            />
-          </div>
-        </BaseAlertDialog.Popup>
+            <div className="mt-6 flex items-center justify-end gap-2.5">
+              <BaseAlertDialog.Close
+                render={
+                  <Button
+                    variant="glass"
+                    size="sm"
+                    onClick={() => {
+                      onCancel?.();
+                    }}
+                  >
+                    {cancelLabel}
+                  </Button>
+                }
+              />
+              <BaseAlertDialog.Close
+                render={
+                  <Button
+                    variant={tone === "danger" ? "danger" : "primary"}
+                    size="sm"
+                    onClick={() => {
+                      playSound("confirm");
+                      onConfirm?.();
+                    }}
+                  >
+                    {confirmLabel}
+                  </Button>
+                }
+              />
+            </div>
+          </BaseAlertDialog.Popup>
+        </div>
       </BaseAlertDialog.Portal>
     </BaseAlertDialog.Root>
   );

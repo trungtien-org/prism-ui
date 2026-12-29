@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="tag-input"
@@ -96,7 +97,7 @@ export function TagInput({
         onBlur={() => {
           if (draft.trim()) addTag(draft);
         }}
-        className="min-w-28 flex-1 bg-transparent px-1 py-0.5 text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none"
+        className="min-w-28 flex-1 bg-transparent px-1 py-0.5 text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
       />
     </div>
   );

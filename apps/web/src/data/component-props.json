@@ -1,0 +1,5015 @@
+{
+  "prism-styles": {
+    "componentName": "Prism Styles",
+    "exports": [
+      "styles.css"
+    ],
+    "props": [],
+    "dependencies": [],
+    "registryDependencies": [],
+    "sourcePath": "packages/ui/src/styles/index.css"
+  },
+  "prism-provider": {
+    "componentName": "PrismProvider",
+    "exports": [
+      "PrismOpticalFilters",
+      "PrismProvider",
+      "LightRigProvider",
+      "usePrism"
+    ],
+    "props": [
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "defaultTheme",
+        "type": "PrismTheme",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "theme",
+        "type": "PrismTheme",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "onThemeChange",
+        "type": "(theme: PrismTheme) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "defaultMode",
+        "type": "PrismMode",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "mode",
+        "type": "PrismMode",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "onModeChange",
+        "type": "(mode: PrismMode) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "defaultLightMode",
+        "type": "PrismLightMode",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "lightMode",
+        "type": "PrismLightMode",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "onLightModeChange",
+        "type": "(mode: PrismLightMode) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "defaultRefraction",
+        "type": "PrismRefraction",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "refraction",
+        "type": "PrismRefraction",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "onRefractionChange",
+        "type": "(level: PrismRefraction) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "defaultSound",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "sound",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "onSoundChange",
+        "type": "(enabled: boolean) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "defaultReducedMotion",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "reducedMotion",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "defaultReducedTransparency",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "reducedTransparency",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "target",
+        "type": "\"root\" | \"self\"",
+        "required": false,
+        "description": "\"root\" syncs data-prism-* attributes and light CSS variables to document.documentElement. \"self\" isolates all tokens and pointer lighting inside the provider wrapper (ideal for multi-theme previews). /",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "includeOpticalFilters",
+        "type": "boolean",
+        "required": false,
+        "description": "Include hidden SVG optical refraction filters once at root",
+        "interfaceName": "PrismProviderProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismProviderProps"
+      }
+    ],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "prism-styles"
+    ],
+    "sourcePath": "packages/ui/src/provider/PrismProvider.tsx"
+  },
+  "prism-icons": {
+    "componentName": "PrismIcon",
+    "exports": [
+      "PrismLogoIcon",
+      "SunIcon",
+      "MoonIcon",
+      "SparklesIcon",
+      "LayersIcon",
+      "DropletIcon",
+      "ApertureIcon",
+      "CompassIcon",
+      "VolumeOnIcon",
+      "VolumeOffIcon",
+      "SearchIcon",
+      "CommandIcon"
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismIconProps"
+      },
+      {
+        "name": "strokeWidth",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismIconProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [],
+    "sourcePath": "packages/ui/src/icons/PrismIcon.tsx"
+  },
+  "accordion": {
+    "componentName": "Accordion",
+    "exports": [
+      "Accordion"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly AccordionItemData[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "AccordionProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "AccordionProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AccordionProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Accordion.tsx"
+  },
+  "action-button": {
+    "componentName": "ActionButton",
+    "exports": [
+      "ActionButton"
+    ],
+    "props": [
+      {
+        "name": "status",
+        "type": "ActionButtonStatus",
+        "required": false,
+        "description": "Controlled status; omit to let onAction Promise drive the lifecycle automatically",
+        "interfaceName": "ActionButtonProps"
+      },
+      {
+        "name": "onAction",
+        "type": "() => void | Promise<void>",
+        "required": false,
+        "description": "Async handler automatically transitioning idle -> loading -> success/error -> idle",
+        "interfaceName": "ActionButtonProps"
+      },
+      {
+        "name": "onClick",
+        "type": "React.MouseEventHandler<HTMLButtonElement>",
+        "required": false,
+        "description": "",
+        "interfaceName": "ActionButtonProps"
+      },
+      {
+        "name": "loadingLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ActionButtonProps"
+      },
+      {
+        "name": "successLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ActionButtonProps"
+      },
+      {
+        "name": "errorLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ActionButtonProps"
+      },
+      {
+        "name": "resetDelayMs",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "ActionButtonProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "button",
+      "prism-icons",
+      "prism-provider",
+      "spinner"
+    ],
+    "sourcePath": "packages/ui/src/components/ActionButton.tsx"
+  },
+  "alert": {
+    "componentName": "Alert",
+    "exports": [
+      "Alert"
+    ],
+    "props": [
+      {
+        "name": "tone",
+        "type": "AlertTone",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "AlertProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Alert.tsx"
+  },
+  "alert-dialog": {
+    "componentName": "AlertDialog",
+    "exports": [
+      "AlertDialog"
+    ],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "trigger",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "tone",
+        "type": "AlertDialogTone",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "confirmLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "cancelLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "onConfirm",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "onCancel",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AlertDialogProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "button",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/AlertDialog.tsx"
+  },
+  "animated-number": {
+    "componentName": "AnimatedNumber",
+    "exports": [
+      "AnimatedNumber"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "description": "",
+        "interfaceName": "AnimatedNumberProps"
+      },
+      {
+        "name": "durationMs",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnimatedNumberProps"
+      },
+      {
+        "name": "decimals",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnimatedNumberProps"
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnimatedNumberProps"
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnimatedNumberProps"
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnimatedNumberProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/AnimatedNumber.tsx"
+  },
+  "announcement-bar": {
+    "componentName": "AnnouncementBar",
+    "exports": [
+      "AnnouncementBar"
+    ],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnnouncementBarProps"
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "AnnouncementBarProps"
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnnouncementBarProps"
+      },
+      {
+        "name": "ctaHref",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnnouncementBarProps"
+      },
+      {
+        "name": "onCtaClick",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnnouncementBarProps"
+      },
+      {
+        "name": "countdownSeconds",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnnouncementBarProps"
+      },
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnnouncementBarProps"
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnnouncementBarProps"
+      },
+      {
+        "name": "tone",
+        "type": "\"accent\" | \"glass\" | \"success\" | \"warning\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "AnnouncementBarProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/AnnouncementBar.tsx"
+  },
+  "avatar": {
+    "componentName": "Avatar",
+    "exports": [
+      "Avatar"
+    ],
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarProps"
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "AvatarProps"
+      },
+      {
+        "name": "fallback",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarProps"
+      },
+      {
+        "name": "status",
+        "type": "\"online\" | \"busy\" | \"away\" | \"offline\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Avatar.tsx"
+  },
+  "badge": {
+    "componentName": "Badge",
+    "exports": [
+      "badgeVariants",
+      "Badge"
+    ],
+    "props": [
+      {
+        "name": "dot",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "BadgeProps"
+      }
+    ],
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Badge.tsx"
+  },
+  "breadcrumb": {
+    "componentName": "Breadcrumb",
+    "exports": [
+      "Breadcrumb"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly BreadcrumbItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "BreadcrumbProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "BreadcrumbProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Breadcrumb.tsx"
+  },
+  "button": {
+    "componentName": "Button",
+    "exports": [
+      "buttonVariants",
+      "Button"
+    ],
+    "props": [
+      {
+        "name": "soundCue",
+        "type": "PrismSoundCue | false",
+        "required": false,
+        "description": "",
+        "interfaceName": "ButtonProps"
+      }
+    ],
+    "dependencies": [
+      "class-variance-authority"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Button.tsx"
+  },
+  "calendar": {
+    "componentName": "Calendar",
+    "exports": [
+      "Calendar"
+    ],
+    "props": [
+      {
+        "name": "mode",
+        "type": "\"single\" | \"range\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "CalendarProps"
+      },
+      {
+        "name": "selected",
+        "type": "Date | null",
+        "required": false,
+        "description": "",
+        "interfaceName": "CalendarProps"
+      },
+      {
+        "name": "onSelect",
+        "type": "(date: Date) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "CalendarProps"
+      },
+      {
+        "name": "range",
+        "type": "CalendarDateRange",
+        "required": false,
+        "description": "",
+        "interfaceName": "CalendarProps"
+      },
+      {
+        "name": "onRangeChange",
+        "type": "(range: CalendarDateRange) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "CalendarProps"
+      },
+      {
+        "name": "locale",
+        "type": "\"en\" | \"vi\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "CalendarProps"
+      },
+      {
+        "name": "eventDates",
+        "type": "readonly string[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "CalendarProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CalendarProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Calendar.tsx"
+  },
+  "card": {
+    "componentName": "Card",
+    "exports": [
+      "Card",
+      "CardHeader",
+      "CardTitle",
+      "CardDescription",
+      "CardContent",
+      "CardFooter"
+    ],
+    "props": [
+      {
+        "name": "specular",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CardProps"
+      },
+      {
+        "name": "elevated",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CardProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Card.tsx"
+  },
+  "carousel": {
+    "componentName": "Carousel",
+    "exports": [
+      "Carousel"
+    ],
+    "props": [
+      {
+        "name": "slides",
+        "type": "readonly CarouselSlide[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "CarouselProps"
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CarouselProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CarouselProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Carousel.tsx"
+  },
+  "ceramic-toggle": {
+    "componentName": "CeramicToggle",
+    "exports": [
+      "CeramicToggle"
+    ],
+    "props": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CeramicToggleProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/CeramicToggle.tsx"
+  },
+  "checkbox": {
+    "componentName": "Checkbox",
+    "exports": [
+      "Checkbox"
+    ],
+    "props": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CheckboxProps"
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CheckboxProps"
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "CheckboxProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CheckboxProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CheckboxProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CheckboxProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CheckboxProps"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CheckboxProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Checkbox.tsx"
+  },
+  "code-block": {
+    "componentName": "CodeBlock",
+    "exports": [
+      "CodeBlock",
+      "JsonInspector"
+    ],
+    "props": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "CodeBlockProps"
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CodeBlockProps"
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CodeBlockProps"
+      },
+      {
+        "name": "showLineNumbers",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CodeBlockProps"
+      },
+      {
+        "name": "highlightLines",
+        "type": "readonly number[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "CodeBlockProps"
+      },
+      {
+        "name": "maxCollapsedLines",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "CodeBlockProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CodeBlockProps"
+      },
+      {
+        "name": "data",
+        "type": "unknown",
+        "required": true,
+        "description": "",
+        "interfaceName": "JsonInspectorProps"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "JsonInspectorProps"
+      },
+      {
+        "name": "defaultExpandedDepth",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "JsonInspectorProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/CodeBlock.tsx"
+  },
+  "collapsible": {
+    "componentName": "Collapsible",
+    "exports": [
+      "Collapsible"
+    ],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CollapsibleProps"
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CollapsibleProps"
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "CollapsibleProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "CollapsibleProps"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CollapsibleProps"
+      },
+      {
+        "name": "badge",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "CollapsibleProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "CollapsibleProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CollapsibleProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Collapsible.tsx"
+  },
+  "combobox": {
+    "componentName": "Combobox",
+    "exports": [
+      "Combobox"
+    ],
+    "props": [
+      {
+        "name": "options",
+        "type": "readonly ComboboxOption[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "ComboboxProps"
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "ComboboxProps"
+      },
+      {
+        "name": "value",
+        "type": "string | string[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "ComboboxProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | string[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "ComboboxProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string | string[]) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "ComboboxProps"
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ComboboxProps"
+      },
+      {
+        "name": "searchPlaceholder",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ComboboxProps"
+      },
+      {
+        "name": "emptyLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ComboboxProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ComboboxProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Combobox.tsx"
+  },
+  "command-palette": {
+    "componentName": "CommandPalette",
+    "exports": [
+      "CommandPalette"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly CommandItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "CommandPaletteProps"
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CommandPaletteProps"
+      },
+      {
+        "name": "emptyLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CommandPaletteProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CommandPaletteProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "kbd",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/CommandPalette.tsx"
+  },
+  "context-menu": {
+    "componentName": "ContextMenu",
+    "exports": [
+      "ContextMenu"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly ContextMenuItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "ContextMenuProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "ContextMenuProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ContextMenuProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/ContextMenu.tsx"
+  },
+  "countdown": {
+    "componentName": "Countdown",
+    "exports": [
+      "Countdown"
+    ],
+    "props": [
+      {
+        "name": "targetDate",
+        "type": "Date | string | number",
+        "required": false,
+        "description": "Target timestamp (Date, ISO string, or ms epoch) or seconds remaining via initialSeconds",
+        "interfaceName": "CountdownProps"
+      },
+      {
+        "name": "initialSeconds",
+        "type": "number",
+        "required": false,
+        "description": "Alternative relative duration in seconds",
+        "interfaceName": "CountdownProps"
+      },
+      {
+        "name": "labels",
+        "type": "{",
+        "required": false,
+        "description": "",
+        "interfaceName": "CountdownProps"
+      },
+      {
+        "name": "days",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CountdownProps"
+      },
+      {
+        "name": "hours",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CountdownProps"
+      },
+      {
+        "name": "minutes",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CountdownProps"
+      },
+      {
+        "name": "seconds",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CountdownProps"
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CountdownProps"
+      },
+      {
+        "name": "onComplete",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "CountdownProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Countdown.tsx"
+  },
+  "date-picker": {
+    "componentName": "DatePicker",
+    "exports": [
+      "DatePicker"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "Date | null",
+        "required": false,
+        "description": "",
+        "interfaceName": "DatePickerProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "Date | null",
+        "required": false,
+        "description": "",
+        "interfaceName": "DatePickerProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(date: Date | null) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "DatePickerProps"
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DatePickerProps"
+      },
+      {
+        "name": "locale",
+        "type": "\"en\" | \"vi\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "DatePickerProps"
+      },
+      {
+        "name": "clearable",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "DatePickerProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DatePickerProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "calendar",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/DatePicker.tsx"
+  },
+  "dialog": {
+    "componentName": "Dialog",
+    "exports": [
+      "Dialog"
+    ],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "DialogProps"
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "DialogProps"
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "DialogProps"
+      },
+      {
+        "name": "trigger",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "DialogProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "DialogProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DialogProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "DialogProps"
+      },
+      {
+        "name": "footer",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "DialogProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DialogProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Dialog.tsx"
+  },
+  "drawer": {
+    "componentName": "Drawer",
+    "exports": [
+      "Drawer"
+    ],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      },
+      {
+        "name": "trigger",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      },
+      {
+        "name": "side",
+        "type": "\"bottom\" | \"right\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      },
+      {
+        "name": "footer",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DrawerProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Drawer.tsx"
+  },
+  "dropdown-menu": {
+    "componentName": "DropdownMenu",
+    "exports": [
+      "DropdownMenu"
+    ],
+    "props": [
+      {
+        "name": "trigger",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "DropdownMenuProps"
+      },
+      {
+        "name": "items",
+        "type": "readonly DropdownMenuItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "DropdownMenuProps"
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "DropdownMenuProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DropdownMenuProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/DropdownMenu.tsx"
+  },
+  "file-dropzone": {
+    "componentName": "FileDropzone",
+    "exports": [
+      "FileDropzone"
+    ],
+    "props": [
+      {
+        "name": "accept",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FileDropzoneProps"
+      },
+      {
+        "name": "maxSizeMb",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "FileDropzoneProps"
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "FileDropzoneProps"
+      },
+      {
+        "name": "initialFiles",
+        "type": "readonly DroppedFileItem[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "FileDropzoneProps"
+      },
+      {
+        "name": "onFilesChange",
+        "type": "(files: DroppedFileItem[]) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "FileDropzoneProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FileDropzoneProps"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FileDropzoneProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FileDropzoneProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/FileDropzone.tsx"
+  },
+  "form-field": {
+    "componentName": "FormField",
+    "exports": [
+      "FormField",
+      "PasswordInput",
+      "SearchInput",
+      "NumberInput"
+    ],
+    "props": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FormFieldProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "FormFieldProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FormFieldProps"
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FormFieldProps"
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "FormFieldProps"
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FormFieldProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "FormFieldProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FormFieldProps"
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SearchInputProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SearchInputProps"
+      },
+      {
+        "name": "onChange",
+        "type": "React.ChangeEventHandler<HTMLInputElement>",
+        "required": false,
+        "description": "",
+        "interfaceName": "SearchInputProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberInputProps"
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberInputProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberInputProps"
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberInputProps"
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberInputProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "label",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/FormField.tsx"
+  },
+  "hold-button": {
+    "componentName": "HoldButton",
+    "exports": [
+      "HoldButton"
+    ],
+    "props": [
+      {
+        "name": "durationMs",
+        "type": "number",
+        "required": false,
+        "description": "Hold duration in milliseconds",
+        "interfaceName": "HoldButtonProps"
+      },
+      {
+        "name": "holdingLabel",
+        "type": "string",
+        "required": false,
+        "description": "Label shown while holding",
+        "interfaceName": "HoldButtonProps"
+      },
+      {
+        "name": "confirmedLabel",
+        "type": "string",
+        "required": false,
+        "description": "Label shown briefly upon completion",
+        "interfaceName": "HoldButtonProps"
+      },
+      {
+        "name": "tone",
+        "type": "\"accent\" | \"danger\" | \"success\"",
+        "required": false,
+        "description": "Tone of the luminous liquid fill",
+        "interfaceName": "HoldButtonProps"
+      },
+      {
+        "name": "onConfirm",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "HoldButtonProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/HoldButton.tsx"
+  },
+  "hover-card": {
+    "componentName": "HoverCard",
+    "exports": [
+      "HoverCard"
+    ],
+    "props": [
+      {
+        "name": "trigger",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "HoverCardProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "HoverCardProps"
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "HoverCardProps"
+      },
+      {
+        "name": "openDelayMs",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "HoverCardProps"
+      },
+      {
+        "name": "closeDelayMs",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "HoverCardProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "HoverCardProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/HoverCard.tsx"
+  },
+  "icon-button": {
+    "componentName": "IconButton",
+    "exports": [
+      "IconButton"
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "IconButtonProps"
+      },
+      {
+        "name": "shape",
+        "type": "\"squircle\" | \"circle\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "IconButtonProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "button",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/IconButton.tsx"
+  },
+  "input": {
+    "componentName": "Input",
+    "exports": [
+      "Input"
+    ],
+    "props": [
+      {
+        "name": "leadingIcon",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "InputProps"
+      },
+      {
+        "name": "trailingElement",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "InputProps"
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "InputProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Input.tsx"
+  },
+  "input-group": {
+    "componentName": "InputGroup",
+    "exports": [
+      "InputGroup"
+    ],
+    "props": [
+      {
+        "name": "prefix",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "InputGroupProps"
+      },
+      {
+        "name": "suffix",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "InputGroupProps"
+      },
+      {
+        "name": "action",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "InputGroupProps"
+      },
+      {
+        "name": "containerClassName",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "InputGroupProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/InputGroup.tsx"
+  },
+  "kbd": {
+    "componentName": "Kbd",
+    "exports": [
+      "Kbd"
+    ],
+    "props": [],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Kbd.tsx"
+  },
+  "label": {
+    "componentName": "Label",
+    "exports": [
+      "Label"
+    ],
+    "props": [
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "LabelProps"
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "LabelProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Label.tsx"
+  },
+  "liquid-progress-bar": {
+    "componentName": "LiquidProgressBar",
+    "exports": [
+      "LiquidProgressBar"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "description": "",
+        "interfaceName": "LiquidProgressBarProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "LiquidProgressBarProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "LiquidProgressBarProps"
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "LiquidProgressBarProps"
+      },
+      {
+        "name": "tone",
+        "type": "\"accent\" | \"success\" | \"warning\" | \"spectrum\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "LiquidProgressBarProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "LiquidProgressBarProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "LiquidProgressBarProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/LiquidProgressBar.tsx"
+  },
+  "otp-input": {
+    "componentName": "OtpInput",
+    "exports": [
+      "OtpInput"
+    ],
+    "props": [
+      {
+        "name": "length",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "OtpInputProps"
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OtpInputProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OtpInputProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "OtpInputProps"
+      },
+      {
+        "name": "onComplete",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "OtpInputProps"
+      },
+      {
+        "name": "masked",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "OtpInputProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "OtpInputProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OtpInputProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/OtpInput.tsx"
+  },
+  "pagination": {
+    "componentName": "Pagination",
+    "exports": [
+      "Pagination"
+    ],
+    "props": [
+      {
+        "name": "page",
+        "type": "number",
+        "required": true,
+        "description": "",
+        "interfaceName": "PaginationProps"
+      },
+      {
+        "name": "totalPages",
+        "type": "number",
+        "required": true,
+        "description": "",
+        "interfaceName": "PaginationProps"
+      },
+      {
+        "name": "onPageChange",
+        "type": "(page: number) => void",
+        "required": true,
+        "description": "",
+        "interfaceName": "PaginationProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "PaginationProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Pagination.tsx"
+  },
+  "popover": {
+    "componentName": "Popover",
+    "exports": [
+      "Popover"
+    ],
+    "props": [
+      {
+        "name": "trigger",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "PopoverProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "PopoverProps"
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "PopoverProps"
+      },
+      {
+        "name": "sideOffset",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "PopoverProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "PopoverProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Popover.tsx"
+  },
+  "progress": {
+    "componentName": "Progress",
+    "exports": [
+      "Progress"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "description": "",
+        "interfaceName": "ProgressProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "ProgressProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ProgressProps"
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "ProgressProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ProgressProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Progress.tsx"
+  },
+  "radio-group": {
+    "componentName": "RadioGroup",
+    "exports": [
+      "RadioGroup"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "RadioGroupProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "RadioGroupProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "RadioGroupProps"
+      },
+      {
+        "name": "options",
+        "type": "readonly RadioOption[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "RadioGroupProps"
+      },
+      {
+        "name": "orientation",
+        "type": "\"vertical\" | \"horizontal\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "RadioGroupProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "RadioGroupProps"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "RadioGroupProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/RadioGroup.tsx"
+  },
+  "resizable": {
+    "componentName": "Resizable",
+    "exports": [
+      "Resizable"
+    ],
+    "props": [
+      {
+        "name": "direction",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "ResizableProps"
+      },
+      {
+        "name": "defaultRatio",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "ResizableProps"
+      },
+      {
+        "name": "minRatio",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "ResizableProps"
+      },
+      {
+        "name": "maxRatio",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "ResizableProps"
+      },
+      {
+        "name": "first",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "ResizableProps"
+      },
+      {
+        "name": "second",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "ResizableProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ResizableProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Resizable.tsx"
+  },
+  "scroll-area": {
+    "componentName": "ScrollArea",
+    "exports": [
+      "ScrollArea"
+    ],
+    "props": [
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "ScrollAreaProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ScrollAreaProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/ScrollArea.tsx"
+  },
+  "secret-field": {
+    "componentName": "SecretField",
+    "exports": [
+      "SecretField"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "SecretFieldProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SecretFieldProps"
+      },
+      {
+        "name": "maskedPrefixLength",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "SecretFieldProps"
+      },
+      {
+        "name": "onRegenerate",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SecretFieldProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SecretFieldProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/SecretField.tsx"
+  },
+  "select": {
+    "componentName": "Select",
+    "exports": [
+      "Select"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SelectProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SelectProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SelectProps"
+      },
+      {
+        "name": "options",
+        "type": "readonly SelectOption[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "SelectProps"
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SelectProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SelectProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SelectProps"
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SelectProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Select.tsx"
+  },
+  "separator": {
+    "componentName": "Separator",
+    "exports": [
+      "Separator"
+    ],
+    "props": [
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "SeparatorProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SeparatorProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Separator.tsx"
+  },
+  "sheet": {
+    "componentName": "Sheet",
+    "exports": [
+      "Sheet"
+    ],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SheetProps"
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SheetProps"
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SheetProps"
+      },
+      {
+        "name": "side",
+        "type": "\"right\" | \"left\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "SheetProps"
+      },
+      {
+        "name": "trigger",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "SheetProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "SheetProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SheetProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "SheetProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SheetProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Sheet.tsx"
+  },
+  "skeleton": {
+    "componentName": "Skeleton",
+    "exports": [
+      "Skeleton"
+    ],
+    "props": [
+      {
+        "name": "rounded",
+        "type": "\"sm\" | \"md\" | \"lg\" | \"full\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "SkeletonProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Skeleton.tsx"
+  },
+  "slider": {
+    "componentName": "Slider",
+    "exports": [
+      "Slider"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      },
+      {
+        "name": "valueSuffix",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SliderProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Slider.tsx"
+  },
+  "spinner": {
+    "componentName": "Spinner",
+    "exports": [
+      "Spinner"
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpinnerProps"
+      },
+      {
+        "name": "variant",
+        "type": "\"ring\" | \"orbit\" | \"dots\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpinnerProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpinnerProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Spinner.tsx"
+  },
+  "stat-metric": {
+    "componentName": "StatMetric",
+    "exports": [
+      "StatMetric"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "StatMetricProps"
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "StatMetricProps"
+      },
+      {
+        "name": "delta",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "StatMetricProps"
+      },
+      {
+        "name": "deltaTone",
+        "type": "\"success\" | \"danger\" | \"info\" | \"glass\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "StatMetricProps"
+      },
+      {
+        "name": "footnote",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "StatMetricProps"
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "StatMetricProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "StatMetricProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/StatMetric.tsx"
+  },
+  "switch": {
+    "componentName": "Switch",
+    "exports": [
+      "Switch"
+    ],
+    "props": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SwitchProps"
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SwitchProps"
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SwitchProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SwitchProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SwitchProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SwitchProps"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SwitchProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Switch.tsx"
+  },
+  "table": {
+    "componentName": "Table",
+    "exports": [
+      "Table",
+      "TableHeader",
+      "TableBody",
+      "TableRow",
+      "TableHead",
+      "TableCell"
+    ],
+    "props": [],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Table.tsx"
+  },
+  "tabs": {
+    "componentName": "Tabs",
+    "exports": [
+      "Tabs",
+      "TabsList",
+      "TabsTrigger",
+      "TabsContent"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "TabsProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "TabsProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "TabsProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "TabsProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "TabsProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Tabs.tsx"
+  },
+  "tag-input": {
+    "componentName": "TagInput",
+    "exports": [
+      "TagInput"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "TagInputProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "TagInputProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(tags: string[]) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "TagInputProps"
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "TagInputProps"
+      },
+      {
+        "name": "maxTags",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "TagInputProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "TagInputProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/TagInput.tsx"
+  },
+  "textarea": {
+    "componentName": "Textarea",
+    "exports": [
+      "Textarea"
+    ],
+    "props": [
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "TextareaProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Textarea.tsx"
+  },
+  "toast": {
+    "componentName": "Toast",
+    "exports": [
+      "Toast"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "ToastProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToastProps"
+      },
+      {
+        "name": "tone",
+        "type": "\"default\" | \"success\" | \"warning\" | \"danger\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToastProps"
+      },
+      {
+        "name": "action",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToastProps"
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToastProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToastProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Toast.tsx"
+  },
+  "toggle-group": {
+    "componentName": "ToggleGroup",
+    "exports": [
+      "ToggleGroup"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly ToggleGroupItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "ToggleGroupProps"
+      },
+      {
+        "name": "type",
+        "type": "\"single\" | \"multiple\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToggleGroupProps"
+      },
+      {
+        "name": "value",
+        "type": "string | string[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToggleGroupProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | string[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToggleGroupProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string | string[]) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToggleGroupProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToggleGroupProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ToggleGroupProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/ToggleGroup.tsx"
+  },
+  "tooltip": {
+    "componentName": "Tooltip",
+    "exports": [
+      "Tooltip"
+    ],
+    "props": [
+      {
+        "name": "content",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "TooltipProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "TooltipProps"
+      },
+      {
+        "name": "side",
+        "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "TooltipProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "TooltipProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Tooltip.tsx"
+  },
+  "ai-agent-card": {
+    "componentName": "AiAgentCard",
+    "exports": [
+      "AiAgentCard"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiAgentCardProps"
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiAgentCardProps"
+      },
+      {
+        "name": "initialStatus",
+        "type": "AiAgentStatus",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiAgentCardProps"
+      },
+      {
+        "name": "activeTool",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiAgentCardProps"
+      },
+      {
+        "name": "tokensPerSec",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiAgentCardProps"
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiAgentCardProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiAgentCardProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/AiAgentCard.tsx"
+  },
+  "ai-prompt-console": {
+    "componentName": "AiPromptConsole",
+    "exports": [
+      "AiPromptConsole"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiPromptConsoleProps"
+      },
+      {
+        "name": "modelLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiPromptConsoleProps"
+      },
+      {
+        "name": "initialMessages",
+        "type": "readonly AiConsoleMessage[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiPromptConsoleProps"
+      },
+      {
+        "name": "suggestions",
+        "type": "readonly string[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiPromptConsoleProps"
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiPromptConsoleProps"
+      },
+      {
+        "name": "onSend",
+        "type": "(prompt: string) => string | void",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiPromptConsoleProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AiPromptConsoleProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "optical-card",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/AiPromptConsole.tsx"
+  },
+  "ambient-weather-glass": {
+    "componentName": "AmbientWeatherGlass",
+    "exports": [
+      "AmbientWeatherGlass"
+    ],
+    "props": [
+      {
+        "name": "location",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AmbientWeatherGlassProps"
+      },
+      {
+        "name": "condition",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AmbientWeatherGlassProps"
+      },
+      {
+        "name": "temperature",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AmbientWeatherGlassProps"
+      },
+      {
+        "name": "highLow",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AmbientWeatherGlassProps"
+      },
+      {
+        "name": "humidity",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AmbientWeatherGlassProps"
+      },
+      {
+        "name": "uvIndex",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AmbientWeatherGlassProps"
+      },
+      {
+        "name": "hourly",
+        "type": "readonly HourlyWeatherPoint[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "AmbientWeatherGlassProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AmbientWeatherGlassProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "optical-card",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/AmbientWeatherGlass.tsx"
+  },
+  "app-shell": {
+    "componentName": "AppShell",
+    "exports": [
+      "AppShell"
+    ],
+    "props": [
+      {
+        "name": "brand",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AppShellProps"
+      },
+      {
+        "name": "navItems",
+        "type": "readonly AppShellNavItem[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "AppShellProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "AppShellProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AppShellProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/AppShell.tsx"
+  },
+  "auth-card": {
+    "componentName": "AuthCard",
+    "exports": [
+      "AuthCard"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AuthCardProps"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AuthCardProps"
+      },
+      {
+        "name": "onSubmitAuth",
+        "type": "(payload: { email: string; mode: \"password\" | \"magic\" }) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "AuthCardProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AuthCardProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "button",
+      "form-field",
+      "input",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/AuthCard.tsx"
+  },
+  "bento-spotlight-grid": {
+    "componentName": "BentoSpotlightGrid",
+    "exports": [
+      "BentoSpotlightGrid"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly BentoSpotlightItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "BentoSpotlightGridProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "BentoSpotlightGridProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "optical-card",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/BentoSpotlightGrid.tsx"
+  },
+  "control-center": {
+    "componentName": "ControlCenter",
+    "exports": [
+      "ControlCenter"
+    ],
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ControlCenterProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider",
+      "slider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/ControlCenter.tsx"
+  },
+  "data-flow": {
+    "componentName": "DataFlow",
+    "exports": [
+      "DataFlow"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataFlowProps"
+      },
+      {
+        "name": "nodes",
+        "type": "readonly DataFlowNode[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataFlowProps"
+      },
+      {
+        "name": "edges",
+        "type": "readonly DataFlowEdge[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataFlowProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataFlowProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/DataFlow.tsx"
+  },
+  "data-table": {
+    "componentName": "DataTable",
+    "exports": [
+      "DataTable"
+    ],
+    "props": [
+      {
+        "name": "id",
+        "type": "string }> {",
+        "required": true,
+        "description": "",
+        "interfaceName": "DataTableProps"
+      },
+      {
+        "name": "columns",
+        "type": "readonly DataTableColumn<T>[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "DataTableProps"
+      },
+      {
+        "name": "data",
+        "type": "readonly T[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "DataTableProps"
+      },
+      {
+        "name": "pageSize",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataTableProps"
+      },
+      {
+        "name": "searchable",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataTableProps"
+      },
+      {
+        "name": "selectable",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataTableProps"
+      },
+      {
+        "name": "searchPlaceholder",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataTableProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataTableProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DataTableProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "pagination",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/DataTable.tsx"
+  },
+  "execution-trace": {
+    "componentName": "ExecutionTrace",
+    "exports": [
+      "ExecutionTrace"
+    ],
+    "props": [
+      {
+        "name": "traceId",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ExecutionTraceProps"
+      },
+      {
+        "name": "spans",
+        "type": "readonly TraceSpan[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "ExecutionTraceProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ExecutionTraceProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/ExecutionTrace.tsx"
+  },
+  "export-panel": {
+    "componentName": "ExportPanel",
+    "exports": [
+      "ExportPanel"
+    ],
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ExportPanelProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "button",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/ExportPanel.tsx"
+  },
+  "floating-command-orb": {
+    "componentName": "FloatingCommandOrb",
+    "exports": [
+      "FloatingCommandOrb"
+    ],
+    "props": [
+      {
+        "name": "state",
+        "type": "OrbState",
+        "required": false,
+        "description": "",
+        "interfaceName": "FloatingCommandOrbProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "FloatingCommandOrbProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FloatingCommandOrbProps"
+      },
+      {
+        "name": "sublabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FloatingCommandOrbProps"
+      },
+      {
+        "name": "onActivate",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "FloatingCommandOrbProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FloatingCommandOrbProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/FloatingCommandOrb.tsx"
+  },
+  "focus-timer": {
+    "componentName": "FocusTimer",
+    "exports": [
+      "FocusTimer"
+    ],
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FocusTimerProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "button",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/FocusTimer.tsx"
+  },
+  "folder-deck": {
+    "componentName": "FolderDeck",
+    "exports": [
+      "FolderDeck"
+    ],
+    "props": [
+      {
+        "name": "folders",
+        "type": "readonly FolderDeckItem[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "FolderDeckProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FolderDeckProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/FolderDeck.tsx"
+  },
+  "full-chat": {
+    "componentName": "FullChat",
+    "exports": [
+      "FullChat"
+    ],
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "FullChatProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/FullChat.tsx"
+  },
+  "glass-metric-strip": {
+    "componentName": "GlassMetricStrip",
+    "exports": [
+      "GlassMetricStrip"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly GlassMetricItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "GlassMetricStripProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "GlassMetricStripProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "optical-card",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/GlassMetricStrip.tsx"
+  },
+  "glass-terminal": {
+    "componentName": "GlassTerminal",
+    "exports": [
+      "GlassTerminal"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "GlassTerminalProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "GlassTerminalProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/GlassTerminal.tsx"
+  },
+  "kanban-board": {
+    "componentName": "KanbanBoard",
+    "exports": [
+      "KanbanBoard"
+    ],
+    "props": [
+      {
+        "name": "initialCards",
+        "type": "readonly KanbanCardItem[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "KanbanBoardProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "KanbanBoardProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/KanbanBoard.tsx"
+  },
+  "leaderboard": {
+    "componentName": "Leaderboard",
+    "exports": [
+      "Leaderboard"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "LeaderboardProps"
+      },
+      {
+        "name": "entries",
+        "type": "readonly LeaderboardEntry[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "LeaderboardProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "LeaderboardProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "avatar",
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/Leaderboard.tsx"
+  },
+  "light-rig-control-bar": {
+    "componentName": "LightRigControlBar",
+    "exports": [
+      "LightRigControlBar"
+    ],
+    "props": [
+      {
+        "name": "locale",
+        "type": "\"en\" | \"vi\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "LightRigControlBarProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "LightRigControlBarProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider",
+      "slider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/LightRigControlBar.tsx"
+  },
+  "marketing-showcase": {
+    "componentName": "MarketingShowcase",
+    "exports": [
+      "MarketingShowcase"
+    ],
+    "props": [
+      {
+        "name": "headline",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "MarketingShowcaseProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "MarketingShowcaseProps"
+      },
+      {
+        "name": "onPrimaryCta",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "MarketingShowcaseProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "MarketingShowcaseProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/MarketingShowcase.tsx"
+  },
+  "material-swatch-lab": {
+    "componentName": "MaterialSwatchLab",
+    "exports": [
+      "MaterialSwatchLab"
+    ],
+    "props": [
+      {
+        "name": "locale",
+        "type": "\"en\" | \"vi\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "MaterialSwatchLabProps"
+      },
+      {
+        "name": "onSelectTheme",
+        "type": "(theme: PrismTheme) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "MaterialSwatchLabProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "MaterialSwatchLabProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/MaterialSwatchLab.tsx"
+  },
+  "notification-center": {
+    "componentName": "NotificationCenter",
+    "exports": [
+      "NotificationCenter"
+    ],
+    "props": [
+      {
+        "name": "initialItems",
+        "type": "readonly InboxNotification[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "NotificationCenterProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "NotificationCenterProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/NotificationCenter.tsx"
+  },
+  "optical-404": {
+    "componentName": "Optical404",
+    "exports": [
+      "Optical404"
+    ],
+    "props": [
+      {
+        "name": "pathLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "Optical404Props"
+      },
+      {
+        "name": "locale",
+        "type": "\"en\" | \"vi\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "Optical404Props"
+      },
+      {
+        "name": "onReturnHome",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "Optical404Props"
+      },
+      {
+        "name": "onNavigateSuggestion",
+        "type": "(path: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "Optical404Props"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "Optical404Props"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/Optical404.tsx"
+  },
+  "optical-card": {
+    "componentName": "OpticalCard",
+    "exports": [
+      "OpticalCard"
+    ],
+    "props": [
+      {
+        "name": "interactiveLight",
+        "type": "boolean",
+        "required": false,
+        "description": "Track pointer locally on this card for precision spotlight sheen",
+        "interfaceName": "OpticalCardProps"
+      },
+      {
+        "name": "tilt",
+        "type": "boolean",
+        "required": false,
+        "description": "Enable subtle 3D optical micro-tilt (disabled automatically when reducedMotion is active)",
+        "interfaceName": "OpticalCardProps"
+      },
+      {
+        "name": "chromatic",
+        "type": "boolean",
+        "required": false,
+        "description": "Enable chromatic edge refraction accent",
+        "interfaceName": "OpticalCardProps"
+      },
+      {
+        "name": "elevation",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "Elevation intensity",
+        "interfaceName": "OpticalCardProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/OpticalCard.tsx"
+  },
+  "optical-chart": {
+    "componentName": "OpticalChart",
+    "exports": [
+      "OpticalChart"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalChartProps"
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalChartProps"
+      },
+      {
+        "name": "data",
+        "type": "readonly OpticalChartPoint[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalChartProps"
+      },
+      {
+        "name": "defaultVariant",
+        "type": "\"area\" | \"bar\" | \"line\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalChartProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalChartProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/OpticalChart.tsx"
+  },
+  "optical-media-player": {
+    "componentName": "OpticalMediaPlayer",
+    "exports": [
+      "OpticalMediaPlayer"
+    ],
+    "props": [
+      {
+        "name": "trackTitle",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMediaPlayerProps"
+      },
+      {
+        "name": "artist",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMediaPlayerProps"
+      },
+      {
+        "name": "album",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMediaPlayerProps"
+      },
+      {
+        "name": "durationSec",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMediaPlayerProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMediaPlayerProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "liquid-progress-bar",
+      "optical-card",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/OpticalMediaPlayer.tsx"
+  },
+  "palette-picker": {
+    "componentName": "PalettePicker",
+    "exports": [
+      "PalettePicker"
+    ],
+    "props": [
+      {
+        "name": "onApply",
+        "type": "(theme: PrismTheme) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "PalettePickerProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "PalettePickerProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider",
+      "slider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/PalettePicker.tsx"
+  },
+  "pricing-glass-matrix": {
+    "componentName": "PricingGlassMatrix",
+    "exports": [
+      "PricingGlassMatrix"
+    ],
+    "props": [
+      {
+        "name": "tiers",
+        "type": "readonly PricingTier[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "PricingGlassMatrixProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "PricingGlassMatrixProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "optical-card",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/PricingGlassMatrix.tsx"
+  },
+  "project-checklist": {
+    "componentName": "ProjectChecklist",
+    "exports": [
+      "ProjectChecklist"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ProjectChecklistProps"
+      },
+      {
+        "name": "initialTasks",
+        "type": "readonly ChecklistTask[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "ProjectChecklistProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "ProjectChecklistProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "liquid-progress-bar",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/ProjectChecklist.tsx"
+  },
+  "prompt-library": {
+    "componentName": "PromptLibrary",
+    "exports": [
+      "PromptLibrary"
+    ],
+    "props": [
+      {
+        "name": "templates",
+        "type": "readonly PromptTemplateItem[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "PromptLibraryProps"
+      },
+      {
+        "name": "onSelectPrompt",
+        "type": "(prompt: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "PromptLibraryProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "PromptLibraryProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/PromptLibrary.tsx"
+  },
+  "questionnaire": {
+    "componentName": "Questionnaire",
+    "exports": [
+      "Questionnaire"
+    ],
+    "props": [
+      {
+        "name": "steps",
+        "type": "readonly QuestionnaireStep[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "QuestionnaireProps"
+      },
+      {
+        "name": "onComplete",
+        "type": "(answers: Record<string, string>) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "QuestionnaireProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "QuestionnaireProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "button",
+      "prism-icons",
+      "prism-provider",
+      "progress"
+    ],
+    "sourcePath": "packages/ui/src/blocks/Questionnaire.tsx"
+  },
+  "refraction-lens": {
+    "componentName": "RefractionLens",
+    "exports": [
+      "RefractionLens"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "RefractionLensProps"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "RefractionLensProps"
+      },
+      {
+        "name": "lensSize",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "RefractionLensProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "RefractionLensProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "RefractionLensProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/RefractionLens.tsx"
+  },
+  "smart-device-tile": {
+    "componentName": "SmartDeviceTile",
+    "exports": [
+      "SmartDeviceTile"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "SmartDeviceTileProps"
+      },
+      {
+        "name": "room",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "SmartDeviceTileProps"
+      },
+      {
+        "name": "statusText",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "SmartDeviceTileProps"
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "",
+        "interfaceName": "SmartDeviceTileProps"
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": true,
+        "description": "",
+        "interfaceName": "SmartDeviceTileProps"
+      },
+      {
+        "name": "onToggle",
+        "type": "(active: boolean) => void",
+        "required": true,
+        "description": "",
+        "interfaceName": "SmartDeviceTileProps"
+      },
+      {
+        "name": "metric",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SmartDeviceTileProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SmartDeviceTileProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "ceramic-toggle",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/SmartDeviceTile.tsx"
+  },
+  "spatial-dock": {
+    "componentName": "SpatialDock",
+    "exports": [
+      "SpatialDock"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly SpatialDockItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "SpatialDockProps"
+      },
+      {
+        "name": "activeId",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialDockProps"
+      },
+      {
+        "name": "onSelect",
+        "type": "(id: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialDockProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialDockProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/SpatialDock.tsx"
+  },
+  "spatial-notification-stack": {
+    "componentName": "SpatialNotificationStack",
+    "exports": [
+      "SpatialNotificationStack"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly SpatialNotification[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "SpatialNotificationStackProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialNotificationStackProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialNotificationStackProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/SpatialNotificationStack.tsx"
+  },
+  "spatial-window": {
+    "componentName": "SpatialWindow",
+    "exports": [
+      "SpatialWindow"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialWindowProps"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialWindowProps"
+      },
+      {
+        "name": "statusText",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialWindowProps"
+      },
+      {
+        "name": "toolbar",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialWindowProps"
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialWindowProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialWindowProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/SpatialWindow.tsx"
+  },
+  "tactile-dial-control": {
+    "componentName": "TactileDialControl",
+    "exports": [
+      "TactileDialControl"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "TactileDialControlProps"
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "description": "",
+        "interfaceName": "TactileDialControlProps"
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "TactileDialControlProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "TactileDialControlProps"
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "TactileDialControlProps"
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "TactileDialControlProps"
+      },
+      {
+        "name": "onChange",
+        "type": "(value: number) => void",
+        "required": true,
+        "description": "",
+        "interfaceName": "TactileDialControlProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "TactileDialControlProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/TactileDialControl.tsx"
+  },
+  "timeline": {
+    "componentName": "Timeline",
+    "exports": [
+      "Timeline"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly TimelineItem[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "TimelineProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "TimelineProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/Timeline.tsx"
+  },
+  "uptime-heatmap": {
+    "componentName": "UptimeHeatmap",
+    "exports": [
+      "UptimeHeatmap"
+    ],
+    "props": [
+      {
+        "name": "serviceName",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "UptimeHeatmapProps"
+      },
+      {
+        "name": "days",
+        "type": "readonly UptimeDay[]",
+        "required": false,
+        "description": "",
+        "interfaceName": "UptimeHeatmapProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "UptimeHeatmapProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "badge",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/UptimeHeatmap.tsx"
+  }
+}

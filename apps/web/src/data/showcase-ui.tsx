@@ -82,40 +82,52 @@ import {
   Tooltip,
   TrendUpIcon,
   ZapIcon,
-} from "prism-ui";
+} from "@trungtien-org/prism-ui";
 import type { ShowcaseItem } from "./showcase-types";
 
-function ActionButtonDemo() {
+function ActionButtonDemo({ locale }: { locale: "en" | "vi" }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <ActionButton
         onAction={() => new Promise((resolve) => window.setTimeout(resolve, 750))}
-        loadingLabel="Calibrating..."
-        successLabel="Synced"
+        loadingLabel={locale === "vi" ? "Đang hiệu chuẩn..." : "Calibrating..."}
+        successLabel={locale === "vi" ? "Đã đồng bộ" : "Synced"}
       >
-        Sync Optical Tokens
+        {locale === "vi" ? "Đồng bộ Token Quang học" : "Sync Optical Tokens"}
       </ActionButton>
-      <ActionButton status="success" successLabel="Verified AA">
-        Verified
+      <ActionButton
+        status="success"
+        successLabel={locale === "vi" ? "Đạt chuẩn AA" : "Verified AA"}
+      >
+        {locale === "vi" ? "Đã kiểm định" : "Verified"}
       </ActionButton>
     </div>
   );
 }
 
-function HoldButtonDemo() {
+function HoldButtonDemo({ locale }: { locale: "en" | "vi" }) {
   const [count, setCount] = React.useState(0);
   return (
     <div className="flex flex-wrap items-center gap-3">
       <HoldButton
         durationMs={900}
+        confirmedLabel={locale === "vi" ? "Đã triển khai" : "Confirmed"}
         onConfirm={() => setCount((c) => c + 1)}
       >
-        Hold to Deploy
+        {locale === "vi" ? "Giữ để Triển khai" : "Hold to Deploy"}
       </HoldButton>
-      <HoldButton tone="danger" durationMs={900} confirmedLabel="Purged">
-        Hold to Reset
+      <HoldButton
+        tone="danger"
+        durationMs={900}
+        confirmedLabel={locale === "vi" ? "Đã xóa" : "Purged"}
+      >
+        {locale === "vi" ? "Giữ để Đặt lại" : "Hold to Reset"}
       </HoldButton>
-      {count > 0 ? <Badge variant="success">Triggered ×{count}</Badge> : null}
+      {count > 0 ? (
+        <Badge variant="success">
+          {locale === "vi" ? `Đã kích hoạt ×${count}` : `Triggered ×${count}`}
+        </Badge>
+      ) : null}
     </div>
   );
 }
@@ -215,7 +227,7 @@ function IconsPreviewDemo() {
               className="prism-surface flex flex-col items-center justify-center gap-1.5 rounded-xl p-2 text-center"
             >
               <Icon size={17} className="text-[var(--prism-fg)]" />
-              <span className="prism-mono w-full truncate text-[9px] text-[var(--prism-muted)]">
+              <span className="prism-mono w-full truncate text-[11px] text-[var(--prism-muted)]">
                 {name.replace(/Icon$/, "")}
               </span>
             </div>
@@ -273,7 +285,7 @@ export const SHOWCASE_BASE_ITEMS: readonly ShowcaseItem[] = [
     description: "Core --prism-* optical tokens, specular rim primitives, and 5 Light/Dark material stylesheets.",
     descriptionVi: "Bộ biến CSS --prism-*, lớp specular rim và 5 chủ đề vật lý Sáng/Tối.",
     span: "full",
-    code: `import "prism-ui/styles.css";\n\n<div className="prism-surface prism-specular-card rounded-2xl p-5">Optical Surface</div>`,
+    code: `import "./styles/prism/index.css";\n\n<div className="prism-surface prism-specular-card rounded-2xl p-5">Optical Surface</div>`,
     renderDemo: () => (
       <div className="grid gap-2.5 sm:grid-cols-5">
         {PRISM_THEMES.map((mat) => (
@@ -285,7 +297,7 @@ export const SHOWCASE_BASE_ITEMS: readonly ShowcaseItem[] = [
                   style={{ background: mat.accentDark }}
                 />
                 <p className="text-xs font-semibold text-[var(--prism-fg)]">{mat.name}</p>
-                <p className="prism-mono text-[10px] text-[var(--prism-muted)]">{mat.id}</p>
+                <p className="prism-mono text-[11px] text-[var(--prism-muted)]">{mat.id}</p>
               </div>
             </div>
           </PrismProvider>
@@ -329,7 +341,7 @@ export const SHOWCASE_BASE_ITEMS: readonly ShowcaseItem[] = [
     description: "76 sleek 1.65px-stroke geometric SVG icons with searchable PRISM_ICONS map and tree-shakeable exports.",
     descriptionVi: "76 biểu tượng SVG hình học nét 1.65px sắc nét hỗ trợ lọc trực tiếp và tree-shaking.",
     span: "full",
-    code: `import { PrismLogoIcon, ApertureIcon, SparklesIcon } from "prism-ui/icons";\n\n<ApertureIcon size={20} />`,
+    code: `import { PrismLogoIcon, ApertureIcon, SparklesIcon } from "@/components/ui/prism/PrismIcon";\n\n<ApertureIcon size={20} />`,
     renderDemo: () => <IconsPreviewDemo />,
   },
 ];
@@ -386,7 +398,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Stateful async button animating through idle → loading → success/error → idle.",
     descriptionVi: "Nút hành động bất đồng bộ chuyển mượt qua idle → loading → success/error.",
     code: `<ActionButton onAction={async () => await sync()} successLabel="Synced">Sync</ActionButton>`,
-    renderDemo: () => <ActionButtonDemo />,
+    renderDemo: (locale) => <ActionButtonDemo locale={locale} />,
   },
   {
     slug: "hold-button",
@@ -398,7 +410,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Press-and-hold optical confirmation button filling smoothly with luminous energy.",
     descriptionVi: "Nút nhấn-giữ làm đầy bằng ánh sáng/chất lỏng quang học trước khi xác nhận.",
     code: `<HoldButton durationMs={1000} onConfirm={() => deploy()}>Hold to Deploy</HoldButton>`,
-    renderDemo: () => <HoldButtonDemo />,
+    renderDemo: (locale) => <HoldButtonDemo locale={locale} />,
   },
   {
     slug: "toggle-group",
@@ -849,12 +861,12 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     titleVi: "HoverCard",
     description: "Floating specular preview card revealed smoothly on pointer hover or focus.",
     descriptionVi: "Thẻ xem trước phản sáng hiển thị mượt khi di chuột hoặc focus bàn phím.",
-    code: `<HoverCard trigger={<Badge variant="accent">@prism-ui</Badge>}>Preview</HoverCard>`,
+    code: `<HoverCard trigger={<Badge variant="accent">@trungtien-org/prism-ui</Badge>}>Preview</HoverCard>`,
     renderDemo: () => (
       <HoverCard
         trigger={
           <Badge variant="accent" dot>
-            Hover @prism-ui/optics
+            Hover @trungtien-org/prism-ui
           </Badge>
         }
       >
@@ -927,8 +939,8 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     renderDemo: () => (
       <CommandPalette
         items={[
-          { id: "1", label: "Add OpticalCard", description: "npx @prism-ui/cli add optical-card", shortcut: "⌘1", onSelect: () => {} },
-          { id: "2", label: "Launch MCP Server", description: "npx @prism-ui/cli mcp", shortcut: "⌘M", onSelect: () => {} },
+          { id: "1", label: "Add OpticalCard", description: "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json", shortcut: "⌘1", onSelect: () => {} },
+          { id: "2", label: "Launch MCP Server", description: "prism-ui mcp", shortcut: "⌘M", onSelect: () => {} },
         ]}
       />
     ),
@@ -1450,7 +1462,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
           filename="optics.tsx"
           language="tsx"
           highlightLines={[2]}
-          code={`import { PrismProvider, OpticalCard } from "prism-ui";\nexport const Card = () => <OpticalCard tilt>Glass</OpticalCard>;`}
+          code={`import { PrismProvider } from "@/components/ui/prism/PrismProvider";\nimport { OpticalCard } from "@/components/ui/prism/OpticalCard";\nexport const Card = () => <OpticalCard tilt>Glass</OpticalCard>;`}
         />
         <JsonInspector
           name="prismTokens"

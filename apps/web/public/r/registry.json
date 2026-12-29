@@ -1,50 +1,51 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "prism-ui",
+  "name": "@trungtien-org/prism-ui",
+  "version": "2.2.0",
   "homepage": "https://trungtien-org.github.io/prism-ui",
   "items": [
     {
       "name": "prism-styles",
       "type": "registry:style",
       "title": "Prism Styles & 5 Architectural Materials",
-      "description": "Core --prism-* optical CSS tokens, specular rim primitives, WCAG contrast floors, reduced-transparency fallbacks, and all 5 physical materials (liquid-glass, acrylic, ceramic, anodized, obsidian) in Light & Dark modes.",
+      "description": "Core --prism-* optical CSS tokens, specular rim primitives, WCAG AA contrast floors, reduced-transparency fallbacks, and all 5 physical materials (liquid-glass, acrylic, ceramic, anodized, obsidian) in Light & Dark modes.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
         {
-          "path": "prism-ui/styles/tokens.css",
+          "path": "prism/styles/tokens.css",
           "type": "registry:file",
-          "target": "src/styles/tokens.css"
+          "target": "src/styles/prism/tokens.css"
         },
         {
-          "path": "prism-ui/styles/themes/liquid-glass.css",
+          "path": "prism/styles/themes/liquid-glass.css",
           "type": "registry:file",
-          "target": "src/styles/themes/liquid-glass.css"
+          "target": "src/styles/prism/themes/liquid-glass.css"
         },
         {
-          "path": "prism-ui/styles/themes/acrylic.css",
+          "path": "prism/styles/themes/acrylic.css",
           "type": "registry:file",
-          "target": "src/styles/themes/acrylic.css"
+          "target": "src/styles/prism/themes/acrylic.css"
         },
         {
-          "path": "prism-ui/styles/themes/ceramic.css",
+          "path": "prism/styles/themes/ceramic.css",
           "type": "registry:file",
-          "target": "src/styles/themes/ceramic.css"
+          "target": "src/styles/prism/themes/ceramic.css"
         },
         {
-          "path": "prism-ui/styles/themes/anodized.css",
+          "path": "prism/styles/themes/anodized.css",
           "type": "registry:file",
-          "target": "src/styles/themes/anodized.css"
+          "target": "src/styles/prism/themes/anodized.css"
         },
         {
-          "path": "prism-ui/styles/themes/obsidian.css",
+          "path": "prism/styles/themes/obsidian.css",
           "type": "registry:file",
-          "target": "src/styles/themes/obsidian.css"
+          "target": "src/styles/prism/themes/obsidian.css"
         },
         {
-          "path": "prism-ui/styles/index.css",
+          "path": "prism/styles/index.css",
           "type": "registry:file",
-          "target": "src/styles/index.css"
+          "target": "src/styles/prism/index.css"
         }
       ]
     },
@@ -52,33 +53,33 @@
       "name": "prism-provider",
       "type": "registry:ui",
       "title": "PrismProvider, LightRig & Acoustic Synth",
-      "description": "Context provider managing 5 optical materials, Light/Dark modes, rAF-throttled pointer/ambient/fixed Light Rig CSS variables, SVG refraction filters, and zero-asset glass/ceramic Web Audio cues.",
+      "description": "Context provider managing 5 optical materials, Light/Dark modes, rAF-throttled pointer/ambient/fixed Light Rig CSS variables, SVG refraction filters, OS reduced-motion/transparency listeners, and zero-asset glass/ceramic Web Audio cues.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "prism-styles"
+        "https://trungtien-org.github.io/prism-ui/r/prism-styles.json"
       ],
       "files": [
         {
-          "path": "prism-ui/lib/types.ts",
+          "path": "lib/prism/types.ts",
           "type": "registry:lib"
         },
         {
-          "path": "prism-ui/lib/cn.ts",
+          "path": "lib/prism/cn.ts",
           "type": "registry:lib"
         },
         {
-          "path": "prism-ui/lib/sound.ts",
+          "path": "lib/prism/sound.ts",
           "type": "registry:lib"
         },
         {
-          "path": "prism-ui/lib/light-rig.ts",
+          "path": "lib/prism/light-rig.ts",
           "type": "registry:lib"
         },
         {
-          "path": "prism-ui/provider/PrismProvider.tsx",
+          "path": "ui/prism/PrismProvider.tsx",
           "type": "registry:ui"
         }
       ]
@@ -92,11 +93,7 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "prism-ui/icons/PrismIcon.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "prism-ui/icons/index.ts",
+          "path": "ui/prism/PrismIcon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -110,12 +107,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Accordion.tsx",
+          "path": "ui/prism/Accordion.tsx",
           "type": "registry:ui"
         }
       ]
@@ -127,14 +124,14 @@
       "description": "Stateful optical button transitioning smoothly across idle, loading, success, and error states with specular feedback and acoustic cues.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "button",
-        "spinner"
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json",
+        "https://trungtien-org.github.io/prism-ui/r/spinner.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/ActionButton.tsx",
+          "path": "ui/prism/ActionButton.tsx",
           "type": "registry:ui"
         }
       ]
@@ -146,12 +143,12 @@
       "description": "High-legibility semantic optical banner alert for info, success, warning, and danger notices.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Alert.tsx",
+          "path": "ui/prism/Alert.tsx",
           "type": "registry:ui"
         }
       ]
@@ -165,13 +162,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "button"
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/AlertDialog.tsx",
+          "path": "ui/prism/AlertDialog.tsx",
           "type": "registry:ui"
         }
       ]
@@ -183,11 +180,11 @@
       "description": "Smooth rAF-interpolated tabular-nums counter with prefix, suffix, decimals, locale formatting, and reduced-motion safeguard.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/AnimatedNumber.tsx",
+          "path": "ui/prism/AnimatedNumber.tsx",
           "type": "registry:ui"
         }
       ]
@@ -199,12 +196,12 @@
       "description": "Floating optical top announcement ribbon with specular glow, optional countdown pill, CTA button, and dismissible state.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/AnnouncementBar.tsx",
+          "path": "ui/prism/AnnouncementBar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -216,11 +213,11 @@
       "description": "Optical framed user avatar with glass ring, status dot, and graceful monogram fallback.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Avatar.tsx",
+          "path": "ui/prism/Avatar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -234,11 +231,11 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Badge.tsx",
+          "path": "ui/prism/Badge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -250,12 +247,12 @@
       "description": "Clean accessible optical breadcrumb trail with crisp separators.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Breadcrumb.tsx",
+          "path": "ui/prism/Breadcrumb.tsx",
           "type": "registry:ui"
         }
       ]
@@ -269,11 +266,11 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Button.tsx",
+          "path": "ui/prism/Button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -285,12 +282,12 @@
       "description": "Optical glass and matte ceramic month calendar supporting single or date-range selection, event indicators, and EN/VI localization.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Calendar.tsx",
+          "path": "ui/prism/Calendar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -302,11 +299,11 @@
       "description": "Architectural material card with optional pointer-reactive specular rim and micro-texture layers.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Card.tsx",
+          "path": "ui/prism/Card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -318,12 +315,12 @@
       "description": "Spatial optical card carousel with depth perspective, smooth spring slides, keyboard navigation, and luminous dot indicators.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Carousel.tsx",
+          "path": "ui/prism/Carousel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -332,16 +329,16 @@
       "name": "ceramic-toggle",
       "type": "registry:ui",
       "title": "CeramicToggle",
-      "description": "Signature tactile ceramic/glass physical rocker toggle with inner sculpted thumb shadow and acoustic cue.",
+      "description": "Signature tactile ceramic/glass physical rocker toggle with high-contrast thumb across all 10 material x mode pairs and acoustic cue.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/CeramicToggle.tsx",
+          "path": "ui/prism/CeramicToggle.tsx",
           "type": "registry:ui"
         }
       ]
@@ -355,12 +352,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Checkbox.tsx",
+          "path": "ui/prism/Checkbox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -372,12 +369,12 @@
       "description": "Optical glass code viewer with line numbers, highlight lines, collapse toggle, one-click copy feedback, and recursive JsonInspector.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/CodeBlock.tsx",
+          "path": "ui/prism/CodeBlock.tsx",
           "type": "registry:ui"
         }
       ]
@@ -391,12 +388,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Collapsible.tsx",
+          "path": "ui/prism/Collapsible.tsx",
           "type": "registry:ui"
         }
       ]
@@ -408,12 +405,12 @@
       "description": "Searchable single or multi-select optical combobox with grouped options, removable glass chips, clear button, and keyboard navigation.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Combobox.tsx",
+          "path": "ui/prism/Combobox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -425,13 +422,13 @@
       "description": "Raycast-inspired optical command palette with live search filtering, keyboard shortcuts, and grouped commands.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "kbd"
+        "https://trungtien-org.github.io/prism-ui/r/kbd.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/CommandPalette.tsx",
+          "path": "ui/prism/CommandPalette.tsx",
           "type": "registry:ui"
         }
       ]
@@ -443,12 +440,12 @@
       "description": "Right-click frosted optical context menu with pointer coordinates, keyboard shortcuts, separators, checkboxes, and destructive items.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/ContextMenu.tsx",
+          "path": "ui/prism/ContextMenu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -460,11 +457,11 @@
       "description": "Four-tile optical glass and ceramic countdown timer with tabular-nums, specular edges, and live ticking support.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Countdown.tsx",
+          "path": "ui/prism/Countdown.tsx",
           "type": "registry:ui"
         }
       ]
@@ -478,13 +475,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "calendar"
+        "https://trungtien-org.github.io/prism-ui/r/calendar.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/DatePicker.tsx",
+          "path": "ui/prism/DatePicker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -498,12 +495,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Dialog.tsx",
+          "path": "ui/prism/Dialog.tsx",
           "type": "registry:ui"
         }
       ]
@@ -515,12 +512,12 @@
       "description": "Slide-in frosted optical glass drawer from bottom or right edge with tactile grip handle, backdrop blur, and Escape dismissal.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Drawer.tsx",
+          "path": "ui/prism/Drawer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -534,11 +531,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/DropdownMenu.tsx",
+          "path": "ui/prism/DropdownMenu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -550,12 +547,12 @@
       "description": "Drag-and-drop optical file upload zone with glowing specular perimeter on drag-over, format and size validation, and removable file queue.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/FileDropzone.tsx",
+          "path": "ui/prism/FileDropzone.tsx",
           "type": "registry:ui"
         }
       ]
@@ -567,13 +564,13 @@
       "description": "Production form field wrapper with accessible ARIA error/description wiring plus PasswordInput, SearchInput, and stepper NumberInput.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "label"
+        "https://trungtien-org.github.io/prism-ui/r/label.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/FormField.tsx",
+          "path": "ui/prism/FormField.tsx",
           "type": "registry:ui"
         }
       ]
@@ -585,12 +582,12 @@
       "description": "Tactile press-and-hold optical confirmation button filling smoothly with luminous refractive energy before firing.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/HoldButton.tsx",
+          "path": "ui/prism/HoldButton.tsx",
           "type": "registry:ui"
         }
       ]
@@ -602,11 +599,11 @@
       "description": "Floating specular optical preview card revealed smoothly on pointer hover or keyboard focus.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/HoverCard.tsx",
+          "path": "ui/prism/HoverCard.tsx",
           "type": "registry:ui"
         }
       ]
@@ -618,12 +615,12 @@
       "description": "Circular or squircle optical icon button with accessible aria-label support.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider",
-        "button"
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/IconButton.tsx",
+          "path": "ui/prism/IconButton.tsx",
           "type": "registry:ui"
         }
       ]
@@ -635,11 +632,11 @@
       "description": "Recessed optical text input with optional leading/trailing adornments and accessible focus ring.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Input.tsx",
+          "path": "ui/prism/Input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -651,11 +648,11 @@
       "description": "Unified recessed optical input frame combining leading prefixes, icons, trailing units, and embedded action buttons.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/InputGroup.tsx",
+          "path": "ui/prism/InputGroup.tsx",
           "type": "registry:ui"
         }
       ]
@@ -667,11 +664,11 @@
       "description": "Tactile sculpted keycap badge for keyboard shortcuts.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Kbd.tsx",
+          "path": "ui/prism/Kbd.tsx",
           "type": "registry:ui"
         }
       ]
@@ -683,11 +680,11 @@
       "description": "Accessible optical typography label with optional required indicator and secondary hint badge.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Label.tsx",
+          "path": "ui/prism/Label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -696,14 +693,14 @@
       "name": "liquid-progress-bar",
       "type": "registry:ui",
       "title": "LiquidProgressBar",
-      "description": "Signature fluid optical progress tube with specular meniscus highlight and caustic inner glow.",
+      "description": "Signature fluid optical progress tube adapting across all 5 physical materials with specular meniscus highlight.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/LiquidProgressBar.tsx",
+          "path": "ui/prism/LiquidProgressBar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -715,11 +712,11 @@
       "description": "Multi-slot optical glass verification code input with paste distribution, Arrow/Backspace navigation, and optional masked mode.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/OtpInput.tsx",
+          "path": "ui/prism/OtpInput.tsx",
           "type": "registry:ui"
         }
       ]
@@ -731,12 +728,12 @@
       "description": "Tactile glass pagination controls with keyboard focus and tabular numerals.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Pagination.tsx",
+          "path": "ui/prism/Pagination.tsx",
           "type": "registry:ui"
         }
       ]
@@ -750,11 +747,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Popover.tsx",
+          "path": "ui/prism/Popover.tsx",
           "type": "registry:ui"
         }
       ]
@@ -768,11 +765,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Progress.tsx",
+          "path": "ui/prism/Progress.tsx",
           "type": "registry:ui"
         }
       ]
@@ -786,11 +783,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/RadioGroup.tsx",
+          "path": "ui/prism/RadioGroup.tsx",
           "type": "registry:ui"
         }
       ]
@@ -802,12 +799,12 @@
       "description": "Smooth pointer-draggable optical split-pane workspace (ResizableSplit) supporting horizontal or vertical orientation and keyboard resizing.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Resizable.tsx",
+          "path": "ui/prism/Resizable.tsx",
           "type": "registry:ui"
         }
       ]
@@ -821,11 +818,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/ScrollArea.tsx",
+          "path": "ui/prism/ScrollArea.tsx",
           "type": "registry:ui"
         }
       ]
@@ -837,12 +834,12 @@
       "description": "Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy, and optional regenerate action.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/SecretField.tsx",
+          "path": "ui/prism/SecretField.tsx",
           "type": "registry:ui"
         }
       ]
@@ -856,12 +853,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Select.tsx",
+          "path": "ui/prism/Select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -875,11 +872,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Separator.tsx",
+          "path": "ui/prism/Separator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -893,12 +890,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Sheet.tsx",
+          "path": "ui/prism/Sheet.tsx",
           "type": "registry:ui"
         }
       ]
@@ -910,11 +907,11 @@
       "description": "Translucent light-sweep loading placeholder honoring reduced-motion.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Skeleton.tsx",
+          "path": "ui/prism/Skeleton.tsx",
           "type": "registry:ui"
         }
       ]
@@ -928,11 +925,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Slider.tsx",
+          "path": "ui/prism/Slider.tsx",
           "type": "registry:ui"
         }
       ]
@@ -944,11 +941,11 @@
       "description": "Refractive optical loading spinner with ring, prism-orbit, and pulse-dots variants respecting reduced motion.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Spinner.tsx",
+          "path": "ui/prism/Spinner.tsx",
           "type": "registry:ui"
         }
       ]
@@ -960,12 +957,12 @@
       "description": "Tabular-numeral optical KPI metric card with delta pill and subtle trend indicator.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/StatMetric.tsx",
+          "path": "ui/prism/StatMetric.tsx",
           "type": "registry:ui"
         }
       ]
@@ -974,16 +971,16 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Accessible optical toggle switch built on @base-ui/react/switch.",
+      "description": "Accessible optical toggle switch built on @base-ui/react/switch with calibrated light/dark/obsidian checked state contrast.",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Switch.tsx",
+          "path": "ui/prism/Switch.tsx",
           "type": "registry:ui"
         }
       ]
@@ -995,11 +992,11 @@
       "description": "Translucent architectural data table with hairline row dividers and responsive horizontal scroll.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Table.tsx",
+          "path": "ui/prism/Table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1013,11 +1010,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Tabs.tsx",
+          "path": "ui/prism/Tabs.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1029,12 +1026,12 @@
       "description": "Interactive optical chip and tag input supporting Enter/comma addition, Backspace deletion, duplicate guard, and max-tag limits.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/TagInput.tsx",
+          "path": "ui/prism/TagInput.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1046,11 +1043,11 @@
       "description": "Multi-line recessed optical textarea with generous line height for EN/VI diacritics.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Textarea.tsx",
+          "path": "ui/prism/Textarea.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1062,12 +1059,12 @@
       "description": "Floating optical glass toast notification card with semantic dot, action button, and dismiss control.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Toast.tsx",
+          "path": "ui/prism/Toast.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1079,11 +1076,11 @@
       "description": "Segmented optical toggle group supporting single or multiple active pills with tactile glass elevation.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/ToggleGroup.tsx",
+          "path": "ui/prism/ToggleGroup.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1097,11 +1094,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/components/Tooltip.tsx",
+          "path": "ui/prism/Tooltip.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1113,15 +1110,15 @@
       "description": "Autonomous AI agent telemetry card with reactive optical orb status (idle, thinking, tool-call, streaming), active tool pill, token throughput, and interactive state controls.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge",
-        "button"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/AiAgentCard.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/AiAgentCard.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1132,16 +1129,16 @@
       "description": "High-contrast optical AI assistant chat & prompt orchestration console with model badges, quick prompts, and live message thread.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge",
-        "button",
-        "optical-card"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/AiPromptConsole.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/AiPromptConsole.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1152,14 +1149,14 @@
       "description": "Atmospheric optical glass weather widget with solar halo, crisp tabular temperature, and hourly outlook.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "optical-card"
+        "https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/AmbientWeatherGlass.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/AmbientWeatherGlass.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1170,14 +1167,14 @@
       "description": "Spatial application shell featuring a collapsible frosted optical sidebar, floating topbar with search, and adaptable main workspace viewport.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/AppShell.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/AppShell.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1188,16 +1185,16 @@
       "description": "Commercial-grade optical authentication card with Sign In and Magic Link modes, OAuth glass buttons, password visibility toggle, and validation feedback.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "button",
-        "form-field",
-        "input"
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/form-field.json",
+        "https://trungtien-org.github.io/prism-ui/r/input.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/AuthCard.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/AuthCard.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1208,13 +1205,13 @@
       "description": "Multi-column architectural Bento layout projecting synchronized pointer specular spotlights across tiles.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider",
-        "optical-card"
+        "https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/BentoSpotlightGrid.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/BentoSpotlightGrid.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1225,14 +1222,14 @@
       "description": "macOS and visionOS inspired optical control deck with connectivity tiles, interactive brightness, volume, and glass blur sliders.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "slider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json",
+        "https://trungtien-org.github.io/prism-ui/r/slider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/ControlCenter.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/ControlCenter.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1243,14 +1240,14 @@
       "description": "Interactive optical pipeline graph with luminous SVG bezier light beams, selectable refractive nodes, and live telemetry readout.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/DataFlow.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/DataFlow.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1261,15 +1258,15 @@
       "description": "Full optical glass and matte ceramic data table with live search filtering, column sorting, multi-row selection, status pills, and pagination.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge",
-        "pagination"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/pagination.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/DataTable.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/DataTable.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1280,14 +1277,14 @@
       "description": "Step-by-step AI agent execution trace inspector with proportional latency bars, token metrics, status icons, and expandable JSON payload details.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/ExecutionTrace.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/ExecutionTrace.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1298,14 +1295,14 @@
       "description": "Multi-format optical token and component exporter supporting CSS Tokens, JSON, Tailwind v4, and React JSX with live preview and clipboard feedback.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "button"
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/ExportPanel.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/ExportPanel.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1313,16 +1310,16 @@
       "name": "floating-command-orb",
       "type": "registry:block",
       "title": "FloatingCommandOrb",
-      "description": "Multi-state optical AI companion sphere (idle, listening, thinking, speaking) with caustic spectral core and specular glass shell.",
+      "description": "Multi-state material-aware AI companion sphere (idle, listening, thinking, speaking) adapting to Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian surfaces.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/FloatingCommandOrb.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/FloatingCommandOrb.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1333,14 +1330,14 @@
       "description": "Interactive optical Pomodoro focus ring timer with SVG luminous progress arc, Focus/Break presets, play/pause/reset, and session tracking.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "button"
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/FocusTimer.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/FocusTimer.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1351,14 +1348,14 @@
       "description": "Subtle 3D layered optical glass folder stack with interactive fan-out selection, document counters, and active folder preview.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/FolderDeck.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/FolderDeck.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1369,14 +1366,14 @@
       "description": "Multi-room optical AI workspace chat featuring a frosted channel sidebar, model badge, quick prompt chips, and live interactive conversation.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/FullChat.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/FullChat.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1387,14 +1384,14 @@
       "description": "Multi-metric optical KPI strip with crisp SVG sparklines and tabular numerals.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider",
-        "badge",
-        "optical-card"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/GlassMetricStrip.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/GlassMetricStrip.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1405,13 +1402,13 @@
       "description": "Smoked optical glass interactive command-line terminal executing live built-in commands (help, status, theme, ls, prism, clear).",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/GlassTerminal.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/GlassTerminal.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1422,14 +1419,14 @@
       "description": "Layered optical glass Kanban board with interactive column transitions, priority tags, quick card creation, and column counters.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/KanbanBoard.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/KanbanBoard.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1440,15 +1437,15 @@
       "description": "Luxury architectural ranking board with top-three specular badges, score progress bars, trend deltas, and live category switching.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "avatar",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/avatar.json",
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/Leaderboard.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/Leaderboard.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1459,14 +1456,14 @@
       "description": "Interactive optical Light Rig console controlling pointer/ambient/fixed light mode, azimuth angle, refraction, and tactile sound.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "slider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json",
+        "https://trungtien-org.github.io/prism-ui/r/slider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/LightRigControlBar.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/LightRigControlBar.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1477,15 +1474,15 @@
       "description": "Specular Bento product showcase grid combining hero performance highlights, architectural material pillars, live badges, and CTA bar.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge",
-        "button"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/MarketingShowcase.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/MarketingShowcase.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1496,13 +1493,13 @@
       "description": "Side-by-side live optical comparison of all 5 architectural materials (liquid-glass, acrylic, ceramic, anodized, obsidian), each showcased in its native lighting studio with isolated scoped providers.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/MaterialSwatchLab.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/MaterialSwatchLab.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1513,14 +1510,14 @@
       "description": "Frosted optical notification inbox with All and Unread filters, mark-all-read action, per-item dismiss, and unread indicator badge.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/NotificationCenter.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/NotificationCenter.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1531,15 +1528,15 @@
       "description": "Interactive optical 404 recovery screen with a pointer-following refractive lens revealing hidden coordinates and quick path search.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge",
-        "button"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/Optical404.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/Optical404.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1550,12 +1547,12 @@
       "description": "Signature refracting optical surface card with local pointer specular tracking, chamfered light rim, chromatic sheen, and optional micro-tilt.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/OpticalCard.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/OpticalCard.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1566,13 +1563,13 @@
       "description": "Translucent Apple Health and Linear inspired SVG chart supporting area, line, and bar views with luminous gradients and hover readout.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/OpticalChart.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/OpticalChart.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1583,15 +1580,15 @@
       "description": "Translucent glass audio/media player with animated acoustic spectrum bars, scrubbing, and playback controls.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "liquid-progress-bar",
-        "optical-card"
+        "https://trungtien-org.github.io/prism-ui/r/liquid-progress-bar.json",
+        "https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/OpticalMediaPlayer.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/OpticalMediaPlayer.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1602,14 +1599,14 @@
       "description": "Optical lighting and surface tint configurator allowing live switching across all 5 Prism architectural materials, mode toggle, and specular presets.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "slider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json",
+        "https://trungtien-org.github.io/prism-ui/r/slider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/PalettePicker.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/PalettePicker.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1620,16 +1617,16 @@
       "description": "Commercial-grade tiered pricing matrix with specular highlighted recommended tier and crisp feature checklist.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge",
-        "button",
-        "optical-card"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/PricingGlassMatrix.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/PricingGlassMatrix.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1640,15 +1637,15 @@
       "description": "Interactive optical milestone checklist with liquid progress indicator, category pills, toggleable tasks, and quick-add input.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge",
-        "liquid-progress-bar"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/liquid-progress-bar.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/ProjectChecklist.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/ProjectChecklist.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1659,14 +1656,14 @@
       "description": "Filterable optical prompt template gallery with category chips, instant search, favorites, and one-click clipboard copy.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/PromptLibrary.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/PromptLibrary.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1677,16 +1674,16 @@
       "description": "Multi-step optical onboarding and calibration wizard with step indicator, selectable glass cards, progress bar, and completion summary.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge",
-        "button",
-        "progress"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/button.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json",
+        "https://trungtien-org.github.io/prism-ui/r/progress.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/Questionnaire.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/Questionnaire.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1697,12 +1694,12 @@
       "description": "Interactive draggable optical glass lens demonstrating curved bevel highlights, backdrop magnification, and optional SVG displacement.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/RefractionLens.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/RefractionLens.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1713,13 +1710,13 @@
       "description": "Tactile smart-home optical device control tile with glowing active state, CeramicToggle, and status telemetry.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider",
-        "ceramic-toggle"
+        "https://trungtien-org.github.io/prism-ui/r/ceramic-toggle.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/SmartDeviceTile.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/SmartDeviceTile.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1730,12 +1727,12 @@
       "description": "Floating visionOS-inspired optical glass dock with smooth pointer proximity spring magnification.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/SpatialDock.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/SpatialDock.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1746,14 +1743,14 @@
       "description": "Layered spatial glass notification stack with expand/collapse physics and unread counters.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/SpatialNotificationStack.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/SpatialNotificationStack.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1764,14 +1761,14 @@
       "description": "Floating visionOS and macOS inspired spatial window frame with frosted titlebar, interactive window controls, toolbar slot, and status bar.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/SpatialWindow.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/SpatialWindow.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1782,13 +1779,13 @@
       "description": "Machined rotary dial control for temperature, dimmer, or audio gain with keyboard arrows and precision SVG arc.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-icons",
-        "prism-provider"
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/TactileDialControl.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/TactileDialControl.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1799,13 +1796,13 @@
       "description": "Luminous vertical optical timeline with glowing milestone nodes, timestamps, status badges, and optional expandable metadata.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/Timeline.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/Timeline.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1816,13 +1813,13 @@
       "description": "90-day optical reliability matrix with luminous status cells, hover specular inspection bar, and aggregate SLA percentage.",
       "dependencies": [],
       "registryDependencies": [
-        "prism-provider",
-        "badge"
+        "https://trungtien-org.github.io/prism-ui/r/badge.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
       ],
       "files": [
         {
-          "path": "prism-ui/blocks/UptimeHeatmap.tsx",
-          "type": "registry:block"
+          "path": "ui/prism/UptimeHeatmap.tsx",
+          "type": "registry:ui"
         }
       ]
     }

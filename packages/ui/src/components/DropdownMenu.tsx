@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="dropdown-menu"
@@ -42,7 +43,7 @@ export function DropdownMenu({
         <Menu.Positioner align={align} sideOffset={8} className="z-50">
           <Menu.Popup
             className={cn(
-              "prism-surface-elevated min-w-48 rounded-[var(--prism-radius-md)] p-1.5 shadow-[var(--prism-shadow-lg)] outline-none",
+              "prism-surface-elevated min-w-48 rounded-[var(--prism-radius-md)] p-1.5 shadow-[var(--prism-shadow-lg)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]",
               className,
             )}
           >
@@ -55,7 +56,7 @@ export function DropdownMenu({
                   item.onSelect?.();
                 }}
                 className={cn(
-                  "flex cursor-pointer items-center justify-between gap-3 rounded-[var(--prism-radius-xs)] px-2.5 py-2 text-sm outline-none transition-colors",
+                  "flex cursor-pointer items-center justify-between gap-3 rounded-[var(--prism-radius-xs)] px-2.5 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)] transition-colors",
                   item.danger
                     ? "text-[var(--prism-danger)] data-[highlighted]:bg-[var(--prism-danger-soft)]"
                     : "text-[var(--prism-fg)] data-[highlighted]:bg-[var(--prism-accent-soft)] data-[highlighted]:text-[var(--prism-accent)]",

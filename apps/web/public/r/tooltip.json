@@ -8,13 +8,13 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "prism-provider"
+    "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
   ],
   "files": [
     {
-      "path": "prism-ui/components/Tooltip.tsx",
+      "path": "ui/prism/Tooltip.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"tooltip\"\n * type=\"ui\"\n * title=\"Tooltip\"\n * description=\"Lightweight translucent tooltip built on @base-ui/react/tooltip.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"../lib/cn\";\n\nexport interface TooltipProps {\n  content: React.ReactNode;\n  children: React.ReactNode;\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  className?: string;\n}\n\nexport function Tooltip({\n  content,\n  children,\n  side = \"top\",\n  className,\n}: TooltipProps) {\n  return (\n    <BaseTooltip.Provider delay={180}>\n      <BaseTooltip.Root>\n        <BaseTooltip.Trigger render={<span className=\"inline-flex\">{children}</span>} />\n        <BaseTooltip.Portal>\n          <BaseTooltip.Positioner side={side} sideOffset={8} className=\"z-50\">\n            <BaseTooltip.Popup\n              className={cn(\n                \"prism-surface-elevated rounded-[var(--prism-radius-xs)] px-2.5 py-1.5 text-xs font-medium text-[var(--prism-fg)] shadow-[var(--prism-shadow-md)]\",\n                className,\n              )}\n            >\n              {content}\n            </BaseTooltip.Popup>\n          </BaseTooltip.Positioner>\n        </BaseTooltip.Portal>\n      </BaseTooltip.Root>\n    </BaseTooltip.Provider>\n  );\n}\n"
+      "content": "\"use client\";\n/**\n * @registry\n * name=\"tooltip\"\n * type=\"ui\"\n * title=\"Tooltip\"\n * description=\"Lightweight translucent tooltip built on @base-ui/react/tooltip.\"\n * dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/prism/cn\";\n\nexport interface TooltipProps {\n  content: React.ReactNode;\n  children: React.ReactNode;\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  className?: string;\n}\n\nexport function Tooltip({\n  content,\n  children,\n  side = \"top\",\n  className,\n}: TooltipProps) {\n  return (\n    <BaseTooltip.Provider delay={180}>\n      <BaseTooltip.Root>\n        <BaseTooltip.Trigger render={<span className=\"inline-flex\">{children}</span>} />\n        <BaseTooltip.Portal>\n          <BaseTooltip.Positioner side={side} sideOffset={8} className=\"z-50\">\n            <BaseTooltip.Popup\n              className={cn(\n                \"prism-surface-elevated rounded-[var(--prism-radius-xs)] px-2.5 py-1.5 text-xs font-medium text-[var(--prism-fg)] shadow-[var(--prism-shadow-md)]\",\n                className,\n              )}\n            >\n              {content}\n            </BaseTooltip.Popup>\n          </BaseTooltip.Positioner>\n        </BaseTooltip.Portal>\n      </BaseTooltip.Root>\n    </BaseTooltip.Provider>\n  );\n}\n"
     }
   ]
 }

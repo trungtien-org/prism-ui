@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   filterModularSkills,
+  findBundledLlmsPath,
   findLocalRegistryDir,
   loadModularSkill,
   loadOpticalGuide,
@@ -12,7 +13,7 @@ import {
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "prism-ui-mcp",
-  version: "2.0.0",
+  version: "2.2.0",
 };
 
 const BASE_ITEM_NAMES = new Set([
@@ -91,42 +92,47 @@ const MATERIALS_AND_TOKENS_PAYLOAD = {
     {
       id: "liquid-glass",
       name: "Liquid Glass",
-      optics: "visionOS optical crystal with chromatic specular rim and IOR 1.48 refraction",
-      blur: "24px",
+      optics: "visionOS optical crystal with chromatic specular rim and SVG refraction",
+      blur: "28px",
+      cardRadius: "26px",
       lightAccent: "#1d4ed8",
       darkAccent: "#38bdf8",
     },
     {
       id: "acrylic",
       name: "Acrylic",
-      optics: "Architectural frosted mica with fine SVG micro-noise diffusion",
-      blur: "28px",
-      lightAccent: "#4338ca",
+      optics: "Architectural frosted PMMA mica slab with fine micro-noise diffusion",
+      blur: "16px",
+      cardRadius: "14px",
+      lightAccent: "#4f46e5",
       darkAccent: "#818cf8",
     },
     {
       id: "ceramic",
       name: "Ceramic",
-      optics: "Japanese matte glazed porcelain with warm sculpted elevation",
-      blur: "10px",
-      lightAccent: "#b84a27",
-      darkAccent: "#e58359",
+      optics: "100% opaque Japanese matte glazed porcelain with warm sculpted clay elevation",
+      blur: "0px",
+      cardRadius: "20px",
+      lightAccent: "#a23f1d",
+      darkAccent: "#e0764e",
     },
     {
       id: "anodized",
       name: "Anodized",
-      optics: "CNC brushed aluminum with pointer-reactive conic anisotropic sheen",
-      blur: "14px",
-      lightAccent: "#0f766e",
-      darkAccent: "#2dd4bf",
+      optics: "100% opaque CNC brushed aluminum & liquid-metal titanium anisotropic sheen",
+      blur: "0px",
+      cardRadius: "8px",
+      lightAccent: "#0c5e73",
+      darkAccent: "#22d3ee",
     },
     {
       id: "obsidian",
       name: "Obsidian",
-      optics: "Linear/Raycast smoked volcanic glass with razor 1px hairline borders",
-      blur: "20px",
-      lightAccent: "#6d28d9",
-      darkAccent: "#a78bfa",
+      optics: "Volcanic piano black with razor 1px white-silver spotlight hairline",
+      blur: "10px",
+      cardRadius: "12px",
+      lightAccent: "#14141c",
+      darkAccent: "#e6e6f2",
     },
   ],
   lightModes: ["pointer", "ambient", "fixed"],
@@ -398,6 +404,10 @@ async function loadLlmsText(source: string, cwd: string): Promise<string> {
     }
   } catch {
     // fallback below
+  }
+  const bundledLlms = findBundledLlmsPath();
+  if (bundledLlms) {
+    return fs.readFileSync(bundledLlms, "utf8");
   }
   return loadOpticalGuide("overview", cwd).content;
 }

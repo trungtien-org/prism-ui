@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="progress"
@@ -45,7 +46,7 @@ export function Progress({
       ) : null}
       <BaseProgress.Track className="prism-inset h-2 w-full overflow-hidden rounded-full">
         <BaseProgress.Indicator
-          className="h-full rounded-full bg-[var(--prism-accent)] transition-all duration-300 ease-[var(--prism-ease-spring)]"
+          className="h-full rounded-full bg-[var(--prism-accent)] transition-[transform,opacity,background-color,border-color,box-shadow] duration-300 ease-[var(--prism-ease-spring)]"
           style={{ width: `${pct}%` }}
         />
       </BaseProgress.Track>

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="ambient-weather-glass"
@@ -49,7 +50,7 @@ export function AmbientWeatherGlass({
           <span className="text-xs font-medium uppercase tracking-[0.06em] text-[var(--prism-muted)]">
             {location}
           </span>
-          <span className="prism-display prism-mono text-5xl font-semibold text-[var(--prism-fg)]">
+          <span className="prism-display prism-mono text-5xl font-semibold leading-[1.2] text-[var(--prism-fg)]">
             {temperature}
           </span>
           <span className="text-sm font-medium text-[var(--prism-fg-secondary)]">

@@ -1,9 +1,10 @@
+"use client";
 /**
  * @registry
  * name="liquid-progress-bar"
  * type="ui"
  * title="LiquidProgressBar"
- * description="Signature fluid optical progress tube with specular meniscus highlight and caustic inner glow."
+ * description="Signature fluid optical progress tube adapting across all 5 physical materials with specular meniscus highlight."
  */
 import { cn } from "../lib/cn";
 
@@ -31,11 +32,11 @@ export function LiquidProgressBar({
 
   const fillBg =
     tone === "spectrum"
-      ? "linear-gradient(90deg, #38bdf8 0%, #818cf8 52%, #f472b6 100%)"
+      ? "var(--prism-spectrum-fill)"
       : tone === "success"
-        ? "linear-gradient(90deg, var(--prism-success), #34d399)"
+        ? "linear-gradient(90deg, var(--prism-success), var(--prism-success))"
         : tone === "warning"
-          ? "linear-gradient(90deg, var(--prism-warning), #fbbf24)"
+          ? "linear-gradient(90deg, var(--prism-warning), var(--prism-warning))"
           : "linear-gradient(90deg, var(--prism-accent), var(--prism-accent-hover))";
 
   return (
@@ -65,17 +66,18 @@ export function LiquidProgressBar({
             width: `${pct}%`,
             background: fillBg,
             boxShadow:
-              "0 0 16px var(--prism-accent-glow), inset 0 1.5px 1px rgba(255,255,255,0.55), inset 0 -1px 2px rgba(0,0,0,0.22)",
+              "0 0 14px var(--prism-accent-glow), inset 0 1px 1px rgba(255,255,255,0.45), inset 0 -1px 2px rgba(0,0,0,0.22)",
           }}
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-1 top-[1px] h-[42%] rounded-full bg-gradient-to-b from-white/55 to-transparent"
+            className="pointer-events-none absolute inset-x-1 top-[1px] h-[42%] rounded-full bg-gradient-to-b from-white/50 to-transparent"
           />
           {pct > 4 ? (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-1 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-white/85 blur-[0.5px]"
+              style={{ background: "var(--prism-specular)" }}
+              className="pointer-events-none absolute right-1 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full opacity-85"
             />
           ) : null}
         </div>

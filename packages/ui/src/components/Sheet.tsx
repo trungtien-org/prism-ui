@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="sheet"
@@ -50,7 +51,7 @@ export function Sheet({
         <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm" />
         <BaseDialog.Popup
           className={cn(
-            "prism-surface-elevated fixed top-3 bottom-3 z-50 flex w-[min(92vw,420px)] flex-col rounded-[var(--prism-radius-xl)] p-6 outline-none",
+            "prism-surface-elevated fixed top-3 bottom-3 z-50 flex w-[min(92vw,420px)] flex-col rounded-[var(--prism-radius-xl)] p-6 outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]",
             side === "right" ? "right-3" : "left-3",
             className,
           )}

@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="palette-picker"
@@ -62,7 +63,7 @@ export function PalettePicker({ onApply, className }: PalettePickerProps) {
                 onApply?.(mat.id);
               }}
               className={cn(
-                "prism-inset flex cursor-pointer flex-col items-center gap-2 rounded-2xl p-2.5 text-center transition-all",
+                "prism-inset flex cursor-pointer flex-col items-center gap-2 rounded-2xl p-2.5 text-center transition-[transform,opacity,background-color,border-color,box-shadow]",
                 active
                   ? "border-[var(--prism-accent)] bg-[var(--prism-accent-soft)]"
                   : "hover:border-[var(--prism-border-strong)]",
@@ -72,7 +73,7 @@ export function PalettePicker({ onApply, className }: PalettePickerProps) {
                 className="h-7 w-7 rounded-full border border-white/40 shadow-sm"
                 style={{ background: swatch }}
               />
-              <span className="w-full truncate text-[10px] font-semibold text-[var(--prism-fg)]">
+              <span className="w-full truncate text-[11px] font-semibold text-[var(--prism-fg)]">
                 {mat.name}
               </span>
             </button>

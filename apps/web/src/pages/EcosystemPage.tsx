@@ -10,7 +10,7 @@ import {
   OpticalCard,
   SearchIcon,
   TerminalIcon,
-} from "prism-ui";
+} from "@trungtien-org/prism-ui";
 import skillsCatalog from "../../../../skills/catalog.json";
 import { COPY, type Locale } from "../i18n/translations";
 
@@ -21,8 +21,8 @@ interface EcosystemPageProps {
 const MCP_SNIPPET = `{
   "mcpServers": {
     "prism-ui": {
-      "command": "npx",
-      "args": ["-y", "@prism-ui/cli", "mcp"]
+      "command": "node",
+      "args": ["/path/to/prism-ui/packages/cli/dist/index.js", "mcp"]
     }
   }
 }`;
@@ -54,42 +54,53 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 pt-8 pb-20">
       <div className="flex flex-col gap-2">
         <Badge variant="accent" className="w-fit">
-          DUAL NPM + SHADCN REGISTRY · CLI · STDIO MCP · 10 SKILLS
+          {locale === "vi"
+            ? "SHADCN REGISTRY · CLI ĐỘC LẬP · STDIO MCP · 10 SKILLS"
+            : "SHADCN REGISTRY · STANDALONE CLI · STDIO MCP · 10 SKILLS"}
         </Badge>
-        <h1 className="prism-display text-3xl font-bold text-[var(--prism-fg)] sm:text-4xl">
-          {t.ecosystem.title}
+        <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
+          {t.skills.title}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
-          {t.ecosystem.subtitle}
+          {t.skills.subtitle}
         </p>
       </div>
 
-      {/* Dual Distribution + MCP Config */}
+      {/* Distribution + MCP Config */}
       <div className="grid gap-5 lg:grid-cols-2">
         <OpticalCard className="flex flex-col gap-4">
           <div className="flex items-center gap-2.5">
             <TerminalIcon size={18} className="text-[var(--prism-accent)]" />
             <h2 className="prism-display text-xl font-semibold text-[var(--prism-fg)]">
-              {t.ecosystem.dualTitle}
+              {t.skills.dualTitle}
             </h2>
           </div>
 
           <div className="flex flex-col gap-3">
             {[
               {
-                id: "npm",
-                label: "1. Standalone npm package",
-                cmd: "npm install prism-ui",
+                id: "shadcn",
+                label:
+                  locale === "vi"
+                    ? "1. shadcn Registry JSON (Khuyên dùng — Chạy thật ngay)"
+                    : "1. shadcn Registry JSON (Recommended — Works Immediately)",
+                cmd: "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json",
               },
               {
                 id: "cli",
-                label: "2. Prism UI CLI (init + add + skills)",
-                cmd: "npx @prism-ui/cli init && npx @prism-ui/cli add optical-card spatial-dock",
+                label:
+                  locale === "vi"
+                    ? "2. @trungtien-org/prism-ui-cli (Đóng gói offline qua GitHub/Tarball)"
+                    : "2. @trungtien-org/prism-ui-cli (GitHub / Local Tarball)",
+                cmd: "prism-ui init && prism-ui add prism-provider optical-card spatial-dock",
               },
               {
-                id: "shadcn",
-                label: "3. shadcn Registry JSON",
-                cmd: "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+                id: "skills",
+                label:
+                  locale === "vi"
+                    ? "3. Cài 10 kỹ năng AI (prism-*)"
+                    : "3. Install 10 Modular AI Skills (prism-*)",
+                cmd: "prism-ui skill add all --claude",
               },
             ].map((row) => (
               <div
@@ -106,7 +117,15 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
                     onClick={() => copyText(row.id, row.cmd)}
                   >
                     {copiedId === row.id ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-                    <span>{copiedId === row.id ? "Copied" : "Copy"}</span>
+                    <span>
+                      {copiedId === row.id
+                        ? locale === "vi"
+                          ? "Đã chép"
+                          : "Copied"
+                        : locale === "vi"
+                          ? "Chép"
+                          : "Copy"}
+                    </span>
                   </Button>
                 </div>
                 <code className="prism-mono overflow-x-auto text-xs text-[var(--prism-fg)]">
@@ -115,6 +134,12 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
               </div>
             ))}
           </div>
+
+          <p className="text-xs leading-relaxed text-[var(--prism-muted)]">
+            {locale === "vi"
+              ? "Ghi chú phân phối: @trungtien-org/prism-ui & @trungtien-org/prism-ui-cli hiện phân phối qua GitHub và local tarball (chưa publish lên npmjs.org). Không chạy npm install prism-ui."
+              : "Distribution note: @trungtien-org/prism-ui & @trungtien-org/prism-ui-cli are currently distributed via GitHub / local tarball (not yet on npmjs.org). Do not run unscoped npm install prism-ui."}
+          </p>
         </OpticalCard>
 
         <OpticalCard className="flex flex-col justify-between gap-4">
@@ -122,7 +147,7 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
             <div className="flex items-center gap-2.5">
               <CpuIcon size={18} className="text-[var(--prism-accent)]" />
               <h2 className="prism-display text-xl font-semibold text-[var(--prism-fg)]">
-                {t.ecosystem.mcpTitle}
+                {t.skills.mcpTitle}
               </h2>
             </div>
             <Button
@@ -131,7 +156,15 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
               onClick={() => copyText("mcp", MCP_SNIPPET)}
             >
               {copiedId === "mcp" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-              <span>{copiedId === "mcp" ? "Copied" : "Copy JSON"}</span>
+              <span>
+                {copiedId === "mcp"
+                  ? locale === "vi"
+                    ? "Đã chép"
+                    : "Copied"
+                  : locale === "vi"
+                    ? "Chép JSON"
+                    : "Copy JSON"}
+              </span>
             </Button>
           </div>
 
@@ -162,13 +195,13 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
       <section className="flex flex-col gap-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="prism-display text-2xl font-bold text-[var(--prism-fg)]">
-              {t.ecosystem.skillsTitle}
+            <h2 className="prism-display text-2xl font-bold leading-[1.22] text-[var(--prism-fg)]">
+              {t.skills.skillsTitle}
             </h2>
             <p className="mt-1 text-sm text-[var(--prism-fg-secondary)]">
               {locale === "vi"
-                ? "Cài toàn bộ qua `npx @prism-ui/cli skill add all` (hỗ trợ cả `.agents/skills` và `--claude`)."
-                : "Install all via `npx @prism-ui/cli skill add all` (supports `.agents/skills` and `--claude`)."}
+                ? "Đóng gói sẵn trong @trungtien-org/prism-ui-cli (chạy độc lập ngoài monorepo, hỗ trợ .agents/skills và --claude)."
+                : "Bundled inside @trungtien-org/prism-ui-cli (runs 100% standalone outside the monorepo; supports .agents/skills and --claude)."}
             </p>
           </div>
 
@@ -180,14 +213,22 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
                 variant={kindFilter === k ? "primary" : "glass"}
                 onClick={() => setKindFilter(k)}
               >
-                {k}
+                {k === "all"
+                  ? locale === "vi"
+                    ? "Tất cả"
+                    : "All"
+                  : k === "executable"
+                    ? locale === "vi"
+                      ? "Kiểm toán chạy được"
+                      : "Executable"
+                    : "Playbook"}
               </Button>
             ))}
             <div className="w-52">
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search skills..."
+                placeholder={locale === "vi" ? "Tìm kỹ năng..." : "Search skills..."}
                 leadingIcon={<SearchIcon size={14} />}
               />
             </div>
@@ -222,7 +263,7 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
                   type="button"
                   aria-label={`Copy install command for ${sk.name}`}
                   onClick={() => copyText(sk.name, sk.installCommand)}
-                  className="cursor-pointer text-[var(--prism-accent)] hover:opacity-80"
+                  className="prism-focus-ring cursor-pointer rounded text-[var(--prism-accent)] hover:opacity-80"
                 >
                   {copiedId === sk.name ? <CheckIcon size={14} /> : <CodeIcon size={14} />}
                 </button>

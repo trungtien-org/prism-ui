@@ -1,3 +1,4 @@
+"use client";
 /**
  * @registry
  * name="ai-agent-card"
@@ -100,7 +101,7 @@ export function AiAgentCard({
         <div className="prism-inset flex items-center gap-2 rounded-xl px-3 py-2">
           <CpuIcon size={14} className="text-[var(--prism-accent)]" />
           <div className="min-w-0">
-            <p className="text-[10px] text-[var(--prism-muted)]">Active Tool</p>
+            <p className="text-[11px] text-[var(--prism-muted)]">Active Tool</p>
             <p className="prism-mono truncate text-[11px] font-semibold text-[var(--prism-fg)]">
               {status === "idle" ? "none" : activeTool}
             </p>
@@ -109,7 +110,7 @@ export function AiAgentCard({
         <div className="prism-inset flex items-center gap-2 rounded-xl px-3 py-2">
           <ZapIcon size={14} className="text-[var(--prism-success)]" />
           <div>
-            <p className="text-[10px] text-[var(--prism-muted)]">Throughput</p>
+            <p className="text-[11px] text-[var(--prism-muted)]">Throughput</p>
             <p className="prism-mono text-[11px] font-semibold text-[var(--prism-fg)]">
               {status === "idle" ? "0 tok/s" : `${tokensPerSec} tok/s`}
             </p>
@@ -128,7 +129,7 @@ export function AiAgentCard({
                 setStatus(st);
               }}
               className={cn(
-                "cursor-pointer rounded-lg px-2 py-1 text-[10px] font-medium capitalize transition-colors",
+                "cursor-pointer rounded-lg px-2 py-1 text-[11px] font-medium capitalize transition-colors",
                 status === st
                   ? "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
                   : "text-[var(--prism-muted)] hover:text-[var(--prism-fg)]",
