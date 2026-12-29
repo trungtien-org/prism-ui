@@ -1,4 +1,4 @@
-# Prism UI (v2.2.0)
+# Prism UI (v2.3.0)
 
 > Open-source Optical Glass, Pointer-Reactive Lighting & Tactile Architectural Materials UI library for React 19 & Tailwind CSS v4. One unified accessible component API switching seamlessly across 5 physical materials (`liquid-glass`, `acrylic`, `ceramic`, `anodized`, `obsidian`) in Light & Dark modes, powered by a rAF-throttled Light Rig, optional SVG optical refraction, subtle ceramic/glass Web Audio acoustics, and 76 geometric icons.
 

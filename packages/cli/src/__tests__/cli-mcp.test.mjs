@@ -22,7 +22,7 @@ test("CLI init, list, add --dry-run, and skill list work against local registry"
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "prism-cli-test-"));
   try {
     const versionOut = runCli(["--version"], tmpDir).trim();
-    assert.equal(versionOut, "2.2.0");
+    assert.equal(versionOut, "2.3.0");
 
     const initOut = runCli(["init", "--cwd", tmpDir, "--registry", LOCAL_REGISTRY]);
     assert.match(initOut, /Created/);
@@ -159,7 +159,7 @@ test("CLI & MCP run 100% standalone from outside the monorepo (os.tmpdir) using 
     });
 
     assert.equal(responses.length, 7);
-    assert.equal(responses[0].result.serverInfo.version, "2.2.0");
+    assert.equal(responses[0].result.serverInfo.version, "2.3.0");
     assert.equal(responses[1].result.tools.length, 8);
 
     const compPayload = JSON.parse(responses[2].result.content[0].text);

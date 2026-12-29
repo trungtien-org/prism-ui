@@ -29,7 +29,7 @@ export function GlassTerminal({
   const { theme, mode, refraction, playSound } = usePrism();
   const [input, setInput] = React.useState("");
   const [lines, setLines] = React.useState<TerminalLine[]>([
-    { id: "init-1", kind: "accent", text: "Prism UI Optical Shell v2.2 · Type 'help' to list commands." },
+    { id: "init-1", kind: "accent", text: "Prism UI Optical Shell v2.3 · Type 'help' to list commands." },
     { id: "init-2", kind: "out", text: "Ready: 101 registry items · 5 physical materials · MCP stdio online." },
   ]);
 

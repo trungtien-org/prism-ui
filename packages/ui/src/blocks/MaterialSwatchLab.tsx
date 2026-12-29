@@ -25,6 +25,7 @@ interface SwatchStudioConfig {
   badgeTextVi: string;
   specLabel: string;
   specLabelVi: string;
+  exclusive?: boolean;
 }
 
 const SWATCH_STUDIO: Record<PrismTheme, SwatchStudioConfig> = {
@@ -39,8 +40,8 @@ const SWATCH_STUDIO: Record<PrismTheme, SwatchStudioConfig> = {
   acrylic: {
     stageClass: "prism-swatch-stage-acrylic",
     stageMode: "light",
-    badgeText: "FROST 16PX",
-    badgeTextVi: "MICA 16PX",
+    badgeText: "FROST 18PX",
+    badgeTextVi: "MICA 18PX",
     specLabel: "14px Slab · Micro-Noise",
     specLabelVi: "Bo 14px · Hạt sương",
   },
@@ -49,24 +50,27 @@ const SWATCH_STUDIO: Record<PrismTheme, SwatchStudioConfig> = {
     stageMode: "light",
     badgeText: "OPAQUE CLAY",
     badgeTextVi: "GỐM ĐỤC 100%",
-    specLabel: "20px Matte · Clay",
-    specLabelVi: "Bo 20px · Men gốm",
+    specLabel: "20px · Clay",
+    specLabelVi: "Bo 20px · Gốm",
+    exclusive: true,
   },
   anodized: {
     stageClass: "prism-swatch-stage-anodized",
     stageMode: "light",
     badgeText: "CNC METAL",
     badgeTextVi: "NHÔM CNC",
-    specLabel: "8px Bevel · Brushed",
-    specLabelVi: "Bo 8px · Vân phay",
+    specLabel: "8px · CNC",
+    specLabelVi: "Bo 8px · CNC",
+    exclusive: true,
   },
   obsidian: {
     stageClass: "prism-swatch-stage-obsidian",
     stageMode: "dark",
     badgeText: "PIANO 1PX",
     badgeTextVi: "ĐÁ ĐEN 1PX",
-    specLabel: "12px · Silver Rim",
-    specLabelVi: "Bo 12px · Viền bạc",
+    specLabel: "12px · 1px",
+    specLabelVi: "Bo 12px · 1px",
+    exclusive: true,
   },
 };
 
@@ -220,10 +224,15 @@ export function MaterialSwatchLab({
               </div>
 
               {/* Bottom optical spec */}
-              <div className="relative z-10 flex items-center justify-between border-t border-[var(--prism-border)] pt-2.5">
+              <div className="relative z-10 flex items-center justify-between gap-2 border-t border-[var(--prism-border)] pt-2.5">
                 <span className="prism-mono truncate whitespace-nowrap text-[11px] font-medium text-[var(--prism-muted)]">
                   {locale === "vi" ? studio.specLabelVi : studio.specLabel}
                 </span>
+                {studio.exclusive ? (
+                  <span className="prism-mono shrink-0 whitespace-nowrap rounded-[var(--prism-radius-badge)] bg-[var(--prism-accent-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--prism-accent)]">
+                    {locale === "vi" ? "Độc quyền" : "Exclusive"}
+                  </span>
+                ) : null}
               </div>
             </button>
           </PrismProvider>

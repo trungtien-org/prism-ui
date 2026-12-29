@@ -163,7 +163,7 @@ function PrismShowcaseShell({ initialLocale }: { initialLocale: Locale }) {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="prism-display text-sm font-semibold text-[var(--prism-fg)]">
-              Prism UI v2.2 ·{" "}
+              Prism UI v2.3 ·{" "}
               <span className="prism-mono text-xs text-[var(--prism-accent)]">
                 {theme} / {mode}
               </span>

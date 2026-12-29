@@ -13,7 +13,7 @@ import {
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "prism-ui-mcp",
-  version: "2.2.0",
+  version: "2.3.0",
 };
 
 const BASE_ITEM_NAMES = new Set([

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Prism UI Registry, Component Props, Sitemap & llms.txt Generator (v2.2.0)
+ * Prism UI Registry, Component Props, Sitemap & llms.txt Generator (v2.3.0)
  *
  * Scans packages/ui/src/components/*.tsx and packages/ui/src/blocks/*.tsx for @registry
  * JSDoc pragmas, combines them with core base items (prism-styles, prism-provider,
@@ -24,7 +24,7 @@ const WEB_DATA_DIR = path.join(ROOT, "apps", "web", "src", "data");
 
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
-const VERSION = "2.2.0";
+const VERSION = "2.3.0";
 
 const DEFAULT_BASE_URL = (
   process.env.PRISM_REGISTRY_BASE_URL ||

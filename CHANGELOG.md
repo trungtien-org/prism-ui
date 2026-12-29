@@ -2,6 +2,19 @@
 
 All notable changes to **Prism UI** (`@trungtien-org/prism-ui` and `@trungtien-org/prism-ui-cli`) are documented in this file.
 
+## [2.3.0] - 2026-12-29
+
+### Direct Competitor Study & Optical Realism Polish
+- Published direct visual & architectural benchmark study in [`docs/competitor-study.md`](./docs/competitor-study.md) covering `Liquid Glass UI`, `Glassy UI`, `Mo Ui Kit`, `ABM UI`, `Ti UI Library`, and `Gallium UI` (100% clean-room analysis, zero copied code/assets).
+- **Liquid Glass Optical Meniscus:** Refined curved-edge specular rim (`1px` crisp multi-stop dispersion meniscus), added soft opposing Total Internal Reflection (TIR) inner rim bounce, curved-dome catchlight, and glossy pill meniscus highlights on `.prism-btn-primary` / `.prism-btn-glass` while maintaining 10/10 WCAG 2.1 AA (`>= 4.5:1`) and 60fps pure-CSS performance.
+- **Acrylic Frost Purity (Ti UI–inspired):** Upgraded PMMA backdrop optics to `blur(18px) saturate(148%)` with silkier luminance scattering and cleaner pastel-light atmospheric framing.
+- **Anodized CNC Liquid-Metal Luster (Gallium-inspired):** Upgraded machined aluminum surfaces with finer horizontal CNC micro-grooves, triple-band anisotropic specular reflection tracking `--prism-light-x` / `--prism-light-angle`, and milled metallic button bevels (zero WebGL overhead).
+
+### Hero & Material Lab Interactive UX + Flagship Documentation
+- Upgraded Hero stage with an optical refraction reference grid & sweeping caustic ribbon behind `OpticalCard`, an instant 1-click **5-Material Stage Switcher** inside the Hero, and a 4-metric value-prop proof strip (`101+ Free shadcn items`, `3 Exclusive materials`, `10/10 WCAG 2.1 AA`, `60fps · 0 WebGL`).
+- Highlighted the 3 exclusive materials (`Ceramic`, `Anodized`, `Obsidian`) in `MaterialSwatchLab` with `Exclusive` / `Độc quyền` markers.
+- Rewrote root [`README.md`](./README.md) and package READMEs (`packages/ui/README.md`, `packages/cli/README.md`) to open-source flagship standard with fresh `v2.3.0` Playwright-verified screenshots, full 101-item linked catalog, honest competitive comparison, AI-Native CLI/MCP/Skills guide, benchmarks, and the `trungtien-org` Sister Libraries directory.
+
 ## [2.2.0] - 2026-12-29
 
 ### Distribution, Registry & Standalone CLI
