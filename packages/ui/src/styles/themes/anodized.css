@@ -47,12 +47,12 @@
   --prism-surface-subtle: #d3dae4;
   --prism-surface-inset: #c3cbd6;
   --prism-surface-solid: #dfe5ed;
-  /* Horizontal brushed CNC grain + dual-band Gallium anisotropic luster */
+  /* Horizontal brushed CNC grain + triple-band Gallium-inspired anisotropic luster */
   --prism-surface-texture:
     repeating-linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.34) 0px,
-      rgba(255, 255, 255, 0.34) 1px,
+      rgba(255, 255, 255, 0.36) 0px,
+      rgba(255, 255, 255, 0.36) 1px,
       transparent 1px,
       transparent 3px,
       rgba(15, 23, 42, 0.065) 3px,
@@ -60,12 +60,13 @@
     ),
     linear-gradient(
       var(--prism-light-angle, 118deg),
-      rgba(255, 255, 255, 0.06) 0%,
-      rgba(255, 255, 255, 0.62) calc(var(--prism-light-x, 50%) - 14%),
-      rgba(255, 255, 255, 0.90) var(--prism-light-x, 50%),
-      rgba(148, 163, 184, 0.24) calc(var(--prism-light-x, 50%) + 14%),
-      rgba(255, 255, 255, 0.42) calc(var(--prism-light-x, 50%) + 32%),
-      rgba(255, 255, 255, 0.18) 100%
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(148, 163, 184, 0.18) calc(var(--prism-light-x, 50%) - 24%),
+      rgba(255, 255, 255, 0.72) calc(var(--prism-light-x, 50%) - 10%),
+      rgba(255, 255, 255, 0.96) var(--prism-light-x, 50%),
+      rgba(100, 116, 139, 0.24) calc(var(--prism-light-x, 50%) + 12%),
+      rgba(255, 255, 255, 0.56) calc(var(--prism-light-x, 50%) + 26%),
+      rgba(255, 255, 255, 0.16) 100%
     );
 
   --prism-fg: #0d131c;
@@ -131,25 +132,26 @@
   --prism-surface-subtle: #1f242d;
   --prism-surface-inset: #13171d;
   --prism-surface-solid: #272d37;
-  /* Horizontal CNC brushed titanium grain + dual liquid-metal specular bands */
+  /* Horizontal CNC brushed titanium grain + triple-band liquid-metal specular luster */
   --prism-surface-texture:
     repeating-linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.085) 0px,
-      rgba(255, 255, 255, 0.085) 1px,
+      rgba(255, 255, 255, 0.09) 0px,
+      rgba(255, 255, 255, 0.09) 1px,
       transparent 1px,
       transparent 3px,
-      rgba(0, 0, 0, 0.18) 3px,
-      rgba(0, 0, 0, 0.18) 4px
+      rgba(0, 0, 0, 0.19) 3px,
+      rgba(0, 0, 0, 0.19) 4px
     ),
     linear-gradient(
       var(--prism-light-angle, 118deg),
-      rgba(255, 255, 255, 0.02) 0%,
-      rgba(226, 236, 248, 0.16) calc(var(--prism-light-x, 50%) - 14%),
-      rgba(241, 248, 255, 0.28) var(--prism-light-x, 50%),
-      rgba(15, 23, 42, 0.22) calc(var(--prism-light-x, 50%) + 16%),
-      rgba(203, 213, 225, 0.12) calc(var(--prism-light-x, 50%) + 34%),
-      rgba(255, 255, 255, 0.05) 100%
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(15, 23, 42, 0.26) calc(var(--prism-light-x, 50%) - 24%),
+      rgba(226, 236, 248, 0.20) calc(var(--prism-light-x, 50%) - 10%),
+      rgba(248, 250, 255, 0.34) var(--prism-light-x, 50%),
+      rgba(15, 23, 42, 0.28) calc(var(--prism-light-x, 50%) + 13%),
+      rgba(203, 213, 225, 0.16) calc(var(--prism-light-x, 50%) + 28%),
+      rgba(255, 255, 255, 0.06) 100%
     );
 
   --prism-fg: #f3f6fa;
@@ -224,19 +226,30 @@
   );
 }
 
-/* Machined CNC button bevel + liquid metal luster */
+/* Machined CNC button bevel + liquid metal meniscus luster */
 [data-prism-theme="anodized"] .prism-btn {
   border-top-color: var(--prism-specular);
   border-bottom-color: var(--prism-inner-shadow);
   letter-spacing: 0.015em;
 }
 
+[data-prism-theme="anodized"] .prism-btn-glass {
+  box-shadow:
+    var(--prism-shadow-sm),
+    inset 0 1px 0 var(--prism-specular),
+    inset 0 -2px 2px var(--prism-inner-shadow);
+}
+
 [data-prism-theme="anodized"] .prism-btn-primary {
   background-image: linear-gradient(
     125deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    transparent 38%,
-    rgba(255, 255, 255, 0.16) 54%,
-    rgba(0, 0, 0, 0.14) 100%
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(255, 255, 255, 0.06) 32%,
+    rgba(255, 255, 255, 0.22) 52%,
+    rgba(0, 0, 0, 0.18) 100%
   );
+  box-shadow:
+    0 8px 22px -6px var(--prism-accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.34);
 }

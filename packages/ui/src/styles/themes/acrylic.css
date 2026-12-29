@@ -29,21 +29,22 @@
 
 [data-prism-theme="acrylic"][data-prism-mode="light"],
 [data-prism-theme="acrylic"]:not([data-prism-mode="dark"]) {
-  --prism-bg: #e7edf5;
+  --prism-bg: #ebf0f8;
   --prism-bg-ambient:
-    linear-gradient(90deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
-    radial-gradient(640px circle at 22% 14%, rgba(255, 255, 255, 0.94), transparent 56%),
-    radial-gradient(600px circle at 82% 80%, rgba(148, 163, 184, 0.24), transparent 54%),
-    linear-gradient(180deg, #f1f5fa 0%, #dce4f0 100%);
-  --prism-surface: rgba(248, 250, 254, 0.76);
-  --prism-surface-elevated: rgba(252, 253, 255, 0.88);
-  --prism-surface-subtle: rgba(242, 246, 252, 0.68);
+    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    radial-gradient(680px circle at 18% 12%, rgba(255, 255, 255, 0.96), transparent 56%),
+    radial-gradient(620px circle at 84% 18%, rgba(224, 231, 255, 0.52), transparent 54%),
+    radial-gradient(600px circle at 78% 84%, rgba(186, 230, 253, 0.34), transparent 54%),
+    linear-gradient(180deg, #f5f8fd 0%, #e1e9f5 100%);
+  --prism-surface: rgba(250, 252, 255, 0.78);
+  --prism-surface-elevated: rgba(253, 254, 255, 0.90);
+  --prism-surface-subtle: rgba(244, 248, 254, 0.70);
   --prism-surface-inset: rgba(15, 23, 42, 0.055);
-  --prism-surface-solid: #f4f7fb;
+  --prism-surface-solid: #f6f9fe;
   --prism-surface-texture:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.14'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(226, 232, 240, 0.20) 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.11'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(235, 241, 250, 0.22) 100%);
 
   --prism-fg: #101828;
   --prism-fg-secondary: #2e3a4e;
@@ -63,11 +64,11 @@
   --prism-accent-glow: rgba(67, 56, 202, 0.24);
   --prism-ring: #4338ca;
 
-  --prism-blur: 16px;
-  --prism-saturate: 128%;
-  --prism-brightness: 1.03;
-  --prism-surface-backdrop: blur(16px) saturate(128%) brightness(1.03);
-  --prism-noise-opacity: 0.36;
+  --prism-blur: 18px;
+  --prism-saturate: 148%;
+  --prism-brightness: 1.04;
+  --prism-surface-backdrop: blur(18px) saturate(148%) brightness(1.04);
+  --prism-noise-opacity: 0.30;
   --prism-brush-opacity: 0;
   --prism-chromatic-opacity: 0;
   --prism-rim-opacity: 0.76;
@@ -134,11 +135,11 @@
   --prism-info: #7dd3fc;
   --prism-info-soft: rgba(125, 211, 252, 0.18);
 
-  --prism-blur: 16px;
-  --prism-saturate: 132%;
-  --prism-brightness: 1.05;
-  --prism-surface-backdrop: blur(16px) saturate(132%) brightness(1.05);
-  --prism-noise-opacity: 0.42;
+  --prism-blur: 18px;
+  --prism-saturate: 145%;
+  --prism-brightness: 1.06;
+  --prism-surface-backdrop: blur(18px) saturate(145%) brightness(1.06);
+  --prism-noise-opacity: 0.36;
   --prism-brush-opacity: 0;
   --prism-chromatic-opacity: 0;
   --prism-rim-opacity: 0.80;
@@ -163,7 +164,7 @@
 /* Architectural grid scale for Acrylic canvas */
 [data-prism-theme="acrylic"].prism-canvas,
 [data-prism-theme="acrylic"] .prism-canvas {
-  background-size: 40px 40px, 40px 40px, auto, auto, auto;
+  background-size: 40px 40px, 40px 40px, auto, auto, auto, auto;
 }
 
 /* Uniform laser-cut perimeter edge (no rainbow specular cone) */

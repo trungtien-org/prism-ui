@@ -19,6 +19,7 @@ import {
   LiquidProgressBar,
   MaterialSwatchLab,
   OpticalCard,
+  PRISM_THEMES,
   RefractionLens,
   ShieldIcon,
   SlidersIcon,
@@ -70,8 +71,8 @@ const MATERIAL_STAGE_META: Record<
   acrylic: {
     eyebrowEn: "FROSTED PMMA DIFFUSION",
     eyebrowVi: "TẤM MICA MỜ TÁN XẠ",
-    metricEn: "NOISE 16PX",
-    metricVi: "HẠT SƯƠNG",
+    metricEn: "FROST 18PX",
+    metricVi: "MICA 18PX",
     barLabelEn: "Luminance Scatter",
     barLabelVi: "Độ khuếch tán sáng",
     toggleLabelEn: "Laser-Cut Edge",
@@ -111,7 +112,7 @@ const MATERIAL_STAGE_META: Record<
 
 export function HomePage({ locale, onNavigate }: HomePageProps) {
   const t = COPY[locale];
-  const { theme, mode, lightVector } = usePrism();
+  const { theme, setTheme, mode, lightVector, playSound } = usePrism();
   const [copied, setCopied] = React.useState(false);
   const [orbIdx, setOrbIdx] = React.useState(0);
   const [dockActive, setDockActive] = React.useState("optics");
@@ -253,27 +254,98 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
               {t.hero.installNote}
             </p>
           </div>
+
+          {/* Instant Value-Prop Proof Strip (Free 101+ shadcn + 3 Exclusive Materials) */}
+          <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4">
+            {[
+              {
+                value: "101+",
+                label: locale === "vi" ? "Mục shadcn miễn phí" : "Free shadcn items",
+              },
+              {
+                value: "3",
+                label: locale === "vi" ? "Vật liệu độc quyền" : "Exclusive materials",
+              },
+              {
+                value: "10/10",
+                label: locale === "vi" ? "Chuẩn WCAG 2.1 AA" : "WCAG 2.1 AA pairs",
+              },
+              {
+                value: "60fps",
+                label: locale === "vi" ? "0 WebGL · Thuần CSS" : "0 WebGL · Pure CSS",
+              },
+            ].map((stat) => (
+              <div
+                key={stat.value}
+                className="prism-surface flex flex-col gap-0.5 rounded-[var(--prism-radius-md)] px-3 py-2.5"
+              >
+                <span className="prism-mono text-base font-bold text-[var(--prism-accent)]">
+                  {stat.value}
+                </span>
+                <span className="text-xs leading-snug text-[var(--prism-fg-secondary)]">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Interactive Optical Hero Stage — Material-Distinct Framing & Overflow-Safe */}
-        <div className="relative flex min-w-0 flex-col gap-4 overflow-hidden rounded-[var(--prism-radius-xl)] p-1.5 sm:p-3 lg:col-span-5">
+        <div className="relative flex min-w-0 flex-col gap-3.5 overflow-hidden rounded-[var(--prism-radius-xl)] p-2 sm:p-3.5 lg:col-span-5">
           {theme === "liquid-glass" ? (
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 -z-0 overflow-hidden rounded-[var(--prism-radius-xl)]"
             >
+              {/* Subtle optical refraction reference grid + sweeping caustic ribbon behind glass */}
+              <svg
+                viewBox="0 0 480 420"
+                className="absolute inset-0 h-full w-full opacity-90"
+                preserveAspectRatio="xMidYMid slice"
+              >
+                <defs>
+                  <linearGradient id="prismHeroRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.88" />
+                    <stop offset="48%" stopColor="#818cf8" stopOpacity="0.82" />
+                    <stop offset="100%" stopColor="#f472b6" stopOpacity="0.86" />
+                  </linearGradient>
+                  <pattern
+                    id="prismHeroGrid"
+                    width="28"
+                    height="28"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <path
+                      d="M 28 0 L 0 0 0 28"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeOpacity="0.14"
+                      strokeWidth="1"
+                    />
+                  </pattern>
+                </defs>
+                <rect width="480" height="420" fill="url(#prismHeroGrid)" />
+                <path
+                  d="M -30 330 C 90 260, 140 80, 270 110 C 370 135, 390 290, 510 210"
+                  fill="none"
+                  stroke="url(#prismHeroRibbon)"
+                  strokeWidth="52"
+                  strokeLinecap="round"
+                />
+              </svg>
               <span className="prism-animate-caustic absolute top-0 left-0 h-44 w-44 rounded-full bg-cyan-400/50 blur-3xl" />
-              <span className="prism-animate-caustic absolute top-1/3 right-0 h-44 w-44 rounded-full bg-fuchsia-500/40 blur-3xl" />
+              <span className="prism-animate-caustic absolute top-1/3 right-0 h-44 w-44 rounded-full bg-fuchsia-500/42 blur-3xl" />
               <span className="absolute bottom-0 left-1/4 h-40 w-48 rounded-full bg-indigo-500/45 blur-3xl" />
             </div>
           ) : null}
           {theme === "acrylic" ? (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-0 overflow-hidden rounded-[var(--prism-radius-xl)] opacity-60"
+              className="pointer-events-none absolute inset-0 -z-0 overflow-hidden rounded-[var(--prism-radius-xl)] opacity-75"
             >
-              <span className="absolute top-6 right-8 h-24 w-24 rounded-lg bg-indigo-400/40" />
-              <span className="absolute bottom-8 left-8 h-20 w-36 rounded-lg bg-sky-400/35" />
+              <span className="absolute top-4 right-6 h-28 w-28 rounded-xl bg-indigo-400/45" />
+              <span className="absolute bottom-6 left-6 h-24 w-40 rounded-xl bg-sky-400/40" />
+              <span className="absolute top-1/2 left-1/3 h-20 w-20 rounded-full bg-violet-400/35" />
             </div>
           ) : null}
 
@@ -281,7 +353,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
             tilt
             chromatic={theme === "liquid-glass"}
             elevation="lg"
-            className="relative z-10 flex flex-col gap-6"
+            className="relative z-10 flex flex-col gap-5"
           >
             <div className="flex items-center justify-between gap-3">
               <div>
@@ -348,6 +420,36 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
                   { id: "templates", label: t.nav.templates, icon: <HomeIcon size={18} /> },
                 ]}
               />
+            </div>
+
+            {/* Instant 1-Click 5-Material Stage Switcher */}
+            <div
+              role="group"
+              aria-label={locale === "vi" ? "Chuyển nhanh 5 chất liệu" : "Quick switch 5 materials"}
+              className="flex flex-wrap items-center justify-center gap-1.5 border-t border-[var(--prism-border)] pt-3.5"
+            >
+              {PRISM_THEMES.map((mat) => {
+                const isSelected = mat.id === theme;
+                return (
+                  <button
+                    key={mat.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      playSound(mat.id === "ceramic" ? "ceramic" : "glass");
+                      setTheme(mat.id);
+                    }}
+                    className={`prism-btn prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium transition-colors ${
+                      isSelected
+                        ? "bg-[var(--prism-accent)] text-[var(--prism-accent-fg)]"
+                        : "bg-[var(--prism-surface-subtle)] text-[var(--prism-fg-secondary)] hover:text-[var(--prism-fg)]"
+                    }`}
+                  >
+                    <span className="prism-mono text-[11px] opacity-80">{mat.index}</span>
+                    <span>{locale === "vi" ? mat.nameVi : mat.name}</span>
+                  </button>
+                );
+              })}
             </div>
           </OpticalCard>
         </div>

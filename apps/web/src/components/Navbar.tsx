@@ -69,7 +69,7 @@ export function Navbar({
               Prism UI
             </span>
             <span className="prism-mono text-[11px] text-[var(--prism-muted)]">
-              v2.2 · shadcn
+              v2.3 · shadcn
             </span>
           </span>
         </a>
@@ -184,7 +184,7 @@ export function Navbar({
             <Sheet
               open={mobileOpen}
               onOpenChange={setMobileOpen}
-              title="Prism UI v2.2"
+              title="Prism UI v2.3"
               description={locale === "vi" ? "Điều hướng & 5 Chất liệu" : "Navigation & 5 Materials"}
               trigger={
                 <IconButton size="sm" variant="glass" aria-label={locale === "vi" ? "Mở menu" : "Open menu"}>

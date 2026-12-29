@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "@trungtien-org/prism-ui",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "homepage": "https://trungtien-org.github.io/prism-ui",
   "items": [
     {

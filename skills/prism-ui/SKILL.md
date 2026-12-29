@@ -3,7 +3,7 @@ name: prism-ui
 description: Optical Glass, Pointer-Reactive Lighting & Tactile Architectural Materials UI library for React 19 & Tailwind CSS v4.
 ---
 
-# Prism UI (v2.2.0) — Master AI Agent Skill
+# Prism UI (v2.3.0) — Master AI Agent Skill
 
 Build modern React 19 + Tailwind CSS v4 applications using **Prism UI**'s 5 optical & architectural materials (`liquid-glass`, `acrylic`, `ceramic`, `anodized`, `obsidian`) in Light & Dark modes.
 

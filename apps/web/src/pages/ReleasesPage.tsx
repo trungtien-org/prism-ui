@@ -17,9 +17,30 @@ interface ReleaseEntry {
 
 const RELEASES: readonly ReleaseEntry[] = [
   {
-    version: "2.2.0",
+    version: "2.3.0",
     date: "2026-12-29",
     tag: "Latest",
+    titleEn: "Competitor Optical Study, Liquid Glass / Acrylic / Anodized Polish & Flagship Docs",
+    titleVi: "Soi đối thủ trực tiếp, Tinh chỉnh quang học Kính Lỏng / Mica / Nhôm CNC & Đại tu README",
+    highlightsEn: [
+      "Published clean-room competitor benchmark study (docs/competitor-study.md) inspecting Liquid Glass UI, Glassy UI, Mo Ui Kit, ABM UI, Ti UI Library, and Gallium UI.",
+      "Refined Liquid Glass optical meniscus (1px crisp prismatic rim, curved-dome catchlight, opposing TIR edge bounce) and added a refractive grid + caustic ribbon stage behind Hero OpticalCard.",
+      "Upgraded Acrylic frost clarity (blur 18px, saturate 148%, cleaner luminance scatter) and Anodized CNC liquid-metal triple-band anisotropic luster — 100% pure CSS 60fps with 10/10 WCAG 2.1 AA contrast.",
+      "Added instant 1-click 5-Material switcher & proof strip in the Hero plus Exclusive badges on Ceramic, Anodized, and Obsidian in MaterialSwatchLab.",
+      "Rewrote root & package READMEs with v2.3.0 verified screenshots, full 101-item linked docs index, AI-Native CLI/MCP/Skills guide, and trungtien-org sister libraries directory.",
+    ],
+    highlightsVi: [
+      "Xuất bản báo cáo nghiên cứu đối thủ trực tiếp (docs/competitor-study.md) khảo sát Liquid Glass UI, Glassy UI, Mo Ui Kit, ABM UI, Ti UI Library và Gallium UI.",
+      "Tinh chỉnh viền quang học Liquid Glass (meniscus tán sắc 1px sắc nét, điểm bắt sáng mái vòm, phản xạ nội toàn phần cạnh đối diện) và bổ sung lưới + dải màu khúc xạ phía sau OpticalCard ở Hero.",
+      "Nâng cấp độ trong khuếch tán của Acrylic (blur 18px, saturate 148%) và ánh kim lỏng 3 dải dị hướng CNC của Anodized — thuần CSS 60fps, giữ trọn 10/10 WCAG 2.1 AA.",
+      "Bổ sung thanh chuyển nhanh 5 chất liệu 1-nhấn & dải thông số nổi bật ngay trên Hero cùng nhãn Độc quyền trên Ceramic, Anodized, Obsidian trong MaterialSwatchLab.",
+      "Viết lại toàn diện README gốc & README từng gói với ảnh chụp v2.3.0 thật, danh mục đầy đủ 101 mục có link /docs/:slug, hướng dẫn CLI/MCP/Skills và bảng hệ sinh thái trungtien-org.",
+    ],
+  },
+  {
+    version: "2.2.0",
+    date: "2026-12-29",
+    tag: "Registry",
     titleEn: "Production shadcn Registry, Scoped Packages, Router, /docs/:slug & WCAG AA Overhaul",
     titleVi: "Chuẩn hóa shadcn Registry, Scope @trungtien-org/*, Router SPA, /docs/:slug & Kiểm toán WCAG AA",
     highlightsEn: [
@@ -93,7 +114,7 @@ export function ReleasesPage({ locale }: ReleasesPageProps) {
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 pt-8 pb-20">
       <div className="flex flex-col gap-2">
         <Badge variant="accent" dot className="w-fit">
-          CHANGELOG · v2.2.0
+          CHANGELOG · v2.3.0
         </Badge>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.releases.title}
@@ -112,7 +133,7 @@ export function ReleasesPage({ locale }: ReleasesPageProps) {
                 <span className="prism-mono text-base font-bold text-[var(--prism-fg)]">
                   v{rel.version}
                 </span>
-                <Badge variant={rel.version === "2.2.0" ? "accent" : "glass"}>
+                <Badge variant={rel.version === "2.3.0" ? "accent" : "glass"}>
                   {rel.tag}
                 </Badge>
               </div>
