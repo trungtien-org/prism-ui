@@ -19,6 +19,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       ref={ref}
       className={cn(
         elevated ? "prism-surface-elevated" : "prism-surface",
+        "prism-card",
         specular && "prism-specular-card",
         "rounded-[var(--prism-radius-lg)] p-6",
         className,

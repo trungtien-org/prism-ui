@@ -13,14 +13,14 @@ import { usePrism } from "../provider/PrismProvider";
 import type { PrismSoundCue } from "../lib/types";
 
 export const buttonVariants = cva(
-  "prism-interactive prism-focus-ring inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium select-none cursor-pointer disabled:pointer-events-none disabled:opacity-45",
+  "prism-btn prism-interactive prism-focus-ring inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium select-none cursor-pointer disabled:pointer-events-none disabled:opacity-45",
   {
     variants: {
       variant: {
         primary:
-          "bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] border border-transparent shadow-[0_6px_20px_-4px_var(--prism-accent-glow),inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-[var(--prism-accent-hover)]",
+          "prism-btn-primary bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] border border-transparent shadow-[0_6px_20px_-4px_var(--prism-accent-glow),inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-[var(--prism-accent-hover)]",
         glass:
-          "prism-surface text-[var(--prism-fg)] hover:bg-[var(--prism-surface-elevated)]",
+          "prism-btn-glass prism-surface text-[var(--prism-fg)] hover:bg-[var(--prism-surface-elevated)]",
         soft:
           "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)] border border-[var(--prism-border)] hover:border-[var(--prism-border-strong)]",
         outline:
@@ -31,11 +31,11 @@ export const buttonVariants = cva(
           "bg-[var(--prism-danger)] text-white border border-transparent shadow-[0_6px_18px_-4px_rgba(220,38,38,0.4)] hover:opacity-92",
       },
       size: {
-        xs: "h-7 px-2.5 text-xs rounded-[var(--prism-radius-xs)]",
-        sm: "h-8.5 px-3.5 text-xs rounded-[var(--prism-radius-sm)]",
-        md: "h-10 px-4.5 text-sm rounded-[var(--prism-radius-sm)]",
-        lg: "h-11.5 px-6 text-sm rounded-[var(--prism-radius-md)]",
-        icon: "h-9.5 w-9.5 rounded-[var(--prism-radius-sm)]",
+        xs: "h-7 px-2.5 text-xs rounded-[var(--prism-radius-btn)]",
+        sm: "h-8.5 px-3.5 text-xs rounded-[var(--prism-radius-btn)]",
+        md: "h-10 px-4.5 text-sm rounded-[var(--prism-radius-btn)]",
+        lg: "h-11.5 px-6 text-sm rounded-[var(--prism-radius-btn)]",
+        icon: "h-9.5 w-9.5 rounded-[var(--prism-radius-btn)]",
       },
     },
     defaultVariants: {

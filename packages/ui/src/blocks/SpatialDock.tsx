@@ -40,7 +40,7 @@ export function SpatialDock({
       aria-label="Spatial dock"
       onMouseLeave={() => setHoveredIdx(null)}
       className={cn(
-        "prism-surface-elevated prism-specular-card inline-flex max-w-full items-end gap-2 rounded-[26px] px-3 py-2.5",
+        "prism-surface-elevated prism-specular-card inline-flex max-w-full items-end gap-2 rounded-[var(--prism-radius-xl)] px-3 py-2.5",
         className,
       )}
     >
@@ -88,7 +88,7 @@ export function SpatialDock({
                 transform: `translateY(${lift}px) scale(${scale})`,
               }}
               className={cn(
-                "prism-focus-ring relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-[15px] border transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[var(--prism-ease-spring)]",
+                "prism-focus-ring relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--prism-radius-md)] border transition-[transform,background-color,border-color,box-shadow] duration-200 ease-[var(--prism-ease-spring)]",
                 isActive
                   ? "bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] border-transparent shadow-[0_8px_20px_-4px_var(--prism-accent-glow)]"
                   : "bg-[var(--prism-surface-subtle)] text-[var(--prism-fg)] border-[var(--prism-border)] hover:border-[var(--prism-border-strong)]",

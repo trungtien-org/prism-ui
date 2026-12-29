@@ -68,7 +68,7 @@ export function ControlCenter({ className }: ControlCenterProps) {
   return (
     <div
       className={cn(
-        "prism-surface-elevated prism-specular-card flex flex-col gap-4 rounded-[28px] p-5",
+        "prism-surface-elevated prism-specular-card flex flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5",
         className,
       )}
     >

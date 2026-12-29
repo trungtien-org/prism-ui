@@ -36,11 +36,13 @@ export interface PrismLightVector {
 
 export interface PrismMaterialMeta {
   id: PrismTheme;
+  index: string;
   name: string;
   nameVi: string;
   tagline: string;
   taglineVi: string;
   optics: string;
+  nativeMode: PrismMode;
   accentLight: string;
   accentDark: string;
 }
@@ -48,53 +50,63 @@ export interface PrismMaterialMeta {
 export const PRISM_THEMES: readonly PrismMaterialMeta[] = [
   {
     id: "liquid-glass",
+    index: "01",
     name: "Liquid Glass",
     nameVi: "Kính Lỏng",
-    tagline: "visionOS optical crystal with chromatic specular rims",
-    taglineVi: "Kính lỏng quang học khúc xạ kiểu visionOS với viền sáng sắc",
-    optics: "IOR 1.48 · Blur 24px · Chromatic Rim",
+    tagline: "Refractive crystal glass over vivid caustics with prismatic specular rim",
+    taglineVi: "Kính lỏng trong suốt khúc xạ trên nền caustic kèm viền tán sắc cầu vồng",
+    optics: "Alpha 0.26 · Blur 28px · Prismatic",
+    nativeMode: "dark",
     accentLight: "#1d4ed8",
     accentDark: "#38bdf8",
   },
   {
     id: "acrylic",
+    index: "02",
     name: "Acrylic",
     nameVi: "Mica Mờ",
-    tagline: "Architectural frosted mica with fine micro-noise diffusion",
-    taglineVi: "Mica mờ kiến trúc kèm hạt micro-noise mịn và tán sáng dịu",
-    optics: "Diffusion 28px · Micro-Grain · Edge Light",
-    accentLight: "#4338ca",
+    tagline: "Milky frosted PMMA slab with micro-noise diffusion & laser-cut edges",
+    taglineVi: "Tấm mica mờ sữa phủ hạt micro-noise với cạnh cắt laser sáng mịn 4 chiều",
+    optics: "Frosted 16px · Micro-Noise · 14px",
+    nativeMode: "light",
+    accentLight: "#4f46e5",
     accentDark: "#818cf8",
   },
   {
     id: "ceramic",
+    index: "03",
     name: "Ceramic",
     nameVi: "Gốm Men Lì",
-    tagline: "Japanese matte glazed porcelain with sculpted warm depth",
-    taglineVi: "Gốm men lì Nhật Bản ấm tay với độ nổi mềm đa tầng tinh tế",
-    optics: "Matte Glaze · Multi-Tier Elevation · Warm Stone",
-    accentLight: "#b84a27",
-    accentDark: "#e58359",
+    tagline: "100% opaque Japanese matte porcelain with warm sculpted clay depth",
+    taglineVi: "Gốm sứ men lì đục đặc 100%, đổ bóng điêu khắc ấm & men đất nung",
+    optics: "100% Opaque · Matte Clay · 20px",
+    nativeMode: "light",
+    accentLight: "#c85a32",
+    accentDark: "#e0764e",
   },
   {
     id: "anodized",
+    index: "04",
     name: "Anodized",
-    nameVi: "Nhôm Anốt",
-    tagline: "CNC brushed aluminum with pointer-reactive anisotropic sheen",
-    taglineVi: "Nhôm anốt xước mịn CNC với ánh phản xạ dị hướng theo chuột",
-    optics: "Brushed Grain · Anisotropic Conic Sheen",
-    accentLight: "#0f766e",
-    accentDark: "#2dd4bf",
+    nameVi: "Nhôm CNC",
+    tagline: "Machined brushed aluminum with horizontal grain & anisotropic sheen",
+    taglineVi: "Nhôm phay xước CNC góc vát 6px, vân phay ngang & ánh kim dị hướng",
+    optics: "Brushed Metal · CNC 6px · Sheen",
+    nativeMode: "dark",
+    accentLight: "#0891b2",
+    accentDark: "#22d3ee",
   },
   {
     id: "obsidian",
+    index: "05",
     name: "Obsidian",
     nameVi: "Đá Đen Bóng",
-    tagline: "Smoked volcanic glass with razor hairline specular edges",
-    taglineVi: "Kính khói đá đen tối giản siêu sang với viền hairline mảnh",
-    optics: "Sub-Surface Slate · Hairline Rim · High Contrast",
-    accentLight: "#6d28d9",
-    accentDark: "#a78bfa",
+    tagline: "Volcanic piano black with razor 1px white-silver spotlight hairline",
+    taglineVi: "Đá đen piano sâu thẳm với đường viền hairline 1px quét đèn spotlight",
+    optics: "Piano #050507 · 1px Hairline · 12px",
+    nativeMode: "dark",
+    accentLight: "#14141c",
+    accentDark: "#e6e6f2",
   },
 ] as const;
 

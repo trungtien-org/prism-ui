@@ -115,7 +115,7 @@ export function ShowcaseCatalog({
       </div>
 
       {/* Sticky Filter Bar */}
-      <div className="prism-surface-elevated flex flex-col gap-3 rounded-[22px] p-4">
+      <div className="prism-surface-elevated flex flex-col gap-3 rounded-[var(--prism-radius-xl)] p-4">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-1.5">
             {groupTabs.map((tab) => {
@@ -130,7 +130,7 @@ export function ShowcaseCatalog({
                     setCategory("all");
                   }}
                   className={cn(
-                    "prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all",
+                    "prism-btn prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--prism-radius-btn)] px-3 py-1.5 text-xs font-semibold transition-all",
                     active
                       ? "bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] shadow-[0_4px_14px_-2px_var(--prism-accent-glow)]"
                       : "prism-inset text-[var(--prism-fg-secondary)] hover:text-[var(--prism-fg)]",
@@ -202,7 +202,7 @@ export function ShowcaseCatalog({
 
       {/* Live Demo Grid */}
       {filtered.length === 0 ? (
-        <div className="prism-surface flex flex-col items-center justify-center gap-2 rounded-[24px] py-16 text-center">
+        <div className="prism-surface flex flex-col items-center justify-center gap-2 rounded-[var(--prism-radius-xl)] py-16 text-center">
           <SparklesIcon size={22} className="text-[var(--prism-accent)]" />
           <p className="text-sm font-semibold text-[var(--prism-fg)]">
             {locale === "vi"

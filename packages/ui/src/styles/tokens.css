@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Prism UI — Core Design Tokens & Optical Primitives
-   Optical Glass, Pointer-Reactive Lighting & Tactile Architectural Materials
+   Prism UI — Core Design Tokens & Physical Material Primitives (v2.1)
+   Five Distinct Physical Substances:
+   Liquid Glass · Frosted Acrylic · Japanese Ceramic · CNC Anodized · Obsidian
    ========================================================================== */
 
 :root,
@@ -17,12 +18,14 @@
   --prism-light-intensity: 0.78;
   --prism-refraction-scale: 12;
 
-  /* Radii & Motion Physics */
+  /* Geometry — Overridden per physical material */
   --prism-radius-xs: 8px;
   --prism-radius-sm: 12px;
   --prism-radius-md: 18px;
   --prism-radius-lg: 24px;
-  --prism-radius-xl: 32px;
+  --prism-radius-xl: 28px;
+  --prism-radius-btn: 14px;
+  --prism-radius-badge: 9999px;
   --prism-radius-full: 9999px;
 
   --prism-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -32,32 +35,34 @@
   --prism-duration-slow: 420ms;
 
   /* Semantic Defaults (overridden by active material theme) */
-  --prism-bg: #eaf1fb;
-  --prism-bg-ambient: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.24), transparent 46%),
-    radial-gradient(circle at 84% 18%, rgba(99, 102, 241, 0.18), transparent 44%),
-    radial-gradient(circle at 52% 92%, rgba(236, 72, 153, 0.12), transparent 48%);
-  --prism-surface: rgba(255, 255, 255, 0.74);
-  --prism-surface-elevated: rgba(255, 255, 255, 0.86);
-  --prism-surface-subtle: rgba(255, 255, 255, 0.52);
-  --prism-surface-inset: rgba(15, 23, 42, 0.055);
-  --prism-surface-solid: #ffffff;
+  --prism-bg: #dcebfa;
+  --prism-bg-ambient:
+    radial-gradient(640px circle at 14% 10%, rgba(14, 165, 233, 0.34), transparent 52%),
+    radial-gradient(620px circle at 86% 16%, rgba(99, 102, 241, 0.30), transparent 50%),
+    radial-gradient(560px circle at 52% 92%, rgba(236, 72, 153, 0.22), transparent 52%);
+  --prism-surface: rgba(255, 255, 255, 0.48);
+  --prism-surface-elevated: rgba(255, 255, 255, 0.66);
+  --prism-surface-subtle: rgba(255, 255, 255, 0.32);
+  --prism-surface-inset: rgba(15, 23, 42, 0.06);
+  --prism-surface-solid: #f8fbff;
+  --prism-surface-texture: none;
 
   --prism-fg: #0b1221;
-  --prism-fg-secondary: #334155;
-  --prism-muted: #526075;
+  --prism-fg-secondary: #28364f;
+  --prism-muted: #4b5d7a;
 
-  --prism-border: rgba(15, 23, 42, 0.12);
-  --prism-border-strong: rgba(15, 23, 42, 0.22);
-  --prism-specular: rgba(255, 255, 255, 0.88);
-  --prism-specular-soft: rgba(255, 255, 255, 0.42);
-  --prism-specular-tint: rgba(125, 211, 252, 0.32);
-  --prism-inner-shadow: rgba(15, 23, 42, 0.08);
+  --prism-border: rgba(15, 23, 42, 0.14);
+  --prism-border-strong: rgba(15, 23, 42, 0.26);
+  --prism-specular: rgba(255, 255, 255, 0.92);
+  --prism-specular-soft: rgba(255, 255, 255, 0.46);
+  --prism-specular-tint: rgba(125, 211, 252, 0.34);
+  --prism-inner-shadow: rgba(15, 23, 42, 0.09);
 
   --prism-accent: #2563eb;
   --prism-accent-hover: #1d4ed8;
   --prism-accent-fg: #ffffff;
   --prism-accent-soft: rgba(37, 99, 235, 0.12);
-  --prism-accent-glow: rgba(37, 99, 235, 0.28);
+  --prism-accent-glow: rgba(37, 99, 235, 0.30);
 
   --prism-success: #0f766e;
   --prism-success-soft: rgba(15, 118, 110, 0.13);
@@ -68,18 +73,22 @@
   --prism-info: #0284c7;
   --prism-info-soft: rgba(2, 132, 199, 0.13);
 
-  --prism-blur: 22px;
-  --prism-saturate: 185%;
-  --prism-brightness: 1.03;
+  --prism-blur: 24px;
+  --prism-saturate: 190%;
+  --prism-brightness: 1.04;
+  --prism-surface-backdrop: blur(var(--prism-blur)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
 
-  --prism-shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.08),
+  --prism-shadow-sm:
+    0 2px 8px -2px rgba(15, 23, 42, 0.08),
     0 1px 2px rgba(15, 23, 42, 0.06),
     inset 0 1px 0 var(--prism-specular);
-  --prism-shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.14),
+  --prism-shadow-md:
+    0 12px 32px -8px rgba(15, 23, 42, 0.14),
     0 4px 12px -2px rgba(15, 23, 42, 0.08),
     inset 0 1px 0 var(--prism-specular),
     inset 0 -1px 0 var(--prism-inner-shadow);
-  --prism-shadow-lg: 0 24px 56px -14px rgba(15, 23, 42, 0.20),
+  --prism-shadow-lg:
+    0 24px 56px -14px rgba(15, 23, 42, 0.20),
     0 8px 20px -4px rgba(15, 23, 42, 0.10),
     inset 0 1px 0 var(--prism-specular),
     inset 0 -1px 0 var(--prism-inner-shadow);
@@ -88,20 +97,30 @@
   --prism-noise-opacity: 0;
   --prism-brush-opacity: 0;
   --prism-chromatic-opacity: 0.45;
+  --prism-rim-opacity: 0.88;
 }
 
 /* ==========================================================================
-   Core Architectural Surface Primitives (Tailwind v4 @layer components)
+   Core Physical Material Primitives (Tailwind v4 @layer components)
    ========================================================================== */
 
 @layer components {
 .prism-canvas {
   background-color: var(--prism-bg);
   background-image: var(--prism-bg-ambient);
+  background-attachment: fixed;
   color: var(--prism-fg);
   font-family: var(--prism-font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--prism-duration-slow) var(--prism-ease-spring),
+    color var(--prism-duration-base) var(--prism-ease-spring);
+}
+
+/* Scoped self-providers should not use fixed attachment inside small cards */
+[data-prism-theme].prism-canvas:not(html):not(body) {
+  background-attachment: scroll;
 }
 
 .prism-display {
@@ -115,30 +134,54 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Base material surface — reacts cleanly to theme & light rig */
+/* Base material surface — adapts optics, texture, opacity & borders per material */
 .prism-surface {
   position: relative;
-  background: var(--prism-surface);
+  background-color: var(--prism-surface);
+  background-image: var(--prism-surface-texture);
   color: var(--prism-fg);
   border: 1px solid var(--prism-border);
   box-shadow: var(--prism-shadow-md);
-  backdrop-filter: blur(var(--prism-blur)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
-  -webkit-backdrop-filter: blur(var(--prism-blur)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
+  -webkit-backdrop-filter: var(--prism-surface-backdrop);
+  backdrop-filter: var(--prism-surface-backdrop);
   transition:
     background-color var(--prism-duration-base) var(--prism-ease-spring),
     border-color var(--prism-duration-base) var(--prism-ease-spring),
+    border-radius var(--prism-duration-base) var(--prism-ease-spring),
     box-shadow var(--prism-duration-base) var(--prism-ease-spring),
     transform var(--prism-duration-fast) var(--prism-ease-spring);
 }
 
 .prism-surface-elevated {
   position: relative;
-  background: var(--prism-surface-elevated);
+  background-color: var(--prism-surface-elevated);
+  background-image: var(--prism-surface-texture);
   color: var(--prism-fg);
   border: 1px solid var(--prism-border-strong);
   box-shadow: var(--prism-shadow-lg);
-  backdrop-filter: blur(calc(var(--prism-blur) + 4px)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
-  -webkit-backdrop-filter: blur(calc(var(--prism-blur) + 4px)) saturate(var(--prism-saturate)) brightness(var(--prism-brightness));
+  -webkit-backdrop-filter: var(--prism-surface-backdrop);
+  backdrop-filter: var(--prism-surface-backdrop);
+  transition:
+    background-color var(--prism-duration-base) var(--prism-ease-spring),
+    border-color var(--prism-duration-base) var(--prism-ease-spring),
+    border-radius var(--prism-duration-base) var(--prism-ease-spring),
+    box-shadow var(--prism-duration-base) var(--prism-ease-spring);
+}
+
+.prism-card {
+  border-radius: var(--prism-radius-lg);
+}
+
+.prism-btn {
+  border-radius: var(--prism-radius-btn);
+}
+
+.prism-badge {
+  border-radius: var(--prism-radius-badge);
+}
+
+.prism-input {
+  border-radius: var(--prism-radius-sm);
 }
 
 .prism-inset {
@@ -198,7 +241,7 @@
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  opacity: 0.85;
+  opacity: var(--prism-rim-opacity);
 }
 
 .prism-specular-card > :not(.absolute):not(.fixed) {
@@ -244,8 +287,9 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
+  z-index: 1;
   opacity: var(--prism-noise-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
 }
 
@@ -255,41 +299,97 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
+  z-index: 1;
   opacity: var(--prism-brush-opacity);
   background-image:
     repeating-linear-gradient(
-      92deg,
-      transparent 0px,
-      transparent 2px,
-      rgba(255, 255, 255, 0.06) 2px,
-      rgba(255, 255, 255, 0.06) 3px
+      180deg,
+      rgba(255, 255, 255, 0.09) 0px,
+      rgba(255, 255, 255, 0.09) 1px,
+      transparent 1px,
+      transparent 2.5px,
+      rgba(0, 0, 0, 0.07) 2.5px,
+      rgba(0, 0, 0, 0.07) 3.5px
     ),
-    conic-gradient(
-      from var(--prism-light-angle, 135deg) at var(--prism-local-x, var(--prism-light-x)) var(--prism-local-y, var(--prism-light-y)),
-      transparent 0deg,
-      rgba(255, 255, 255, 0.22) 38deg,
-      transparent 84deg,
-      rgba(255, 255, 255, 0.14) 170deg,
-      transparent 230deg,
-      rgba(255, 255, 255, 0.20) 310deg,
-      transparent 360deg
+    linear-gradient(
+      115deg,
+      transparent 10%,
+      rgba(255, 255, 255, 0.16) calc(var(--prism-local-x, var(--prism-light-x)) - 18%),
+      rgba(255, 255, 255, 0.34) var(--prism-local-x, var(--prism-light-x)),
+      rgba(255, 255, 255, 0.12) calc(var(--prism-local-x, var(--prism-light-x)) + 16%),
+      transparent 92%
     );
   mix-blend-mode: overlay;
 }
 
-/* Chromatic dispersion caustic shimmer for liquid-glass */
+/* Chromatic dispersion caustic shimmer (active on liquid-glass) */
 .prism-chromatic-rim {
   position: relative;
 }
 
 .prism-chromatic-rim::before {
   box-shadow:
-    inset 1px 1px 0 rgba(125, 211, 252, calc(var(--prism-chromatic-opacity) * 0.65)),
-    inset -1px -1px 0 rgba(244, 114, 182, calc(var(--prism-chromatic-opacity) * 0.45));
+    inset 1.5px 1.5px 0 rgba(125, 211, 252, calc(var(--prism-chromatic-opacity) * 0.85)),
+    inset -1.5px -1.5px 0 rgba(244, 114, 182, calc(var(--prism-chromatic-opacity) * 0.65));
+}
+
+/* Native physical studio stages for MaterialSwatchLab (5 distinct materials) */
+.prism-swatch-stage-liquid {
+  background:
+    radial-gradient(140px circle at 18% 18%, rgba(14, 165, 233, 0.92), transparent 64%),
+    radial-gradient(150px circle at 84% 34%, rgba(139, 92, 246, 0.88), transparent 64%),
+    radial-gradient(140px circle at 50% 88%, rgba(236, 72, 153, 0.86), transparent 62%),
+    radial-gradient(120px circle at 14% 80%, rgba(45, 212, 191, 0.72), transparent 60%),
+    linear-gradient(145deg, #060b24 0%, #101642 52%, #1d0c3a 100%);
+  border-radius: 30px;
+}
+
+.prism-swatch-stage-acrylic {
+  background:
+    repeating-linear-gradient(
+      -35deg,
+      rgba(99, 102, 241, 0.22) 0px,
+      rgba(99, 102, 241, 0.22) 16px,
+      rgba(148, 163, 184, 0.14) 16px,
+      rgba(148, 163, 184, 0.14) 32px,
+      rgba(56, 189, 248, 0.18) 32px,
+      rgba(56, 189, 248, 0.18) 48px
+    ),
+    linear-gradient(160deg, #dde6f2 0%, #c8d6ea 100%);
+  border-radius: 18px;
+}
+
+.prism-swatch-stage-ceramic {
+  background:
+    radial-gradient(220px circle at 20% 15%, rgba(255, 251, 242, 0.85), transparent 68%),
+    linear-gradient(160deg, #ede5d6 0%, #dfd4c1 100%);
+  border-radius: 24px;
+}
+
+.prism-swatch-stage-anodized {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 1px,
+      transparent 1px,
+      transparent 3px,
+      rgba(15, 23, 42, 0.08) 3px,
+      rgba(15, 23, 42, 0.08) 4px
+    ),
+    linear-gradient(120deg, #aeb7c4 0%, #dde3ec 36%, #9fa9b8 68%, #cfd6e0 100%);
+  border-radius: 10px;
+}
+
+.prism-swatch-stage-obsidian {
+  background:
+    radial-gradient(180px circle at 50% 0%, rgba(255, 255, 255, 0.14), transparent 62%),
+    #050507;
+  border-radius: 16px;
 }
 }
 
-/* Keyframes for FloatingCommandOrb & Ambient animations */
+/* Keyframes for FloatingCommandOrb, Caustics & Ambient animations */
 @keyframes prism-orb-breathe {
   0%, 100% {
     transform: scale(1) rotate(0deg);
@@ -317,12 +417,25 @@
   }
 }
 
+@keyframes prism-caustic-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -8px, 0) scale(1.06);
+  }
+}
+
 .prism-animate-breathe {
   animation: prism-orb-breathe 4.4s ease-in-out infinite;
 }
 
 .prism-animate-spin-slow {
   animation: prism-orb-spin 10s linear infinite;
+}
+
+.prism-animate-caustic {
+  animation: prism-caustic-drift 9s ease-in-out infinite;
 }
 
 .prism-skeleton-shimmer {
@@ -343,16 +456,16 @@
 @media (prefers-reduced-transparency: reduce) {
   .prism-surface,
   .prism-surface-elevated {
-    background: var(--prism-surface-solid) !important;
-    backdrop-filter: none !important;
+    background-color: var(--prism-surface-solid) !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 
 @supports not (backdrop-filter: blur(12px)) {
   .prism-surface,
   .prism-surface-elevated {
-    background: var(--prism-surface-solid);
+    background-color: var(--prism-surface-solid);
   }
 }
 
@@ -361,6 +474,7 @@
   .prism-surface,
   .prism-animate-breathe,
   .prism-animate-spin-slow,
+  .prism-animate-caustic,
   .prism-skeleton-shimmer {
     animation: none !important;
     transition-duration: 0.01ms !important;
@@ -369,6 +483,7 @@
 
 [data-prism-reduced-motion="true"] .prism-animate-breathe,
 [data-prism-reduced-motion="true"] .prism-animate-spin-slow,
+[data-prism-reduced-motion="true"] .prism-animate-caustic,
 [data-prism-reduced-motion="true"] .prism-skeleton-shimmer {
   animation: none !important;
 }
