@@ -46,6 +46,7 @@ export function DepthSlider({
   const current = value ?? internal;
 
   const update = (next: number) => {
+    if (disabled) return;
     const clamped = Math.max(min, Math.min(max, next));
     if (value === undefined) setInternal(clamped);
     onValueChange?.(clamped);

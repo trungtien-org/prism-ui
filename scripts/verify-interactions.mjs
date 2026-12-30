@@ -64,6 +64,9 @@ try {
       page.evaluate(() => ({
         theme: document.documentElement.getAttribute("data-prism-theme"),
         angle: document.documentElement.style.getPropertyValue("--prism-light-angle").trim(),
+        x: document.documentElement.style.getPropertyValue("--prism-light-x").trim(),
+        y: document.documentElement.style.getPropertyValue("--prism-light-y").trim(),
+        intensity: document.documentElement.style.getPropertyValue("--prism-light-intensity").trim(),
         leftFill: document.querySelector('[data-prism-facet="left"]')?.getAttribute("fill") || "",
         rightFill: document.querySelector('[data-prism-facet="right"]')?.getAttribute("fill") || "",
         shadowCx: Number(document.querySelector('[data-prism-cast-shadow]')?.getAttribute("cx") || "0"),
@@ -126,36 +129,87 @@ try {
       await page.screenshot({ path: path.join(OUT_DIR, "studio-after-1440.png") });
     }
 
-    // Test REAL Lock Light lifecycle: BEFORE -> Orbit -> LOCK (blocks keyboard, stage click, sliders, orbit) -> UNLOCK -> moves again -> RESET
+    // Test REAL Lock Light lifecycle: Orbit (moves) -> LOCK -> wait multi-frame -> try keyboard, pointer drag/click, sliders, Orbit/Pointer radios, Rim 45° preset -> verify angle, x, y, intensity & SVG visual unchanged -> UNLOCK -> moves again -> RESET -> first keypress nudges smoothly!
     await page.getByRole("radio", { name: /^Orbit$/i }).click();
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 180))),
+        ),
+    );
     await page.getByRole("button", { name: /^Lock Light$/i }).click();
     const lockedState = await readSculpture();
     assert.equal(lockedState.locked, "true");
     assert.ok(await page.getByRole("radio", { name: /^Orbit$/i }).isDisabled(), "Orbit option must be disabled while locked");
     assert.ok(await page.getByRole("radio", { name: /^Pointer$/i }).isDisabled(), "Pointer option must be disabled while locked");
-    const angleWhenLocked = lockedState.angle;
+    const azimuthSlider = page.getByRole("slider", { name: /^Light Azimuth$/i });
+    const intensitySlider = page.getByRole("slider", { name: /^Light Intensity$/i });
+    assert.ok(await azimuthSlider.isDisabled(), "Light Azimuth slider must be disabled while locked");
+    assert.ok(await intensitySlider.isDisabled(), "Light Intensity slider must be disabled while locked");
+    const rimPresetBtn = page.locator("section").nth(3).getByRole("button", { name: /Rim 45°/i });
+    assert.ok(await rimPresetBtn.isDisabled(), "Rim 45° preset button must be disabled while locked");
+
+    // Wait multiple animation frames + attempt keyboard, pointer drag, stage click, and forced Rim 45° click
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 320))),
+            ),
+          ),
+        ),
+    );
     const lockedEmitter = page.getByRole("button", { name: /Key light locked/i });
     await lockedEmitter.focus();
     await page.keyboard.press("ArrowLeft");
+    await page.mouse.move(box.x + box.width * 0.25, box.y + box.height * 0.35);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.25);
+    await page.mouse.up();
     await page.mouse.click(box.x + box.width * 0.78, box.y + box.height * 0.3);
-    assert.equal((await readSculpture()).angle, angleWhenLocked, "Locked light must block keyboard & stage click");
+    await rimPresetBtn.click({ force: true });
 
-    // Unlock -> verify light moves again -> Reset restores defaults
+    const afterLockedAttempts = await readSculpture();
+    assert.equal(afterLockedAttempts.angle, lockedState.angle, "Locked light angle must not change");
+    assert.equal(afterLockedAttempts.x, lockedState.x, "Locked light x must not change");
+    assert.equal(afterLockedAttempts.y, lockedState.y, "Locked light y must not change");
+    assert.equal(afterLockedAttempts.intensity, lockedState.intensity, "Locked light intensity must not change");
+    assert.equal(afterLockedAttempts.leftFill, lockedState.leftFill, "Locked sculpture left facet fill must not change");
+    assert.equal(afterLockedAttempts.shadowCx, lockedState.shadowCx, "Locked sculpture cast shadow must not change");
+
+    // Unlock -> verify controls re-enable & light moves again -> Reset restores consistent (26%, 26%) <-> 135deg
     await page.getByRole("button", { name: /^Unlock Light$/i }).click();
     assert.equal((await readSculpture()).locked, "false");
     assert.ok(!(await page.getByRole("radio", { name: /^Orbit$/i }).isDisabled()), "Orbit option must re-enable after unlock");
+    assert.ok(!(await azimuthSlider.isDisabled()), "Light Azimuth slider must re-enable after unlock");
+    assert.ok(!(await intensitySlider.isDisabled()), "Light Intensity slider must re-enable after unlock");
+    assert.ok(!(await rimPresetBtn.isDisabled()), "Rim 45° preset must re-enable after unlock");
     const unlockedEmitter = page.getByRole("button", { name: /Drag studio key light/i });
     await unlockedEmitter.focus();
     await page.keyboard.press("ArrowRight");
-    assert.notEqual((await readSculpture()).angle, angleWhenLocked, "Unlocked light must respond to keyboard again");
+    assert.notEqual((await readSculpture()).angle, lockedState.angle, "Unlocked light must respond to keyboard again");
 
     await page.locator("aside").getByRole("button", { name: /^Reset$/i }).click();
     const afterReset = await readSculpture();
     assert.equal(afterReset.theme, "liquid-glass");
     assert.equal(afterReset.angle, "135deg");
+    assert.equal(afterReset.x, "26%");
+    assert.equal(afterReset.y, "26%");
+    assert.equal(afterReset.intensity, "0.78");
     assert.equal(afterReset.hasDispersion, true);
     assert.equal(afterReset.shadowCx, before.shadowCx);
-    verified.push("home:optical-studio-bench (smooth-nudge+real-svg-shading+shadow+dispersion+pointercancel+full-lock-unlock-reset)");
+
+    // Verify first keypress after Reset also nudges smoothly (136..145deg), proving (26%, 26%) <-> 135deg consistency!
+    await page.getByRole("button", { name: /Drag studio key light/i }).focus();
+    await page.keyboard.press("ArrowRight");
+    const resetNudgeAngle = parseFloat((await readSculpture()).angle);
+    assert.ok(
+      resetNudgeAngle > 135 && resetNudgeAngle <= 145,
+      `First ArrowRight after Reset should nudge smoothly from 135deg, got ${resetNudgeAngle}deg`,
+    );
+    await page.locator("aside").getByRole("button", { name: /^Reset$/i }).click();
+    verified.push("home:optical-studio-bench (smooth-nudge+real-svg-shading+shadow+dispersion+pointercancel+orbit-lock-all-inputs-unlock-reset)");
 
     // 1B. Home Photo Calibration Desk: dial increase updates PLATE_04.DNG Kelvin -> Reset restores 5200K
     await page.getByRole("button", { name: /Increase Color Temperature/i }).click();
@@ -388,14 +442,38 @@ try {
       await page.screenshot({ path: path.join(OUT_DIR, "studio-after-390.png") });
     }
 
-    // Tap Reset in Lighting Inspector -> restores liquid-glass & 135deg
+    // Tap Lock Light on mobile -> verify touch tap on stage is blocked (angle, x, y, intensity, fill stay frozen!) -> Unlock -> Reset
+    await page.getByRole("button", { name: /^Lock Light$/i }).tap();
+    const mobileLocked = await page.evaluate(() => ({
+      angle: document.documentElement.style.getPropertyValue("--prism-light-angle").trim(),
+      x: document.documentElement.style.getPropertyValue("--prism-light-x").trim(),
+      y: document.documentElement.style.getPropertyValue("--prism-light-y").trim(),
+      intensity: document.documentElement.style.getPropertyValue("--prism-light-intensity").trim(),
+      leftFill: document.querySelector('[data-prism-facet="left"]')?.getAttribute("fill") || "",
+    }));
+    await page.touchscreen.tap(svgRect.x + svgRect.width * 0.2, svgRect.y + svgRect.height * 0.35);
+    const mobileAfterLockedTap = await page.evaluate(() => ({
+      angle: document.documentElement.style.getPropertyValue("--prism-light-angle").trim(),
+      x: document.documentElement.style.getPropertyValue("--prism-light-x").trim(),
+      y: document.documentElement.style.getPropertyValue("--prism-light-y").trim(),
+      intensity: document.documentElement.style.getPropertyValue("--prism-light-intensity").trim(),
+      leftFill: document.querySelector('[data-prism-facet="left"]')?.getAttribute("fill") || "",
+    }));
+    assert.deepEqual(mobileAfterLockedTap, mobileLocked, "Mobile touch tap must be blocked while Lock Light is active");
+
+    await page.getByRole("button", { name: /^Unlock Light$/i }).tap();
+
+    // Tap Reset in Lighting Inspector -> restores liquid-glass, 135deg, (26%, 26%), 0.78
     await page.locator("aside").getByRole("button", { name: /^Reset$/i }).tap();
     assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-prism-theme")), "liquid-glass");
     assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim()), "135deg");
+    assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-x").trim()), "26%");
+    assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-y").trim()), "26%");
+    assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-intensity").trim()), "0.78");
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.equal(overflow, 0, `Mobile 390px overflow after interactions: ${overflow}`);
-    verified.push("mobile-390-touch:studio (sticky-visible-stage+tap-material+tap-stage-light+tap-reset+0-overflow)");
+    verified.push("mobile-390-touch:studio (sticky-visible-stage+tap-material+tap-stage-light+touch-lock-unlock+tap-reset+0-overflow)");
 
     await context.close();
   }

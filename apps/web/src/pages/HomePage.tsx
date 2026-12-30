@@ -677,11 +677,20 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
                     <button
                       key={preset.id}
                       type="button"
+                      disabled={lightLocked}
+                      title={
+                        lightLocked
+                          ? locale === "vi"
+                            ? "Mở khóa sáng để áp dụng preset góc sáng"
+                            : "Unlock light to apply angle preset"
+                          : undefined
+                      }
                       onClick={() => {
+                        if (lightLocked) return;
                         setAngleFromSlider(preset.angle);
                         setDemoRadius(preset.blur);
                       }}
-                      className="prism-focus-ring cursor-pointer rounded-full border border-[var(--prism-border)] bg-[var(--prism-surface-inset)] px-2.5 py-1 text-xs font-medium text-[var(--prism-fg)] hover:border-[var(--prism-accent)]"
+                      className="prism-focus-ring cursor-pointer rounded-full border border-[var(--prism-border)] bg-[var(--prism-surface-inset)] px-2.5 py-1 text-xs font-medium text-[var(--prism-fg)] hover:border-[var(--prism-accent)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {preset.label}
                     </button>

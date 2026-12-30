@@ -13,8 +13,8 @@
   --prism-display-tracking: -0.024em;
 
   /* Dynamic Light Rig coordinates (updated by <PrismProvider> / <LightRig>) */
-  --prism-light-x: 50%;
-  --prism-light-y: 22%;
+  --prism-light-x: 26%;
+  --prism-light-y: 26%;
   --prism-light-angle: 135deg;
   --prism-light-intensity: 0.78;
   --prism-refraction-scale: 12;
