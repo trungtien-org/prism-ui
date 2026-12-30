@@ -80,10 +80,19 @@ try {
       await page.screenshot({ path: path.join(OUT_DIR, "studio-before-1440.png") });
     }
 
-    // Move key light to the right side via keyboard -> shadow cx & facet shading MUST visibly change!
+    // 1. Verify smooth single-step keyboard nudge from 135deg (NO jump to 323deg!)
     const emitter = page.getByRole("button", { name: /Drag studio key light/i });
     await emitter.focus();
-    for (let i = 0; i < 12; i++) await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    const afterOneNudge = await readSculpture();
+    const angleNum = parseFloat(afterOneNudge.angle);
+    assert.ok(
+      angleNum > 135 && angleNum <= 145,
+      `Single ArrowRight from 135deg should nudge smoothly (136..145deg), got ${afterOneNudge.angle}`,
+    );
+
+    // Push further right so cast shadow & facet fills clearly transform
+    for (let i = 0; i < 11; i++) await page.keyboard.press("ArrowRight");
     const afterLight = await readSculpture();
     assert.notEqual(afterLight.angle, before.angle, "Keyboard arrows must rotate light angle");
     assert.notEqual(afterLight.shadowCx, before.shadowCx, "Cast shadow cx must shift when key light moves");
@@ -117,26 +126,36 @@ try {
       await page.screenshot({ path: path.join(OUT_DIR, "studio-after-1440.png") });
     }
 
-    // Test REAL Lock Rig: clicking Lock Rig freezes light movement & disables azimuth control
-    await page.getByRole("button", { name: /^Lock Rig$/i }).click();
+    // Test REAL Lock Light lifecycle: BEFORE -> Orbit -> LOCK (blocks keyboard, stage click, sliders, orbit) -> UNLOCK -> moves again -> RESET
+    await page.getByRole("radio", { name: /^Orbit$/i }).click();
+    await page.getByRole("button", { name: /^Lock Light$/i }).click();
     const lockedState = await readSculpture();
     assert.equal(lockedState.locked, "true");
+    assert.ok(await page.getByRole("radio", { name: /^Orbit$/i }).isDisabled(), "Orbit option must be disabled while locked");
+    assert.ok(await page.getByRole("radio", { name: /^Pointer$/i }).isDisabled(), "Pointer option must be disabled while locked");
     const angleWhenLocked = lockedState.angle;
     const lockedEmitter = page.getByRole("button", { name: /Key light locked/i });
     await lockedEmitter.focus();
     await page.keyboard.press("ArrowLeft");
-    assert.equal((await readSculpture()).angle, angleWhenLocked, "Locked rig must block keyboard light nudging");
+    await page.mouse.click(box.x + box.width * 0.78, box.y + box.height * 0.3);
+    assert.equal((await readSculpture()).angle, angleWhenLocked, "Locked light must block keyboard & stage click");
 
-    // Unlock and then Reset -> restores liquid-glass, 135deg, dispersion active, shadow cx restored, unlocked
-    await page.getByRole("button", { name: /^Unlock Rig$/i }).click();
+    // Unlock -> verify light moves again -> Reset restores defaults
+    await page.getByRole("button", { name: /^Unlock Light$/i }).click();
     assert.equal((await readSculpture()).locked, "false");
+    assert.ok(!(await page.getByRole("radio", { name: /^Orbit$/i }).isDisabled()), "Orbit option must re-enable after unlock");
+    const unlockedEmitter = page.getByRole("button", { name: /Drag studio key light/i });
+    await unlockedEmitter.focus();
+    await page.keyboard.press("ArrowRight");
+    assert.notEqual((await readSculpture()).angle, angleWhenLocked, "Unlocked light must respond to keyboard again");
+
     await page.locator("aside").getByRole("button", { name: /^Reset$/i }).click();
     const afterReset = await readSculpture();
     assert.equal(afterReset.theme, "liquid-glass");
     assert.equal(afterReset.angle, "135deg");
     assert.equal(afterReset.hasDispersion, true);
     assert.equal(afterReset.shadowCx, before.shadowCx);
-    verified.push("home:optical-studio-bench (real-svg-shading+shadow+dispersion+pointercancel+lock-enforcement+reset)");
+    verified.push("home:optical-studio-bench (smooth-nudge+real-svg-shading+shadow+dispersion+pointercancel+full-lock-unlock-reset)");
 
     // 1B. Home Photo Calibration Desk: dial increase updates PLATE_04.DNG Kelvin -> Reset restores 5200K
     await page.getByRole("button", { name: /Increase Color Temperature/i }).click();
@@ -297,6 +316,39 @@ try {
     await page.locator("main").getByRole("button", { name: /^Reset$/i }).click();
     assert.match(await page.locator("main").innerText(), /\$418,200/);
     verified.push("templates:fintech (freeze-disables+validate+transfer-updates-reserve+reset)");
+
+    // 10. Browser-level Clipboard Honesty on /docs/secret-field & /docs/prompt-library (resolve + reject!)
+    await page.goto(`${ORIGIN}/docs/secret-field?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Copy secret" }).click();
+    const secretClip = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(secretClip, /^prism_live_/);
+    // Simulate clipboard rejection in browser -> must display alert "Copy failed", NOT "Copied secret"
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: { writeText: () => Promise.reject(new Error("Denied")) },
+        configurable: true,
+      });
+      document.execCommand = () => false;
+    });
+    await page.getByRole("button", { name: /Copy secret|Copied secret/i }).click();
+    await page.locator('main [role="alert"]').waitFor();
+    assert.match(await page.locator('main [role="alert"]').innerText(), /Copy failed/i);
+    verified.push("docs/secret-field (real-clipboard-resolve+browser-reject-honest-error)");
+
+    await page.goto(`${ORIGIN}/docs/prompt-library?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: /Copy Prompt/i }).first().click();
+    const promptClip = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(promptClip, /PrismProvider liquid-glass/);
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: { writeText: () => Promise.reject(new Error("Denied")) },
+        configurable: true,
+      });
+      document.execCommand = () => false;
+    });
+    await page.getByRole("button", { name: /Copy Prompt/i }).first().click();
+    assert.match(await page.locator("main").innerText(), /Copy failed — retry/i);
+    verified.push("docs/prompt-library (real-clipboard-resolve+browser-reject-honest-error)");
 
     await context.close();
   }

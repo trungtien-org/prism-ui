@@ -10,6 +10,7 @@ import {
   LockIcon,
   OpticalSegmentedControl,
   SpatialToolbar,
+  computeAngleFromPoint,
   usePrism,
   type PrismTheme,
 } from "@trungtien-org/prism-ui";
@@ -210,12 +211,12 @@ export function OpticalStudioBench({
       const rect = el.getBoundingClientRect();
       const nx = Math.max(10, Math.min(90, ((clientX - rect.left) / Math.max(1, rect.width)) * 100));
       const ny = Math.max(10, Math.min(76, ((clientY - rect.top) / Math.max(1, rect.height)) * 100));
-      const angle = (Math.atan2(ny - 50, nx - 50) * (180 / Math.PI) + 450) % 360;
+      const angle = Math.round(computeAngleFromPoint(nx, ny));
       setLightMode("fixed");
       setLightVector({
         x: Number(nx.toFixed(1)),
         y: Number(ny.toFixed(1)),
-        angle: Number(angle.toFixed(0)),
+        angle,
       });
     },
     [lightLocked, setLightMode, setLightVector],
@@ -225,12 +226,12 @@ export function OpticalStudioBench({
     if (lightLocked) return;
     const nx = Math.max(10, Math.min(90, lightX + dx));
     const ny = Math.max(10, Math.min(76, lightY + dy));
-    const angle = (Math.atan2(ny - 50, nx - 50) * (180 / Math.PI) + 450) % 360;
+    const angle = Math.round(computeAngleFromPoint(nx, ny));
     setLightMode("fixed");
     setLightVector({
       x: Number(nx.toFixed(1)),
       y: Number(ny.toFixed(1)),
-      angle: Number(angle.toFixed(0)),
+      angle,
     });
   };
 
@@ -933,10 +934,10 @@ export function OpticalStudioBench({
               {lightLocked
                 ? locale === "vi"
                   ? "Mở khóa sáng"
-                  : "Unlock Rig"
+                  : "Unlock Light"
                 : locale === "vi"
-                  ? "Khóa góc sáng"
-                  : "Lock Rig"}
+                  ? "Khóa sáng"
+                  : "Lock Light"}
             </Button>
           </div>
         </AdaptiveSurface>

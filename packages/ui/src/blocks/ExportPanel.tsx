@@ -30,6 +30,13 @@ export function ExportPanel({ className }: ExportPanelProps) {
     usePrism();
   const [format, setFormat] = React.useState<ExportFormat>("css");
   const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const snippets: Record<ExportFormat, string> = {
     css: `[data-prism-theme="${theme}"][data-prism-mode="${mode}"] {\n  --prism-refraction-mode: "${refraction}";\n  --prism-light-x: ${lightVector.x}%;\n  --prism-light-y: ${lightVector.y}%;\n  --prism-light-angle: ${Math.round(lightVector.angle)}deg;\n  --prism-light-intensity: ${lightVector.intensity};\n}`,
@@ -53,6 +60,10 @@ export function ExportPanel({ className }: ExportPanelProps) {
   const activeSnippet = snippets[format];
 
   const handleCopy = async () => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
     let ok = false;
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       try {
@@ -62,7 +73,7 @@ export function ExportPanel({ className }: ExportPanelProps) {
         ok = false;
       }
     }
-    if (!ok && typeof document !== "undefined") {
+    if (!ok && typeof document !== "undefined" && typeof document.execCommand === "function") {
       try {
         const ta = document.createElement("textarea");
         ta.value = activeSnippet;
@@ -80,11 +91,12 @@ export function ExportPanel({ className }: ExportPanelProps) {
     if (ok) {
       playSound("confirm");
       setCopyStatus("copied");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 1600);
     } else {
       playSound("error");
       setCopyStatus("error");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 3000);
     }
-    window.setTimeout(() => setCopyStatus("idle"), 1800);
   };
 
   const handleDownload = () => {

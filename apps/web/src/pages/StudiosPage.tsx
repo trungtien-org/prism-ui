@@ -23,6 +23,7 @@ import {
   type OrbState,
 } from "@trungtien-org/prism-ui";
 import { COPY, type Locale } from "../i18n/translations";
+import { copyTextSafely } from "../lib/clipboard";
 
 interface StudiosPageProps {
   locale: Locale;
@@ -37,7 +38,14 @@ export function StudiosPage({ locale }: StudiosPageProps) {
   const [bentoTilt, setBentoTilt] = React.useState(true);
   const [bentoChromatic, setBentoChromatic] = React.useState(true);
   const [bentoColumns, setBentoColumns] = React.useState<2 | 3>(3);
-  const [copiedJsx, setCopiedJsx] = React.useState(false);
+  const [copyJsxStatus, setCopyJsxStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const generatedBentoJsx = `<PrismProvider defaultTheme="${theme}" defaultMode="${mode}" defaultRefraction="${refraction}">
   <div className="grid gap-4 md:grid-cols-${bentoColumns}">
@@ -241,21 +249,32 @@ export function StudiosPage({ locale }: StudiosPageProps) {
             <Button
               size="sm"
               variant="soft"
-              onClick={() => {
-                void navigator.clipboard?.writeText(generatedBentoJsx);
-                setCopiedJsx(true);
-                window.setTimeout(() => setCopiedJsx(false), 1600);
+              onClick={async () => {
+                if (copyTimerRef.current !== null) {
+                  clearTimeout(copyTimerRef.current);
+                  copyTimerRef.current = null;
+                }
+                const ok = await copyTextSafely(generatedBentoJsx);
+                setCopyJsxStatus(ok ? "copied" : "error");
+                copyTimerRef.current = setTimeout(
+                  () => setCopyJsxStatus("idle"),
+                  ok ? 1600 : 3000,
+                );
               }}
             >
-              {copiedJsx ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+              {copyJsxStatus === "copied" ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
               <span>
-                {copiedJsx
+                {copyJsxStatus === "copied"
                   ? locale === "vi"
                     ? "Đã chép JSX"
                     : "JSX Copied"
-                  : locale === "vi"
-                    ? "Chép React JSX"
-                    : "Copy React JSX"}
+                  : copyJsxStatus === "error"
+                    ? locale === "vi"
+                      ? "Lỗi sao chép"
+                      : "Copy failed"
+                    : locale === "vi"
+                      ? "Chép React JSX"
+                      : "Copy React JSX"}
               </span>
             </Button>
           </OpticalCard>

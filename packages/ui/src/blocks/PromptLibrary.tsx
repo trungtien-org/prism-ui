@@ -4,7 +4,7 @@
  * name="prompt-library"
  * type="block"
  * title="PromptLibrary"
- * description="Filterable optical prompt template gallery with category chips, instant search, favorites, and one-click clipboard copy."
+ * description="Filterable optical prompt template gallery with category chips, instant search, and one-click clipboard copy with honest error feedback."
  */
 import * as React from "react";
 import { CheckIcon, CopyIcon, SearchIcon, SparklesIcon } from "../icons/PrismIcon";
@@ -34,7 +34,7 @@ const DEFAULT_TEMPLATES: readonly PromptTemplateItem[] = [
   },
   {
     id: "p2",
-    title: "WCAG Contrast Audit",
+    title: "Contrast Floor Audit",
     category: "Quality",
     prompt: "Verify every translucent surface in {{component}} satisfies 4.5:1 contrast and reduced-transparency fallback.",
   },
@@ -52,6 +52,35 @@ const DEFAULT_TEMPLATES: readonly PromptTemplateItem[] = [
   },
 ];
 
+async function copyPromptText(text: string): Promise<boolean> {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below
+    }
+  }
+  if (typeof document === "undefined" || typeof document.execCommand !== "function") {
+    return false;
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    ta.style.pointerEvents = "none";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export function PromptLibrary({
   templates = DEFAULT_TEMPLATES,
   onSelectPrompt,
@@ -60,7 +89,17 @@ export function PromptLibrary({
   const { playSound } = usePrism();
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState("All");
-  const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [copyState, setCopyState] = React.useState<{
+    id: string;
+    status: "copied" | "error";
+  } | null>(null);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const categories = React.useMemo(
     () => ["All", ...Array.from(new Set(templates.map((t) => t.category)))],
@@ -77,15 +116,21 @@ export function PromptLibrary({
   }, [templates, query, category]);
 
   const copyPrompt = async (item: PromptTemplateItem) => {
-    try {
-      await navigator.clipboard.writeText(item.prompt);
-    } catch {
-      // ignore
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    playSound("confirm");
-    setCopiedId(item.id);
-    onSelectPrompt?.(item.prompt);
-    window.setTimeout(() => setCopiedId(null), 1400);
+    const ok = await copyPromptText(item.prompt);
+    if (ok) {
+      playSound("confirm");
+      setCopyState({ id: item.id, status: "copied" });
+      onSelectPrompt?.(item.prompt);
+      timerRef.current = setTimeout(() => setCopyState(null), 1500);
+    } else {
+      playSound("error");
+      setCopyState({ id: item.id, status: "error" });
+      timerRef.current = setTimeout(() => setCopyState(null), 3000);
+    }
   };
 
   return (
@@ -136,41 +181,46 @@ export function PromptLibrary({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        {filtered.map((item) => (
-          <div
-            key={item.id}
-            className="prism-inset flex flex-col justify-between gap-3 rounded-2xl p-3.5"
-          >
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <h4 className="text-xs font-semibold text-[var(--prism-fg)]">
-                  {item.title}
-                </h4>
-                <Badge variant="glass">{item.category}</Badge>
-              </div>
-              <p className="text-xs leading-relaxed text-[var(--prism-fg-secondary)]">
-                {item.prompt}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => copyPrompt(item)}
-              className="prism-surface prism-focus-ring inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-medium text-[var(--prism-fg)] hover:border-[var(--prism-accent)]"
+        {filtered.map((item) => {
+          const itemStatus = copyState?.id === item.id ? copyState.status : "idle";
+          return (
+            <div
+              key={item.id}
+              className="prism-inset flex flex-col justify-between gap-3 rounded-2xl p-3.5"
             >
-              {copiedId === item.id ? (
-                <>
-                  <CheckIcon size={12} className="text-[var(--prism-success)]" />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <CopyIcon size={12} />
-                  <span>Copy Prompt</span>
-                </>
-              )}
-            </button>
-          </div>
-        ))}
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-xs font-semibold text-[var(--prism-fg)]">
+                    {item.title}
+                  </h4>
+                  <Badge variant="glass">{item.category}</Badge>
+                </div>
+                <p className="text-xs leading-relaxed text-[var(--prism-fg-secondary)]">
+                  {item.prompt}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => copyPrompt(item)}
+                className="prism-surface prism-focus-ring inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-medium text-[var(--prism-fg)] hover:border-[var(--prism-accent)]"
+              >
+                {itemStatus === "copied" ? (
+                  <>
+                    <CheckIcon size={12} className="text-[var(--prism-success)]" />
+                    <span>Copied</span>
+                  </>
+                ) : itemStatus === "error" ? (
+                  <span className="text-[var(--prism-danger)]">Copy failed — retry</span>
+                ) : (
+                  <>
+                    <CopyIcon size={12} />
+                    <span>Copy Prompt</span>
+                  </>
+                )}
+              </button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

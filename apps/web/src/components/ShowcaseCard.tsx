@@ -12,6 +12,7 @@ import {
 } from "@trungtien-org/prism-ui";
 import type { Locale } from "../i18n/translations";
 import type { ShowcaseItem } from "../data/showcase-types";
+import { copyTextSafely } from "../lib/clipboard";
 import { useRouter } from "../lib/router";
 
 interface ShowcaseCardProps {
@@ -26,41 +27,30 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
   const { navigate, hrefFor } = useRouter();
   const [showCode, setShowCode] = React.useState(false);
   const [copiedCli, setCopiedCli] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
 
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const handleCopyCli = async () => {
-    let ok = false;
-    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(shadcnCmd);
-        ok = true;
-      } catch {
-        ok = false;
-      }
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    if (!ok && typeof document !== "undefined") {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = shadcnCmd;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-      } catch {
-        ok = false;
-      }
-    }
+    const ok = await copyTextSafely(shadcnCmd);
     if (ok) {
       playSound("confirm");
       setCopiedCli("copied");
+      timerRef.current = setTimeout(() => setCopiedCli("idle"), 1600);
     } else {
       playSound("error");
       setCopiedCli("error");
+      timerRef.current = setTimeout(() => setCopiedCli("idle"), 3000);
     }
-    window.setTimeout(() => setCopiedCli("idle"), 1600);
   };
 
   return (

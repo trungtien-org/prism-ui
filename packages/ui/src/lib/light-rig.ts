@@ -1,14 +1,25 @@
 import type { PrismLightVector } from "./types";
 
 export const DEFAULT_LIGHT_VECTOR: PrismLightVector = {
-  x: 24,
-  y: 22,
+  x: 26,
+  y: 26,
   angle: 135,
   intensity: 0.78,
 };
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
+}
+
+/**
+ * Compute CSS directional gradient angle (deg) pointing FROM light position (x, y)
+ * TOWARD center (50, 50). At (26, 26) top-left, angle is 135deg (NW -> SE).
+ */
+export function computeAngleFromPoint(x: number, y: number): number {
+  const dx = 50 - x;
+  const dy = 50 - y;
+  const rad = Math.atan2(dy, dx);
+  return Number((((rad * 180) / Math.PI + 90 + 360) % 360).toFixed(1));
 }
 
 /**
@@ -25,15 +36,10 @@ export function computeLightFromPointer(
   const nx = clamp(((clientX - rect.left) / safeW) * 100, 0, 100);
   const ny = clamp(((clientY - rect.top) / safeH) * 100, 0, 100);
 
-  const dx = nx - 50;
-  const dy = ny - 50;
-  const rad = Math.atan2(dy, dx);
-  const deg = ((rad * 180) / Math.PI + 450) % 360;
-
   return {
     x: Number(nx.toFixed(2)),
     y: Number(ny.toFixed(2)),
-    angle: Number(deg.toFixed(1)),
+    angle: computeAngleFromPoint(nx, ny),
     intensity: clamp(intensity, 0, 1),
   };
 }
@@ -48,11 +54,10 @@ export function computeAmbientLight(
   const t = elapsedMs * 0.00045;
   const x = 50 + Math.cos(t) * 28;
   const y = 30 + Math.sin(t * 0.7) * 18;
-  const angle = ((Math.atan2(y - 50, x - 50) * 180) / Math.PI + 450) % 360;
   return {
     x: Number(x.toFixed(2)),
     y: Number(y.toFixed(2)),
-    angle: Number(angle.toFixed(1)),
+    angle: computeAngleFromPoint(x, y),
     intensity: clamp(intensity, 0, 1),
   };
 }

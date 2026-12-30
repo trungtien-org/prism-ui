@@ -4,7 +4,7 @@
  * name="secret-field"
  * type="ui"
  * title="SecretField"
- * description="Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy, and optional regenerate action."
+ * description="Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy with real failure feedback, and optional regenerate action."
  */
 import * as React from "react";
 import {
@@ -26,6 +26,35 @@ export interface SecretFieldProps {
   className?: string;
 }
 
+async function copySecretText(text: string): Promise<boolean> {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to execCommand fallback
+    }
+  }
+  if (typeof document === "undefined" || typeof document.execCommand !== "function") {
+    return false;
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    ta.style.pointerEvents = "none";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export function SecretField({
   value,
   label,
@@ -35,7 +64,14 @@ export function SecretField({
 }: SecretFieldProps) {
   const { playSound } = usePrism();
   const [revealed, setRevealed] = React.useState(false);
-  const [copied, setCopied] = React.useState(false);
+  const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const maskedValue = React.useMemo(() => {
     if (value.length <= maskedPrefixLength + 4) return "•".repeat(value.length);
@@ -43,14 +79,20 @@ export function SecretField({
   }, [value, maskedPrefixLength]);
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      // ignore in headless/non-https test contexts
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    playSound("confirm");
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
+    const ok = await copySecretText(value);
+    if (ok) {
+      playSound("confirm");
+      setCopyStatus("copied");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 1500);
+    } else {
+      playSound("error");
+      setCopyStatus("error");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 3000);
+    }
   };
 
   return (
@@ -79,14 +121,23 @@ export function SecretField({
           </button>
           <button
             type="button"
-            aria-label="Copy secret"
+            aria-label={
+              copyStatus === "copied"
+                ? "Copied secret"
+                : copyStatus === "error"
+                  ? "Copy failed, retry"
+                  : "Copy secret"
+            }
             onClick={handleCopy}
             className="prism-focus-ring inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-[var(--prism-muted)] hover:bg-[var(--prism-surface-subtle)] hover:text-[var(--prism-fg)]"
           >
-            {copied ? (
+            {copyStatus === "copied" ? (
               <CheckIcon size={14} className="text-[var(--prism-success)]" />
             ) : (
-              <CopyIcon size={14} />
+              <CopyIcon
+                size={14}
+                className={copyStatus === "error" ? "text-[var(--prism-danger)]" : undefined}
+              />
             )}
           </button>
           {onRegenerate ? (
@@ -104,6 +155,11 @@ export function SecretField({
           ) : null}
         </div>
       </div>
+      {copyStatus === "error" ? (
+        <p role="alert" className="text-xs text-[var(--prism-danger)]">
+          Copy failed — reveal and copy manually, or retry.
+        </p>
+      ) : null}
     </div>
   );
 }

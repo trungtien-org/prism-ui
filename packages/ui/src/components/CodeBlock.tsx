@@ -33,6 +33,13 @@ export function CodeBlock({
   const { playSound } = usePrism();
   const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
   const [expanded, setExpanded] = React.useState(false);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const lines = React.useMemo(() => code.replace(/\n$/, "").split("\n"), [code]);
   const highlightSet = React.useMemo(() => new Set(highlightLines), [highlightLines]);
@@ -42,6 +49,10 @@ export function CodeBlock({
     isCollapsible && !expanded ? lines.slice(0, maxCollapsedLines) : lines;
 
   const handleCopy = async () => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
     let ok = false;
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       try {
@@ -51,7 +62,7 @@ export function CodeBlock({
         ok = false;
       }
     }
-    if (!ok && typeof document !== "undefined") {
+    if (!ok && typeof document !== "undefined" && typeof document.execCommand === "function") {
       try {
         const ta = document.createElement("textarea");
         ta.value = code;
@@ -69,11 +80,12 @@ export function CodeBlock({
     if (ok) {
       playSound("confirm");
       setCopyStatus("copied");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 1600);
     } else {
       playSound("error");
       setCopyStatus("error");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 3000);
     }
-    window.setTimeout(() => setCopyStatus("idle"), 1800);
   };
 
   return (

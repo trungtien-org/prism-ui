@@ -88,7 +88,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
     setTheme("liquid-glass");
     setMode("light");
     setLightMode("fixed");
-    setLightVector({ x: 24, y: 22, angle: 135, intensity: 0.78 });
+    setLightVector({ x: 26, y: 26, angle: 135, intensity: 0.78 });
     setRefraction("subtle");
     setReducedTransparency(false);
     setReducedMotion(false);
@@ -98,6 +98,16 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
     setShowSplit(false);
     setLightLocked(false);
     setStudioResetSignal((n) => n + 1);
+  };
+
+  const handleToggleLightLock = () => {
+    setLightLocked((prev) => {
+      const next = !prev;
+      if (next) {
+        setLightMode("fixed");
+      }
+      return next;
+    });
   };
 
   const handleResetDesk = () => {
@@ -141,12 +151,15 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
   }, [exposure, contrast]);
 
   const setAngleFromSlider = (deg: number) => {
+    if (lightLocked) return;
     setLightMode("fixed");
     const rad = ((deg - 90) * Math.PI) / 180;
+    const nx = Math.max(10, Math.min(90, 50 - Math.cos(rad) * 34));
+    const ny = Math.max(10, Math.min(76, 50 - Math.sin(rad) * 34));
     setLightVector({
       angle: deg,
-      x: Number((50 + Math.cos(rad) * 34).toFixed(1)),
-      y: Number((42 + Math.sin(rad) * 28).toFixed(1)),
+      x: Number(nx.toFixed(1)),
+      y: Number(ny.toFixed(1)),
     });
   };
 
@@ -190,7 +203,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
               showLens={showLens}
               onToggleLens={() => setShowLens((v) => !v)}
               lightLocked={lightLocked}
-              onToggleLock={() => setLightLocked((v) => !v)}
+              onToggleLock={handleToggleLightLock}
               resetSignal={studioResetSignal}
             />
           </div>
@@ -239,20 +252,25 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
                         max={100}
                         step={2}
                         unit="%"
-                        onValueChange={(pct) =>
-                          setLightVector({ intensity: Number((pct / 100).toFixed(2)) })
-                        }
+                        disabled={lightLocked}
+                        onValueChange={(pct) => {
+                          if (lightLocked) return;
+                          setLightVector({ intensity: Number((pct / 100).toFixed(2)) });
+                        }}
                       />
                       <OpticalSegmentedControl<PrismLightMode>
                         size="sm"
                         fullWidth
                         value={lightMode}
-                        onValueChange={(next) => setLightMode(next)}
+                        onValueChange={(next) => {
+                          if (lightLocked) return;
+                          setLightMode(next);
+                        }}
                         ariaLabel={locale === "vi" ? "Chế độ nguồn sáng" : "Light rig mode"}
                         options={[
-                          { value: "fixed", label: locale === "vi" ? "Kéo tay" : "Manual" },
-                          { value: "pointer", label: locale === "vi" ? "Con trỏ" : "Pointer" },
-                          { value: "ambient", label: locale === "vi" ? "Quỹ đạo" : "Orbit" },
+                          { value: "fixed", label: locale === "vi" ? "Kéo tay" : "Manual", disabled: lightLocked },
+                          { value: "pointer", label: locale === "vi" ? "Con trỏ" : "Pointer", disabled: lightLocked },
+                          { value: "ambient", label: locale === "vi" ? "Quỹ đạo" : "Orbit", disabled: lightLocked },
                         ]}
                       />
                     </div>

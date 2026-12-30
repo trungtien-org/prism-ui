@@ -12,6 +12,7 @@ import {
   type PrismIconName,
 } from "@trungtien-org/prism-ui";
 import { COPY, type Locale } from "../i18n/translations";
+import { copyTextSafely } from "../lib/clipboard";
 
 interface IconsPageProps {
   locale: Locale;
@@ -25,7 +26,17 @@ export function IconsPage({ locale }: IconsPageProps) {
   const { playSound } = usePrism();
   const [query, setQuery] = React.useState("");
   const [size, setSize] = React.useState<16 | 20 | 24 | 28>(20);
-  const [copied, setCopied] = React.useState<string>("");
+  const [copyState, setCopyState] = React.useState<{
+    id: string;
+    status: "copied" | "error";
+  } | null>(null);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -33,11 +44,21 @@ export function IconsPage({ locale }: IconsPageProps) {
     return PRISM_ICON_NAMES.filter((name) => name.toLowerCase().includes(q));
   }, [query]);
 
-  const copyValue = (id: string, value: string) => {
-    void navigator.clipboard?.writeText(value);
-    playSound("confirm");
-    setCopied(id);
-    window.setTimeout(() => setCopied(""), 1500);
+  const copyValue = async (id: string, value: string) => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const ok = await copyTextSafely(value);
+    if (ok) {
+      playSound("confirm");
+      setCopyState({ id, status: "copied" });
+      timerRef.current = setTimeout(() => setCopyState(null), 1500);
+    } else {
+      playSound("error");
+      setCopyState({ id, status: "error" });
+      timerRef.current = setTimeout(() => setCopyState(null), 3000);
+    }
   };
 
   return (
@@ -114,12 +135,14 @@ export function IconsPage({ locale }: IconsPageProps) {
           {filtered.map((iconName: PrismIconName) => {
             const IconComponent = PRISM_ICONS[iconName];
             const jsx = `<${iconName} size={${size}} />`;
-            const isCopied = copied === iconName;
+            const itemStatus = copyState?.id === iconName ? copyState.status : "idle";
             return (
               <button
                 key={iconName}
                 type="button"
-                onClick={() => copyValue(iconName, jsx)}
+                onClick={() => {
+                  void copyValue(iconName, jsx);
+                }}
                 title={jsx}
                 className="prism-doc-surface prism-interactive prism-press-chip prism-focus-ring flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[var(--prism-radius-md)] p-4 text-center"
               >
@@ -127,11 +150,15 @@ export function IconsPage({ locale }: IconsPageProps) {
                   <IconComponent size={size} />
                 </span>
                 <span className="prism-mono w-full truncate text-[11px] font-medium text-[var(--prism-fg-secondary)]">
-                  {isCopied
+                  {itemStatus === "copied"
                     ? locale === "vi"
                       ? "Đã chép JSX"
                       : "Copied JSX"
-                    : iconName.replace(/Icon$/, "")}
+                    : itemStatus === "error"
+                      ? locale === "vi"
+                        ? "Lỗi sao chép"
+                        : "Copy failed"
+                      : iconName.replace(/Icon$/, "")}
                 </span>
               </button>
             );

@@ -100,6 +100,7 @@ import {
   usePrism,
 } from "@trungtien-org/prism-ui";
 import type { ShowcaseItem } from "./showcase-types";
+import { copyTextSafely } from "../lib/clipboard";
 
 function ActionButtonDemo({ locale }: { locale: "en" | "vi" }) {
   return (
@@ -274,12 +275,8 @@ function ContextMenuDemo() {
 
   const copyCss = async () => {
     const css = `[data-prism-theme="${theme}"][data-prism-mode="${mode}"]`;
-    try {
-      await navigator.clipboard.writeText(css);
-      setCopyNote(`Copied: ${css}`);
-    } catch {
-      setCopyNote("Clipboard unavailable");
-    }
+    const ok = await copyTextSafely(css);
+    setCopyNote(ok ? `Copied: ${css}` : "Copy failed — clipboard unavailable");
   };
 
   return (
@@ -296,7 +293,7 @@ function ContextMenuDemo() {
           id: "reset",
           label: "Reset Light Angle (135°)",
           separatorBefore: true,
-          onSelect: () => setLightVector({ x: 24, y: 22, angle: 135 }),
+          onSelect: () => setLightVector({ x: 26, y: 26, angle: 135 }),
         },
       ]}
     >
@@ -2263,12 +2260,16 @@ function DropdownMenuDemo({ locale }: { locale: "en" | "vi" }) {
 
   const copyRegistryUrl = async () => {
     const url = "https://trungtien-org.github.io/prism-ui/r/dropdown-menu.json";
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopyStatus(locale === "vi" ? "Đã chép URL thật" : "Copied real URL");
-    } catch {
-      setCopyStatus(locale === "vi" ? "Trình duyệt chặn clipboard" : "Clipboard denied");
-    }
+    const ok = await copyTextSafely(url);
+    setCopyStatus(
+      ok
+        ? locale === "vi"
+          ? "Đã chép URL thật"
+          : "Copied real URL"
+        : locale === "vi"
+          ? "Lỗi sao chép — trình duyệt chặn clipboard"
+          : "Copy failed — clipboard denied",
+    );
   };
 
   return (
@@ -2341,12 +2342,16 @@ function CommandPaletteDemo({ locale }: { locale: "en" | "vi" }) {
 
   const copyInstall = async () => {
     const cmd = "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json";
-    try {
-      await navigator.clipboard.writeText(cmd);
-      setCopyFeedback(locale === "vi" ? "Đã chép lệnh cài vào clipboard" : "Copied install command to clipboard");
-    } catch {
-      setCopyFeedback(locale === "vi" ? "Trình duyệt chặn clipboard" : "Clipboard unavailable");
-    }
+    const ok = await copyTextSafely(cmd);
+    setCopyFeedback(
+      ok
+        ? locale === "vi"
+          ? "Đã chép lệnh cài vào clipboard"
+          : "Copied install command to clipboard"
+        : locale === "vi"
+          ? "Lỗi sao chép — trình duyệt chặn clipboard"
+          : "Copy failed — clipboard unavailable",
+    );
   };
 
   return (

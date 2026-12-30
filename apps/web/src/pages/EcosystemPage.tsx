@@ -14,6 +14,7 @@ import {
 } from "@trungtien-org/prism-ui";
 import skillsCatalog from "../../../../skills/catalog.json";
 import { COPY, type Locale } from "../i18n/translations";
+import { copyTextSafely } from "../lib/clipboard";
 
 interface EcosystemPageProps {
   locale: Locale;
@@ -32,12 +33,26 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
   const t = COPY[locale];
   const [query, setQuery] = React.useState("");
   const [kindFilter, setKindFilter] = React.useState<"all" | "executable" | "playbook">("all");
-  const [copiedId, setCopiedId] = React.useState<string>("");
+  const [copyState, setCopyState] = React.useState<{
+    id: string;
+    status: "copied" | "error";
+  } | null>(null);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const copyText = (id: string, text: string) => {
-    void navigator.clipboard?.writeText(text);
-    setCopiedId(id);
-    window.setTimeout(() => setCopiedId(""), 1600);
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const copyText = async (id: string, text: string) => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const ok = await copyTextSafely(text);
+    setCopyState({ id, status: ok ? "copied" : "error" });
+    timerRef.current = setTimeout(() => setCopyState(null), ok ? 1600 : 3000);
   };
 
   const filteredSkills = React.useMemo(() => {
@@ -132,17 +147,27 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
             <Button
               size="xs"
               variant="soft"
-              onClick={() => copyText("mcp", MCP_SNIPPET)}
+              onClick={() => {
+                void copyText("mcp", MCP_SNIPPET);
+              }}
             >
-              {copiedId === "mcp" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+              {copyState?.id === "mcp" && copyState.status === "copied" ? (
+                <CheckIcon size={12} />
+              ) : (
+                <CopyIcon size={12} />
+              )}
               <span>
-                {copiedId === "mcp"
+                {copyState?.id === "mcp" && copyState.status === "copied"
                   ? locale === "vi"
                     ? "Đã chép"
                     : "Copied"
-                  : locale === "vi"
-                    ? "Chép JSON"
-                    : "Copy JSON"}
+                  : copyState?.id === "mcp" && copyState.status === "error"
+                    ? locale === "vi"
+                      ? "Lỗi sao chép"
+                      : "Copy failed"
+                    : locale === "vi"
+                      ? "Chép JSON"
+                      : "Copy JSON"}
               </span>
             </Button>
           </div>
