@@ -25,18 +25,42 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
   const { playSound } = usePrism();
   const { navigate, hrefFor } = useRouter();
   const [showCode, setShowCode] = React.useState(false);
-  const [copiedCli, setCopiedCli] = React.useState(false);
+  const [copiedCli, setCopiedCli] = React.useState<"idle" | "copied" | "error">("idle");
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
 
   const handleCopyCli = async () => {
-    try {
-      await navigator.clipboard.writeText(shadcnCmd);
-    } catch {
-      // ignore in headless/non-https
+    let ok = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(shadcnCmd);
+        ok = true;
+      } catch {
+        ok = false;
+      }
     }
-    playSound("confirm");
-    setCopiedCli(true);
-    window.setTimeout(() => setCopiedCli(false), 1500);
+    if (!ok && typeof document !== "undefined") {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = shadcnCmd;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
+      playSound("confirm");
+      setCopiedCli("copied");
+    } else {
+      playSound("error");
+      setCopiedCli("error");
+    }
+    window.setTimeout(() => setCopiedCli("idle"), 1600);
   };
 
   return (
@@ -96,11 +120,15 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
               aria-label={locale === "vi" ? `Chép lệnh cài ${item.slug}` : `Copy install command for ${item.slug}`}
               className="prism-press-chip prism-touch-target prism-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--prism-border)] bg-[var(--prism-surface-solid)] px-2.5 text-xs font-medium text-[var(--prism-fg-secondary)] transition-colors hover:border-[var(--prism-border-strong)] hover:text-[var(--prism-fg)]"
             >
-              {copiedCli ? (
+              {copiedCli === "copied" ? (
                 <>
                   <CheckIcon size={12} className="text-[var(--prism-success)]" />
                   <span>{locale === "vi" ? "Đã chép" : "Copied"}</span>
                 </>
+              ) : copiedCli === "error" ? (
+                <span className="text-[var(--prism-danger)]">
+                  {locale === "vi" ? "Lỗi chép" : "Failed"}
+                </span>
               ) : (
                 <>
                   <TerminalIcon size={12} />

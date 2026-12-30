@@ -60,8 +60,9 @@ export function CopyField({
   className,
 }: CopyFieldProps) {
   const { playSound } = usePrism();
-  const [copied, setCopied] = React.useState(false);
+  const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
   const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copied = copyStatus === "copied";
 
   React.useEffect(() => {
     return () => {
@@ -70,12 +71,17 @@ export function CopyField({
   }, []);
 
   const handleCopy = async () => {
-    await writeClipboardText(value);
-    setCopied(true);
-    playSound("confirm");
-    onCopy?.(value);
+    const ok = await writeClipboardText(value);
+    if (ok) {
+      setCopyStatus("copied");
+      playSound("confirm");
+      onCopy?.(value);
+    } else {
+      setCopyStatus("error");
+      playSound("error");
+    }
     if (timerRef.current !== null) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setCopied(false), 1600);
+    timerRef.current = setTimeout(() => setCopyStatus("idle"), 1800);
   };
 
   const handleDoubleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -134,16 +140,20 @@ export function CopyField({
           aria-label={copied ? `${copiedLabel} ${value}` : `${copyLabel} ${value}`}
           className={cn(
             "prism-press-chip prism-touch-target prism-focus-ring inline-flex h-8 min-w-[4.75rem] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--prism-radius-xs)] px-2.5 text-xs font-semibold leading-snug transition-colors duration-[var(--prism-duration-fast)] ease-[var(--prism-ease-out)]",
-            copied
+            copyStatus === "copied"
               ? "bg-[var(--prism-success-soft)] text-[var(--prism-success)]"
-              : "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--prism-accent)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--prism-accent-fg)]",
+              : copyStatus === "error"
+                ? "bg-[var(--prism-danger-soft)] text-[var(--prism-danger)]"
+                : "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--prism-accent)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--prism-accent-fg)]",
           )}
         >
-          {copied ? (
+          {copyStatus === "copied" ? (
             <>
               <CheckIcon size={13} aria-hidden="true" />
               <span>{copiedLabel}</span>
             </>
+          ) : copyStatus === "error" ? (
+            <span>Copy failed</span>
           ) : (
             <>
               <CopyIcon size={13} aria-hidden="true" />
@@ -153,7 +163,7 @@ export function CopyField({
         </button>
 
         <span className="sr-only" aria-live="polite">
-          {copied ? copiedLabel : ""}
+          {copyStatus === "copied" ? copiedLabel : copyStatus === "error" ? "Copy failed" : ""}
         </span>
       </div>
     </div>

@@ -97,6 +97,7 @@ import {
   Tooltip,
   TrendUpIcon,
   ZapIcon,
+  usePrism,
 } from "@trungtien-org/prism-ui";
 import type { ShowcaseItem } from "./showcase-types";
 
@@ -267,23 +268,50 @@ function SecretFieldDemo() {
 }
 
 function ContextMenuDemo() {
-  const [lastAction, setLastAction] = React.useState("Right-click inside the glass pad");
+  const { theme, mode, setLightVector } = usePrism();
+  const [specularOn, setSpecularOn] = React.useState(true);
+  const [copyNote, setCopyNote] = React.useState("");
+
+  const copyCss = async () => {
+    const css = `[data-prism-theme="${theme}"][data-prism-mode="${mode}"]`;
+    try {
+      await navigator.clipboard.writeText(css);
+      setCopyNote(`Copied: ${css}`);
+    } catch {
+      setCopyNote("Clipboard unavailable");
+    }
+  };
+
   return (
     <ContextMenu
       items={[
-        { id: "copy", label: "Copy Token CSS", shortcut: "⌘C", onSelect: () => setLastAction("Copied Token CSS") },
-        { id: "rim", label: "Enable Specular Rim", checked: true, onSelect: () => setLastAction("Toggled Specular Rim") },
-        { id: "reset", label: "Reset Light Angle", separatorBefore: true, onSelect: () => setLastAction("Reset Light Angle") },
-        { id: "clear", label: "Clear Stage", danger: true, onSelect: () => setLastAction("Cleared Stage") },
+        { id: "copy", label: "Copy Token Selector", shortcut: "⌘C", onSelect: () => { void copyCss(); } },
+        {
+          id: "rim",
+          label: specularOn ? "Disable Specular Rim" : "Enable Specular Rim",
+          checked: specularOn,
+          onSelect: () => setSpecularOn((v) => !v),
+        },
+        {
+          id: "reset",
+          label: "Reset Light Angle (135°)",
+          separatorBefore: true,
+          onSelect: () => setLightVector({ x: 24, y: 22, angle: 135 }),
+        },
       ]}
     >
-      <div className="prism-surface flex h-24 w-full flex-col items-center justify-center gap-1 rounded-2xl border-dashed text-center">
+      <div
+        data-specular-enabled={String(specularOn)}
+        className={`prism-surface flex h-24 w-full flex-col items-center justify-center gap-1 rounded-2xl border-dashed text-center ${
+          specularOn ? "prism-specular-card" : ""
+        }`}
+      >
         <span className="text-xs font-semibold text-[var(--prism-fg)]">
-          Right-Click Optical Surface
+          Right-Click Optical Surface · Rim: {specularOn ? "ON" : "OFF"}
         </span>
-        <span className="prism-mono text-[11px] text-[var(--prism-accent)]">
-          {lastAction}
-        </span>
+        {copyNote ? (
+          <span className="prism-mono text-[11px] text-[var(--prism-accent)]">{copyNote}</span>
+        ) : null}
       </div>
     </ContextMenu>
   );
@@ -2228,76 +2256,134 @@ function TooltipDemo({ locale }: { locale: "en" | "vi" }) {
 }
 
 function DropdownMenuDemo({ locale }: { locale: "en" | "vi" }) {
-  const [lastAction, setLastAction] = React.useState<string>("");
+  const { lightVector, setLightMode, setLightVector } = usePrism();
+  const initialCache = ["optical-card.json", "spatial-toolbar.json", "tokens.css"];
+  const [cacheItems, setCacheItems] = React.useState<string[]>(initialCache);
+  const [copyStatus, setCopyStatus] = React.useState<string>("");
+
+  const copyRegistryUrl = async () => {
+    const url = "https://trungtien-org.github.io/prism-ui/r/dropdown-menu.json";
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopyStatus(locale === "vi" ? "Đã chép URL thật" : "Copied real URL");
+    } catch {
+      setCopyStatus(locale === "vi" ? "Trình duyệt chặn clipboard" : "Clipboard denied");
+    }
+  };
+
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <DropdownMenu
-        trigger={<Button variant="glass" size="sm">Surface Actions ▾</Button>}
-        items={[
-          {
-            id: "copy",
-            label: "Copy Registry URL",
-            shortcut: "⌘C",
-            onSelect: () => setLastAction(locale === "vi" ? "Đã chọn: Chép URL" : "Selected: Copy URL"),
-          },
-          {
-            id: "light",
-            label: "Calibrate Light Rig",
-            shortcut: "⌘L",
-            onSelect: () => setLastAction(locale === "vi" ? "Đã chọn: Cân sáng" : "Selected: Calibrate Light"),
-          },
-          {
-            id: "del",
-            label: "Clear Cache",
-            danger: true,
-            onSelect: () => setLastAction(locale === "vi" ? "Đã xóa bộ đệm mẫu" : "Cleared local demo cache"),
-          },
-        ]}
-      />
-      {lastAction ? (
-        <span className="prism-mono text-xs text-[var(--prism-accent)]">{lastAction}</span>
-      ) : null}
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <DropdownMenu
+          trigger={<Button variant="glass" size="sm">Surface Actions ▾</Button>}
+          items={[
+            {
+              id: "copy",
+              label: "Copy Registry URL",
+              shortcut: "⌘C",
+              onSelect: () => {
+                void copyRegistryUrl();
+              },
+            },
+            {
+              id: "light",
+              label: "Rotate Light +45°",
+              shortcut: "⌘L",
+              onSelect: () => {
+                setLightMode("fixed");
+                setLightVector({ angle: (Math.round(lightVector.angle) + 45) % 360 });
+              },
+            },
+            {
+              id: "del",
+              label: `Clear Demo Cache (${cacheItems.length})`,
+              danger: true,
+              onSelect: () => setCacheItems([]),
+            },
+          ]}
+        />
+        <span className="prism-mono text-xs text-[var(--prism-muted)]">
+          {Math.round(lightVector.angle)}°{copyStatus ? ` · ${copyStatus}` : ""}
+        </span>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5" data-dropdown-cache-count={cacheItems.length}>
+          {cacheItems.length > 0 ? (
+            cacheItems.map((entry) => (
+              <Badge key={entry} variant="glass" className="prism-mono text-[11px]">
+                {entry}
+              </Badge>
+            ))
+          ) : (
+            <span className="text-[var(--prism-muted)]">
+              {locale === "vi" ? "Bộ đệm mẫu trống (0 mục)" : "Demo cache empty (0 items)"}
+            </span>
+          )}
+        </div>
+        {cacheItems.length === 0 ? (
+          <button
+            type="button"
+            onClick={() => setCacheItems(initialCache)}
+            className="prism-focus-ring cursor-pointer text-[var(--prism-accent)] underline"
+          >
+            {locale === "vi" ? "Khôi phục 3 mục" : "Restore 3 items"}
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }
 
 function CommandPaletteDemo({ locale }: { locale: "en" | "vi" }) {
-  const [executed, setExecuted] = React.useState<string>("");
+  const { theme, mode, setTheme, toggleMode } = usePrism();
+  const [copyFeedback, setCopyFeedback] = React.useState<string>("");
+
+  const copyInstall = async () => {
+    const cmd = "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json";
+    try {
+      await navigator.clipboard.writeText(cmd);
+      setCopyFeedback(locale === "vi" ? "Đã chép lệnh cài vào clipboard" : "Copied install command to clipboard");
+    } catch {
+      setCopyFeedback(locale === "vi" ? "Trình duyệt chặn clipboard" : "Clipboard unavailable");
+    }
+  };
+
   return (
     <div className="flex flex-col gap-2.5">
       <CommandPalette
         items={[
           {
-            id: "1",
-            label: "Add OpticalCard",
-            description: "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+            id: "ceramic",
+            label: "Switch Material -> Ceramic",
+            description: "Applies data-prism-theme='ceramic' immediately",
             shortcut: "⌘1",
-            onSelect: () => setExecuted("npx shadcn@latest add .../optical-card.json"),
+            onSelect: () => setTheme("ceramic"),
           },
           {
-            id: "2",
-            label: "Launch MCP Server",
-            description: "prism-ui mcp",
-            shortcut: "⌘M",
-            onSelect: () => setExecuted("prism-ui mcp (stdio JSON-RPC 2.0)"),
+            id: "mode",
+            label: "Toggle Light / Dark Studio",
+            description: "Flips data-prism-mode between light and dark",
+            shortcut: "⌘D",
+            onSelect: () => toggleMode(),
+          },
+          {
+            id: "copy",
+            label: "Copy OpticalCard Command",
+            description: "Writes real npx shadcn@latest add command to clipboard",
+            shortcut: "⌘C",
+            onSelect: () => {
+              void copyInstall();
+            },
           },
         ]}
       />
-      {executed ? (
-        <div className="flex items-center justify-between gap-2 text-xs text-[var(--prism-fg-secondary)]">
-          <span className="prism-mono truncate">
-            {locale === "vi" ? "Đã chạy mẫu: " : "Executed (demo): "}
-            {executed}
-          </span>
-          <button
-            type="button"
-            onClick={() => setExecuted("")}
-            className="prism-focus-ring shrink-0 cursor-pointer text-[var(--prism-muted)] underline"
-          >
-            {locale === "vi" ? "Xóa" : "Clear"}
-          </button>
-        </div>
-      ) : null}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--prism-muted)]">
+        <span className="prism-mono">
+          Active: {theme} / {mode}
+          {copyFeedback ? ` · ${copyFeedback}` : ""}
+        </span>
+      </div>
     </div>
   );
 }

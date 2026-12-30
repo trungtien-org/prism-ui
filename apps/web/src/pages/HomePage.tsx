@@ -61,11 +61,12 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
   } = usePrism();
   const { navigate, hrefFor } = useRouter();
 
-  // Studio bench toolbar state
+  // Studio bench toolbar state (reticle off by default so sculpture leads)
   const [activeTool, setActiveTool] = React.useState<"light" | "refraction" | "reticle" | "split">("light");
-  const [showReticle, setShowReticle] = React.useState(true);
+  const [showReticle, setShowReticle] = React.useState(false);
   const [showSplit, setShowSplit] = React.useState(false);
   const [showLens, setShowLens] = React.useState(true);
+  const [lightLocked, setLightLocked] = React.useState(false);
   const [studioResetSignal, setStudioResetSignal] = React.useState(0);
 
   // Real interactive Photo & Surface Grading vignette state
@@ -92,9 +93,10 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
     setReducedTransparency(false);
     setReducedMotion(false);
     setActiveTool("light");
-    setShowReticle(true);
+    setShowReticle(false);
     setShowLens(true);
     setShowSplit(false);
+    setLightLocked(false);
     setStudioResetSignal((n) => n + 1);
   };
 
@@ -174,9 +176,9 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        {/* Studio Bench (8 cols optical chamber) + Docked Minimal Inspector (4 cols, thumb-reach on mobile) */}
-        <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12">
-          <div className="flex min-w-0 lg:col-span-8">
+        {/* Studio Bench (8 cols sticky on mobile so adjustments stay visible!) + Docked Minimal Inspector (4 cols) */}
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:items-stretch">
+          <div className="sticky top-14 z-20 flex min-w-0 lg:static lg:z-auto lg:col-span-8">
             <OpticalStudioBench
               locale={locale}
               activeTool={activeTool}
@@ -187,6 +189,8 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
               onToggleSplit={() => setShowSplit((v) => !v)}
               showLens={showLens}
               onToggleLens={() => setShowLens((v) => !v)}
+              lightLocked={lightLocked}
+              onToggleLock={() => setLightLocked((v) => !v)}
               resetSignal={studioResetSignal}
             />
           </div>
@@ -224,6 +228,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
                         max={360}
                         step={5}
                         unit="°"
+                        disabled={lightLocked}
                         onValueChange={setAngleFromSlider}
                       />
                       <DepthSlider
@@ -716,7 +721,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="accent">{theme}</Badge>
                   <Badge variant="glass">{mode}</Badge>
-                  <Badge variant="success">AA</Badge>
+                  <Badge variant="glass">{refraction}</Badge>
                 </div>
               </TabsContent>
               <TabsContent value="confirm" className="pt-2">

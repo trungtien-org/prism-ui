@@ -1541,7 +1541,7 @@
       "name": "export-panel",
       "type": "registry:block",
       "title": "ExportPanel",
-      "description": "Multi-format optical token and component exporter supporting CSS Tokens, JSON, Tailwind v4, and React JSX with live preview and clipboard feedback.",
+      "description": "Multi-format optical token and component exporter supporting CSS Tokens, JSON, React JSX, and CLI with live Light Rig sync, real clipboard feedback, and file download.",
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/prism-ui/r/button.json",

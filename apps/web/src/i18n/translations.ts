@@ -109,9 +109,9 @@ export const COPY: Record<Locale, CopyDictionary> = {
     },
     hero: {
       badge: "Optical Surface Studio",
-      title: "Optical surfaces shaped by real light.",
+      title: "Optical surfaces shaped by directional light.",
       subtitle:
-        "Pick a physical material, drag the studio key light, and test real React 19 & Tailwind v4 components — Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian.",
+        "Pick a physical material, drag the studio key light, and test React 19 & Tailwind v4 components — Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian.",
       ctaPrimary: "Browse Components",
       ctaSecondary: "App Templates",
       installHint: "Install directly into any shadcn + Tailwind v4 project:",
@@ -210,7 +210,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     },
     hero: {
       badge: "Phòng Hiệu Chỉnh Quang Học",
-      title: "Bề mặt quang học định hình bởi ánh sáng thật.",
+      title: "Bề mặt quang học phản ứng theo hướng sáng.",
       subtitle:
         "Chọn chất liệu vật lý, kéo hướng đèn studio và thử trực tiếp các thành phần React 19 & Tailwind v4 — Kính Lỏng, Mica Mờ, Gốm Men Lì, Nhôm CNC và Đá Đen.",
       ctaPrimary: "Xem Danh mục",

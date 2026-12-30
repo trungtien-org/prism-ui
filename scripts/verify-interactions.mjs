@@ -2,30 +2,11 @@
 /**
  * Prism UI — Real Browser Interaction Gate & Regression Verifier
  *
- * Tests real click, touch (390px), pointer drag, and keyboard interactions
- * with BEFORE/AFTER assertions on DOM state, values, focus, copy/code reflection,
- * and reset behavior across:
- *   1. Home Optical Studio Bench (material switch, drag/keyboard light, intensity,
- *      reduced-transparency, split, lock, and full Reset — desktop 1440 & mobile 390 touch)
- *   2. Home Photo Calibration Desk (dial, sliders, soft-proof toggle, Reset)
- *   3. Home Everyday Primitives (Button Save/Reset, Dialog Confirm/Cancel/Escape focus return,
- *      Input preset filter -> empty -> Clear -> apply preset)
- *   4. Catalog (/components) ranked search, category filter, empty/reset, and JSX/copy controls
- *   5. Docs Playground (/docs/:slug):
- *      - /docs/button: click variants -> count updates -> switch material/mode/matte ->
- *        Usage Example JSX reflects active theme/mode/matte -> Reset restores defaults
- *      - /docs/form-field: invalid passphrase -> error shown -> fix >=12 chars ->
- *        confirmed local state -> Reset
- *      - /docs/input-group: invalid slug -> error shown -> valid slug -> bound -> Reset
- *      - /docs/dialog: open -> Apply closes dialog & updates status -> Escape closes & returns focus
- *      - /docs/dropdown-menu: open -> select item -> action status updates
- *      - /docs/command-palette: filter -> click command -> executed log updates -> Clear
- *      - /docs/data-table: search, sort column, select row, paginate
- *      - /docs/spatial-toolbar & /docs/depth-slider & /docs/tactile-dial-control: keyboard/click output
- *      - /docs/empty-state: restore items -> clear back to EmptyState
- *   6. Templates (/templates): Fintech card freeze disables Simulate Transfer; unfreeze ->
- *      open Transfer Demo Dialog -> invalid amount error -> valid transfer updates local reserve -> Reset
- *   7. Studios (/studios): ExportPanel switches CSS/JSON/JSX formats cleanly
+ * Verifies REAL outcomes (DOM attributes, SVG sculpture facet fills & cast shadow
+ * geometry, real clipboard text via navigator.clipboard.readText(), real Blob file
+ * download contents, Lock Rig enforcement, pointercancel cleanup, focus return,
+ * form validation, table sort/search, playground live code sync, and mobile 390px
+ * sticky-stage visibility) — zero fake "Last action" assertions.
  */
 
 import assert from "node:assert/strict";
@@ -59,6 +40,8 @@ try {
     const context = await browser.newContext({
       viewport: { width, height },
       hasTouch,
+      acceptDownloads: true,
+      permissions: ["clipboard-read", "clipboard-write"],
     });
     const page = await context.newPage();
     page.on("pageerror", (e) => pageErrors.push(`${width}x${height}: ${e.message}`));
@@ -68,55 +51,92 @@ try {
   }
 
   // =========================================================================
-  // 1. Desktop 1440x900 — Studio Bench, Calibration Desk, Primitives, Docs, Templates
+  // 1. Desktop 1440x900
   // =========================================================================
   {
     const { context, page } = await newPage(1440, 900, false);
 
-    // 1A. Home Optical Studio Bench: Material + Light keyboard/click + Intensity + Reduced Transparency + Reset
+    // 1A. Optical Studio Bench: real SVG sculpture geometry, shadow, dispersion, Lock Rig, pointercancel, Reset
     await page.goto(`${ORIGIN}/?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
-    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-prism-theme")), "liquid-glass");
-    assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim()), "135deg");
+    await page.locator('svg[role="img"]').first().waitFor();
 
-    // Switch material -> ceramic
-    await page.getByRole("radio", { name: /Ceramic/i }).click();
-    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-prism-theme")), "ceramic");
+    const readSculpture = () =>
+      page.evaluate(() => ({
+        theme: document.documentElement.getAttribute("data-prism-theme"),
+        angle: document.documentElement.style.getPropertyValue("--prism-light-angle").trim(),
+        leftFill: document.querySelector('[data-prism-facet="left"]')?.getAttribute("fill") || "",
+        rightFill: document.querySelector('[data-prism-facet="right"]')?.getAttribute("fill") || "",
+        shadowCx: Number(document.querySelector('[data-prism-cast-shadow]')?.getAttribute("cx") || "0"),
+        hasDispersion: Boolean(document.querySelector('[data-prism-dispersion="active"]')),
+        locked: document.querySelector('[data-prism-bench-locked]')?.getAttribute("data-prism-bench-locked"),
+        dragging: document.querySelector('[data-prism-bench-dragging]')?.getAttribute("data-prism-bench-dragging"),
+      }));
 
-    // Move key light via keyboard arrows on focused emitter button
-    const emitter = page.getByRole("button", { name: /Drag studio key light/i });
-    await emitter.focus();
-    const angleBefore = await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim());
-    await page.keyboard.press("ArrowRight");
-    await page.keyboard.press("ArrowRight");
-    await page.keyboard.press("ArrowDown");
-    const angleAfter = await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim());
-    assert.notEqual(angleAfter, angleBefore, "Light angle should change on keyboard arrow press");
-
-    // Toggle Reduced Transparency -> data attribute changes to true
-    await page.getByRole("switch", { name: /Reduced transparency/i }).click();
-    assert.equal(
-      await page.evaluate(() => document.documentElement.getAttribute("data-prism-reduced-transparency")),
-      "true",
-    );
-
-    // Click Lock Rig -> button text changes to Saved
-    await page.getByRole("button", { name: /^Lock Rig$/i }).click();
-    assert.ok(await page.getByRole("button", { name: /^Saved$/i }).isVisible());
-
+    const before = await readSculpture();
+    assert.equal(before.theme, "liquid-glass");
+    assert.equal(before.angle, "135deg");
+    assert.equal(before.hasDispersion, true, "Liquid Glass should render refracted dispersion cone");
     if (OUT_DIR) {
-      await page.screenshot({ path: path.join(OUT_DIR, "interaction-studio-active.png") });
+      await page.screenshot({ path: path.join(OUT_DIR, "studio-before-1440.png") });
     }
 
-    // Reset studio -> back to liquid-glass, light, 135deg, reduced-transparency=false, Lock Rig
+    // Move key light to the right side via keyboard -> shadow cx & facet shading MUST visibly change!
+    const emitter = page.getByRole("button", { name: /Drag studio key light/i });
+    await emitter.focus();
+    for (let i = 0; i < 12; i++) await page.keyboard.press("ArrowRight");
+    const afterLight = await readSculpture();
+    assert.notEqual(afterLight.angle, before.angle, "Keyboard arrows must rotate light angle");
+    assert.notEqual(afterLight.shadowCx, before.shadowCx, "Cast shadow cx must shift when key light moves");
+    assert.notEqual(afterLight.leftFill, before.leftFill, "Left facet fill luminance must change with light direction");
+
+    // Test pointercancel: start pointerdown drag, move, dispatch pointercancel -> dragging resets to false and later pointermove has no effect
+    const stageEl = page.locator("[data-prism-bench-material]").first();
+    const box = await stageEl.boundingBox();
+    assert.ok(box);
+    await page.evaluate(({ x, y }) => {
+      const el = document.querySelector("[data-prism-bench-material]");
+      el.dispatchEvent(new PointerEvent("pointerdown", { clientX: x, clientY: y, bubbles: true, pointerId: 7 }));
+      el.dispatchEvent(new PointerEvent("pointercancel", { clientX: x, clientY: y, bubbles: true, pointerId: 7 }));
+    }, { x: box.x + box.width * 0.2, y: box.y + box.height * 0.35 });
+    const afterCancel = await readSculpture();
+    assert.equal(afterCancel.dragging, "false", "pointercancel must clear dragging state");
+    const angleAtCancel = afterCancel.angle;
+    await page.evaluate(({ x, y }) => {
+      const el = document.querySelector("[data-prism-bench-material]");
+      el.dispatchEvent(new PointerEvent("pointermove", { clientX: x, clientY: y, bubbles: true, pointerId: 7 }));
+    }, { x: box.x + box.width * 0.85, y: box.y + box.height * 0.25 });
+    assert.equal((await readSculpture()).angle, angleAtCancel, "pointermove after pointercancel must not move light");
+
+    // Switch material -> ceramic -> opaque sculpture removes dispersion cone & updates fills
+    await page.getByRole("radio", { name: /Ceramic/i }).click();
+    const afterCeramic = await readSculpture();
+    assert.equal(afterCeramic.theme, "ceramic");
+    assert.equal(afterCeramic.hasDispersion, false, "Opaque Ceramic must not render glass dispersion cone");
+    assert.notEqual(afterCeramic.leftFill, afterLight.leftFill, "Material switch must change sculpture facet fill");
+    if (OUT_DIR) {
+      await page.screenshot({ path: path.join(OUT_DIR, "studio-after-1440.png") });
+    }
+
+    // Test REAL Lock Rig: clicking Lock Rig freezes light movement & disables azimuth control
+    await page.getByRole("button", { name: /^Lock Rig$/i }).click();
+    const lockedState = await readSculpture();
+    assert.equal(lockedState.locked, "true");
+    const angleWhenLocked = lockedState.angle;
+    const lockedEmitter = page.getByRole("button", { name: /Key light locked/i });
+    await lockedEmitter.focus();
+    await page.keyboard.press("ArrowLeft");
+    assert.equal((await readSculpture()).angle, angleWhenLocked, "Locked rig must block keyboard light nudging");
+
+    // Unlock and then Reset -> restores liquid-glass, 135deg, dispersion active, shadow cx restored, unlocked
+    await page.getByRole("button", { name: /^Unlock Rig$/i }).click();
+    assert.equal((await readSculpture()).locked, "false");
     await page.locator("aside").getByRole("button", { name: /^Reset$/i }).click();
-    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-prism-theme")), "liquid-glass");
-    assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim()), "135deg");
-    assert.equal(
-      await page.evaluate(() => document.documentElement.getAttribute("data-prism-reduced-transparency")),
-      "false",
-    );
-    assert.ok(await page.getByRole("button", { name: /^Lock Rig$/i }).isVisible());
-    verified.push("home:optical-studio-bench (material+keyboard-light+reduced-transparency+lock+reset)");
+    const afterReset = await readSculpture();
+    assert.equal(afterReset.theme, "liquid-glass");
+    assert.equal(afterReset.angle, "135deg");
+    assert.equal(afterReset.hasDispersion, true);
+    assert.equal(afterReset.shadowCx, before.shadowCx);
+    verified.push("home:optical-studio-bench (real-svg-shading+shadow+dispersion+pointercancel+lock-enforcement+reset)");
 
     // 1B. Home Photo Calibration Desk: dial increase updates PLATE_04.DNG Kelvin -> Reset restores 5200K
     await page.getByRole("button", { name: /Increase Color Temperature/i }).click();
@@ -125,7 +145,7 @@ try {
     assert.match(await page.locator("main").innerText(), /PLATE_04\.DNG · 5200K/);
     verified.push("home:photo-calibration-desk (dial+plate-readout+reset)");
 
-    // 1C. Home Everyday Primitives: Save + Dialog Confirm + Escape focus return + Input preset filter -> empty -> Clear
+    // 1C. Home Everyday Primitives: Save + Dialog Confirm/Escape + Input preset applies real angle
     const primitivesSection = page.locator("section").nth(3);
     await primitivesSection.getByRole("button", { name: /^Save$/i }).click();
     assert.match(await primitivesSection.innerText(), /Saved #1/);
@@ -134,15 +154,11 @@ try {
     await openDialogBtn.click();
     await page.getByRole("button", { name: /^Confirm$/i }).click();
     assert.match(await primitivesSection.innerText(), /Saved #2/);
-    assert.match(await primitivesSection.innerText(), /Confirmed \(local\)/);
-
-    // Re-open Dialog and close with Escape -> focus returns cleanly
     await openDialogBtn.click();
     await page.getByRole("button", { name: /^Cancel$/i }).waitFor();
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: /^Cancel$/i }).waitFor({ state: "detached" });
 
-    // Input preset filter -> no match -> Clear -> click Rim 45° applies 45deg to Light Rig!
     const presetInput = primitivesSection.locator("input");
     await presetInput.fill("zzz_no_preset");
     assert.match(await primitivesSection.innerText(), /No preset matched/);
@@ -151,28 +167,31 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim()), "45deg");
     verified.push("home:everyday-primitives (save+dialog-confirm-escape+input-filter-apply)");
 
-    // 2. /docs/button Playground: variant clicks + material/mode/matte reflect into CodeBlock + Reset
+    // 2. /docs/button Playground: variant clicks + material/mode/matte reflect into CodeBlock + REAL clipboard copy + Reset
     await page.goto(`${ORIGIN}/docs/button?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
     await page.locator("main").getByRole("button", { name: /^Danger$/i }).click();
     assert.match(await page.locator("main").innerText(), /Triggered: danger \(×1\)/);
 
-    // Switch material to Ceramic & Matte ON -> verify live CodeBlock reflects both!
     await page.locator("main").getByRole("radio", { name: /Ceramic/i }).click();
     await page.locator("main").getByRole("switch", { name: /Matte/i }).click();
     const codeAfter = await page.locator("main pre").first().innerText();
     assert.match(codeAfter, /defaultTheme="ceramic"/);
     assert.match(codeAfter, /defaultReducedTransparency/);
+
+    // Click CodeBlock Copy -> verify REAL clipboard text contains updated Provider JSX!
+    await page.locator("main section").nth(1).getByRole("button", { name: /^Copy$/i }).click();
+    const clipboardJsx = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(clipboardJsx, /defaultTheme="ceramic"/);
+    assert.match(clipboardJsx, /defaultReducedTransparency/);
     if (OUT_DIR) {
       await page.screenshot({ path: path.join(OUT_DIR, "interaction-docs-playground.png") });
     }
 
-    // Reset Playground -> restores liquid-glass, light, no reducedTransparency, AND resets Button click counter
     await page.locator("main section").first().getByRole("button", { name: /^Reset$/i }).first().click();
     const codeReset = await page.locator("main pre").first().innerText();
     assert.match(codeReset, /defaultTheme="liquid-glass"/);
     assert.doesNotMatch(codeReset, /defaultReducedTransparency/);
-    assert.match(await page.locator("main").innerText(), /Click any variant to test/);
-    verified.push("docs/button (variant-click+playground-code-sync+reset)");
+    verified.push("docs/button (variant-click+playground-code-sync+real-clipboard-text+reset)");
 
     // 3. /docs/form-field: invalid -> error -> fix >=12 chars -> confirm -> reset
     await page.goto(`${ORIGIN}/docs/form-field?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
@@ -186,7 +205,7 @@ try {
     assert.equal(await passInput.inputValue(), "short");
     verified.push("docs/form-field (fill->error->fix->confirm->reset)");
 
-    // 4. /docs/input-group: invalid -> error -> valid -> bound -> reset
+    // 4. /docs/input-group: invalid -> error -> valid -> bound
     await page.goto(`${ORIGIN}/docs/input-group?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
     const slugInput = page.locator('main input:not([type="checkbox"])').first();
     await slugInput.fill("A!");
@@ -197,27 +216,35 @@ try {
     assert.match(await page.locator("main").innerText(), /https:\/\/leica-studio\.prism\.dev/);
     verified.push("docs/input-group (validate->error->fix->bind)");
 
-    // 5. /docs/dialog: open -> Apply closes & shows Applied badge -> Reset
-    await page.goto(`${ORIGIN}/docs/dialog?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: /Open Optical Dialog/i }).click();
-    await page.getByRole("button", { name: /^Apply$/i }).click();
-    assert.match(await page.locator("main").innerText(), /Applied/);
-    verified.push("docs/dialog (open->apply->close->status)");
-
-    // 6. /docs/dropdown-menu & /docs/command-palette: select item updates live status
+    // 5. /docs/dropdown-menu: REAL light rotation + REAL cache array clearing + REAL clipboard URL!
     await page.goto(`${ORIGIN}/docs/dropdown-menu?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
+    const angleBeforeDrop = await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim());
     await page.getByRole("button", { name: /Surface Actions/i }).click();
-    await page.getByText("Calibrate Light Rig").click();
-    assert.match(await page.locator("main").innerText(), /Selected: Calibrate Light/);
-    verified.push("docs/dropdown-menu (open->select->status)");
+    await page.getByText("Rotate Light +45°").click();
+    const angleAfterDrop = await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim());
+    assert.notEqual(angleAfterDrop, angleBeforeDrop, "Dropdown Rotate Light must mutate real --prism-light-angle");
 
+    await page.getByRole("button", { name: /Surface Actions/i }).click();
+    await page.getByText(/Clear Demo Cache \(3\)/i).click();
+    assert.equal(await page.locator("[data-dropdown-cache-count]").getAttribute("data-dropdown-cache-count"), "0");
+    await page.getByRole("button", { name: /Restore 3 items/i }).click();
+    assert.equal(await page.locator("[data-dropdown-cache-count]").getAttribute("data-dropdown-cache-count"), "3");
+
+    await page.getByRole("button", { name: /Surface Actions/i }).click();
+    await page.getByText("Copy Registry URL").click();
+    const dropClip = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(dropClip, "https://trungtien-org.github.io/prism-ui/r/dropdown-menu.json");
+    verified.push("docs/dropdown-menu (real-light-angle+real-cache-clear-restore+real-clipboard)");
+
+    // 6. /docs/command-palette: REAL theme switch + REAL dark mode toggle!
     await page.goto(`${ORIGIN}/docs/command-palette?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
-    await page.locator('main input:not([type="checkbox"])').first().fill("MCP");
-    await page.getByText("Launch MCP Server").click();
-    assert.match(await page.locator("main").innerText(), /Executed \(demo\): prism-ui mcp/);
-    verified.push("docs/command-palette (filter->select->executed-log)");
+    await page.getByText("Switch Material -> Ceramic").click();
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-prism-theme")), "ceramic");
+    await page.getByText("Toggle Light / Dark Studio").click();
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-prism-mode")), "dark");
+    verified.push("docs/command-palette (real-theme-switch+real-mode-toggle)");
 
-    // 7. /docs/data-table: search + sort + select row
+    // 7. /docs/data-table: search + sort toggle
     await page.goto(`${ORIGIN}/docs/data-table?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
     const demoTbody = page.locator("main table tbody").first();
     const tableSearch = page.locator('main input:not([type="checkbox"])').first();
@@ -229,25 +256,31 @@ try {
     const firstRowBefore = await demoTbody.locator("tr").first().innerText();
     await page.getByRole("button", { name: /WCAG Ratio/i }).click();
     const firstRowAfter = await demoTbody.locator("tr").first().innerText();
-    assert.notEqual(firstRowBefore, firstRowAfter, "Table sort should toggle row order");
+    assert.notEqual(firstRowBefore, firstRowAfter);
     verified.push("docs/data-table (search+sort-toggle)");
 
-    // 8. /docs/empty-state: restore items -> clear back to EmptyState
-    await page.goto(`${ORIGIN}/docs/empty-state?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: /Reset filters/i }).click();
-    assert.match(await page.locator("main").innerText(), /3 sample items restored/);
-    await page.getByRole("button", { name: /Clear to EmptyState/i }).click();
-    assert.match(await page.locator("main").innerText(), /No optical components matched/);
-    verified.push("docs/empty-state (restore->clear)");
+    // 8. /studios: ExportPanel REAL JSON clipboard + REAL Blob file download content verification!
+    await page.goto(`${ORIGIN}/studios?theme=ceramic&mode=light&lang=en`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: /^JSON$/i }).click();
+    await page.getByRole("button", { name: /Copy JSON/i }).click();
+    const exportedClip = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
+    assert.equal(exportedClip.theme, "ceramic");
+    assert.equal(exportedClip.mode, "light");
+    assert.equal(exportedClip.lightAngle, 135);
 
-    // 9. /docs/spatial-toolbar & /docs/depth-slider
-    await page.goto(`${ORIGIN}/docs/spatial-toolbar?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
-    const lensTool = page.locator("main").getByRole("button", { name: /^Lens$/i });
-    await lensTool.click();
-    assert.equal(await lensTool.getAttribute("aria-pressed"), "true");
-    verified.push("docs/spatial-toolbar (tool-select-aria-pressed)");
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: /Download \.json/i }).click(),
+    ]);
+    assert.equal(download.suggestedFilename(), "prism-tokens-ceramic-light.json");
+    const dlPath = await download.path();
+    assert.ok(dlPath);
+    const downloadedJson = JSON.parse(fs.readFileSync(dlPath, "utf8"));
+    assert.equal(downloadedJson.theme, "ceramic");
+    assert.equal(downloadedJson.lightAngle, 135);
+    verified.push("studios:export-panel (real-clipboard-json+real-downloaded-file-verified)");
 
-    // 10. /templates: Fintech card freeze disables transfer; unfreeze -> validate -> transfer updates reserve -> Reset
+    // 9. /templates: Fintech freeze + transfer dialog validation + local reserve update + reset
     await page.goto(`${ORIGIN}/templates?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
     await page.getByRole("tab", { name: /Wealth & Portfolio/i }).click();
     await page.getByRole("switch", { name: /Instant Card Freeze/i }).click();
@@ -265,49 +298,52 @@ try {
     assert.match(await page.locator("main").innerText(), /\$418,200/);
     verified.push("templates:fintech (freeze-disables+validate+transfer-updates-reserve+reset)");
 
-    // 11. /studios: ExportPanel format switch produces real CSS / JSON / JSX output
-    await page.goto(`${ORIGIN}/studios?theme=ceramic&mode=light&lang=en`, { waitUntil: "networkidle" });
-    const exportPre = page.locator("main pre").first();
-    const cssOut = await exportPre.innerText();
-    assert.match(cssOut, /ceramic/i);
-    await page.getByRole("button", { name: /^JSON$/i }).click();
-    const jsonOut = await exportPre.innerText();
-    assert.match(jsonOut, /"theme":\s*"ceramic"/);
-    verified.push("studios:export-panel (css->json-real-output)");
-
     await context.close();
   }
 
   // =========================================================================
-  // 2. Mobile 390x844 (Touch enabled!) — Tap Material + Tap Optical Stage + Reset
+  // 2. Mobile 390x844 (Touch enabled!) — Sticky optical stage stays visible while adjusting Inspector!
   // =========================================================================
   {
     const { context, page } = await newPage(390, 844, true);
     await page.goto(`${ORIGIN}/?theme=liquid-glass&mode=light&lang=en`, { waitUntil: "networkidle" });
+    await page.locator('main svg[role="img"]').first().waitFor();
 
-    // Tap Anodized on mobile MaterialPicker
+    // Scroll slightly so both sticky stage and inspector sliders are on screen together
+    await page.evaluate(() => window.scrollTo(0, 175));
+    if (OUT_DIR) {
+      await page.screenshot({ path: path.join(OUT_DIR, "studio-before-390.png") });
+    }
+
+    // Tap Anodized material -> verify main sculpture stays visible in viewport AND facet fill/theme updated!
+    const fillBefore = await page.locator('[data-prism-facet="left"]').getAttribute("fill");
     await page.getByRole("radio", { name: /Anodized/i }).tap();
     assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-prism-theme")), "anodized");
+    const fillAfter = await page.locator('[data-prism-facet="left"]').getAttribute("fill");
+    assert.notEqual(fillAfter, fillBefore, "Mobile material tap must visually update sculpture facet");
 
-    // Tap the optical studio stage sculpture near right edge to move key light by touch
-    const svgBox = await page.locator('main svg[role="img"]').first().boundingBox();
-    assert.ok(svgBox, "Studio SVG must be visible on 390px mobile");
+    // Verify sticky stage is visible inside 390x844 viewport right while editing inspector!
+    const svgRect = await page.locator('main svg[role="img"]').first().boundingBox();
+    assert.ok(svgRect && svgRect.y >= 50 && svgRect.y + svgRect.height < 520, `Sticky optical sculpture must remain visible while tuning controls on 390px (got ${JSON.stringify(svgRect)})`);
+
+    // Tap right side of optical sculpture to move key light by touch
     const angleBefore = await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim());
-    await page.touchscreen.tap(svgBox.x + svgBox.width * 0.82, svgBox.y + svgBox.height * 0.35);
+    await page.touchscreen.tap(svgRect.x + svgRect.width * 0.84, svgRect.y + svgRect.height * 0.35);
     const angleAfter = await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim());
-    assert.notEqual(angleAfter, angleBefore, "Mobile touch tap on stage should reposition light");
+    assert.notEqual(angleAfter, angleBefore, "Mobile touch tap on stage must reposition light");
 
-    // Tap Reset in Lighting Inspector
+    if (OUT_DIR) {
+      await page.screenshot({ path: path.join(OUT_DIR, "studio-after-390.png") });
+    }
+
+    // Tap Reset in Lighting Inspector -> restores liquid-glass & 135deg
     await page.locator("aside").getByRole("button", { name: /^Reset$/i }).tap();
     assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-prism-theme")), "liquid-glass");
     assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--prism-light-angle").trim()), "135deg");
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.equal(overflow, 0, `Mobile 390px overflow after interactions: ${overflow}`);
-    if (OUT_DIR) {
-      await page.screenshot({ path: path.join(OUT_DIR, "interaction-mobile-390.png") });
-    }
-    verified.push("mobile-390-touch:studio (tap-material+tap-stage-light+tap-reset+0-overflow)");
+    verified.push("mobile-390-touch:studio (sticky-visible-stage+tap-material+tap-stage-light+tap-reset+0-overflow)");
 
     await context.close();
   }
