@@ -34,44 +34,47 @@
 
 ---
 
-## Visual Showcase (`v2.3.0`)
+## Visual Showcase (`v2.4.0`)
 
-Every screenshot below is captured directly from the live `v2.3.0` production build via headless Chromium (`1440×900`):
+Every screenshot below is captured directly from the live `v2.4.0` production build via headless Chromium (`1440×900`, `2x` supersampled):
 
-### 1. Liquid Glass (Dark) — Curved Optical Meniscus, Refractive Stage & 1-Click Material Switcher
-![Prism UI v2.3.0 Liquid Glass Dark Hero](./docs/screenshots/hero-liquid-glass-dark.png)
+### 1. Liquid Glass (Dark) — Restrained Optical Meniscus, 1-Row Material Switcher & `CopyField`
+![Prism UI v2.4.0 Liquid Glass Dark Hero](./docs/screenshots/hero-liquid-glass-dark.png)
 
 ### 2. Five Physical Architectural Materials (`01–05`) — Scoped Native Lighting Studios (`<PrismProvider target="self">`)
-![Prism UI v2.3.0 Five Physical Materials Row](./docs/screenshots/materials-five-row.png)
+![Prism UI v2.4.0 Five Physical Materials Row](./docs/screenshots/materials-five-row.png)
 
-### 3. Exclusive Materials — Japanese Matte Ceramic (Light · Vietnamese) & CNC Anodized Aluminum (Light)
+### 3. New in `v2.4.0` — 12 Optical Micro-Components Bento
+![Prism UI v2.4.0 12 Optical Micro-Components Bento](./docs/screenshots/micro-bento-v24.png)
+
+### 4. Exclusive Materials — Japanese Matte Ceramic (Light · Vietnamese) & CNC Anodized Aluminum (Light)
 <table>
   <tr>
     <td width="50%">
-      <img src="./docs/screenshots/ceramic-light-vi.png" alt="Prism UI v2.3.0 Japanese Ceramic Light Vietnamese" />
+      <img src="./docs/screenshots/ceramic-light-vi.png" alt="Prism UI v2.4.0 Japanese Ceramic Light Vietnamese" />
       <p align="center"><sub><strong>03 Ceramic (Light · VI)</strong> — 100% opaque glazed porcelain, sculpted shadows &amp; diacritic-safe Vietnamese typography</sub></p>
     </td>
     <td width="50%">
-      <img src="./docs/screenshots/anodized-light-cnc.png" alt="Prism UI v2.3.0 CNC Anodized Aluminum Light" />
-      <p align="center"><sub><strong>04 Anodized (Light)</strong> — 100% opaque CNC brushed aluminum with triple-band liquid-metal anisotropic sheen</sub></p>
+      <img src="./docs/screenshots/anodized-light-cnc.png" alt="Prism UI v2.4.0 CNC Anodized Aluminum Light" />
+      <p align="center"><sub><strong>04 Anodized (Light)</strong> — 100% opaque CNC brushed aluminum with refined triple-band liquid-metal anisotropic sheen</sub></p>
     </td>
   </tr>
 </table>
 
-### 4. Dedicated `/docs/:slug` API Pages, Interactive Studios & Full-App Templates
+### 5. Dedicated `/docs/:slug` API Pages, Interactive Studios & Full-App Templates
 <table>
   <tr>
     <td width="33.3%">
-      <img src="./docs/screenshots/docs-optical-card.png" alt="Prism UI v2.3.0 /docs/optical-card API Detail Page" />
-      <p align="center"><sub><strong>/docs/optical-card</strong> — Live material preview, shadcn CLI, deps &amp; auto-extracted Props API</sub></p>
+      <img src="./docs/screenshots/docs-segmented-control.png" alt="Prism UI v2.4.0 /docs/segmented-control API Detail Page" />
+      <p align="center"><sub><strong>/docs/segmented-control</strong> — Live GPU sliding-pill preview, CopyField CLI, OpticalCallout &amp; Props API</sub></p>
     </td>
     <td width="33.3%">
-      <img src="./docs/screenshots/studios-ceramic-light-vi.png" alt="Prism UI v2.3.0 Interactive Optical Studios" />
-      <p align="center"><sub><strong>/studios (VI)</strong> — Live Light Rig, Refraction Lens &amp; CSS/JSON/JSX/CLI Token Exporter</sub></p>
+      <img src="./docs/screenshots/studios-ceramic-light-vi.png" alt="Prism UI v2.4.0 Interactive Optical Studios" />
+      <p align="center"><sub><strong>/studios (VI)</strong> — Crisp active tabs, Light Rig sliding pills, Refraction Lens &amp; Token Exporter</sub></p>
     </td>
     <td width="33.3%">
-      <img src="./docs/screenshots/templates-obsidian-dark.png" alt="Prism UI v2.3.0 Full-App Obsidian Dark Template" />
-      <p align="center"><sub><strong>/templates (Obsidian)</strong> — Spatial AI Workspace, Fintech Wealth &amp; Smart-Home Hub</sub></p>
+      <img src="./docs/screenshots/templates-obsidian-dark.png" alt="Prism UI v2.4.0 Full-App Obsidian Dark Template" />
+      <p align="center"><sub><strong>/templates (Obsidian)</strong> — Fintech Wealth right-aligned tabular numbers, OpticalMeter &amp; OpticalSparkline</sub></p>
     </td>
   </tr>
 </table>
@@ -80,7 +83,7 @@ Every screenshot below is captured directly from the live `v2.3.0` production bu
 
 ## Five Physical Materials × `<PrismProvider>` & `<LightRigProvider>`
 
-Switch materials globally on `<html>` (`target="root"`) or isolate multiple materials side-by-side (`target="self"`) via `data-prism-theme` and `data-prism-mode`. All 101 components read the same `--prism-*` semantic tokens — zero prop changes required.
+Switch materials globally on `<html>` (`target="root"`) or isolate multiple materials side-by-side (`target="self"`) via `data-prism-theme` and `data-prism-mode`. All 113 registry items read the same `--prism-*` semantic tokens — zero prop changes required.
 
 | # | Material | `data-prism-theme` | Exclusive? | Backdrop Optics | Card / Button Radius | Physical & Optical Signature |
 |---|---|---|:-:|---|---:|---|
@@ -261,7 +264,7 @@ Every material × Light/Dark pair is alpha-composited over its real `--prism-bg`
 ### Runtime & Bundle Benchmarks
 - **Initial Docs Entry Chunk:** `25.05 KB` (`9.37 KB` gzip) via `React.lazy` route splitting + Vite `manualChunks`
 - **GPU & Animation Budget:** `0` WebGL2 contexts required; single rAF-throttled Light Rig auto-pauses on `document.hidden`; honors `prefers-reduced-motion` & `prefers-reduced-transparency`
-- **Quality Gates (`npm test`):** `101/101` (100%) live showcase coverage, `101/101` registry integrity (`214` full-URL deps, `0` relative TS imports), `0` Vietnamese diacritic risks, `0` sub-11px fonts, `5/5` Knowns UI Skills checkers (`0` errors on `packages/ui/src`), and `0px` horizontal overflow on `390px` mobile across all 10 combos
+- **Quality Gates (`npm test`):** `113/113` (100%) live showcase coverage, `113/113` registry integrity (`233` full-URL deps, `0` relative TS imports), `0` Vietnamese diacritic risks, `0` sub-11px fonts, `7/7` strict craft/a11y/responsive checkers (`0` issues across both `packages/ui/src` and `apps/web/src`), `0px` horizontal overflow and `>= 16px` mobile inputs across all 10 combos
 
 ---
 
@@ -294,7 +297,7 @@ Prism UI is part of the **`trungtien-org`** open-source React 19 + Tailwind CSS 
 | **Dial UI** | Tactile hardware, industrial design & analog synthesizer controls | [Live Docs](https://trungtien-org.github.io/dial-ui/) | [`trungtien-org/dial-ui`](https://github.com/trungtien-org/dial-ui) |
 | **Folio UI** | Tactile print, paper craft & editorial publication systems | [Live Docs](https://trungtien-org.github.io/folio-ui/) | [`trungtien-org/folio-ui`](https://github.com/trungtien-org/folio-ui) |
 | **Inkwell UI** | Hand-drawn ink, watercolor, drafting, woodblock & chalk art mediums | [Live Docs](https://trungtien-org.github.io/inkwell-ui/) | [`trungtien-org/inkwell-ui`](https://github.com/trungtien-org/inkwell-ui) |
-| **Prism UI** *(this repo)* | Optical glass, pointer Light Rig & 5 physical architectural materials (`101` items) | [Live Docs](https://trungtien-org.github.io/prism-ui/) | [`trungtien-org/prism-ui`](https://github.com/trungtien-org/prism-ui) |
+| **Prism UI** *(this repo)* | Optical glass, pointer Light Rig & 5 physical architectural materials (`113` items) | [Live Docs](https://trungtien-org.github.io/prism-ui/) | [`trungtien-org/prism-ui`](https://github.com/trungtien-org/prism-ui) |
 | **Forma UI** | Swiss graphic, Bauhaus, neo-brutal, high-density TUI & kinetic poster UI | [Live Docs](https://trungtien-org.github.io/forma-ui/) | [`trungtien-org/forma-ui`](https://github.com/trungtien-org/forma-ui) |
 | **Gov UI** | Authoritative, WCAG 2.2 AA/AAA portals for universities & public services | [Live Docs](https://trungtien-org.github.io/gov-ui/) | [`trungtien-org/gov-ui`](https://github.com/trungtien-org/gov-ui) |
 

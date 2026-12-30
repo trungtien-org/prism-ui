@@ -184,7 +184,7 @@ export function Combobox({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full rounded bg-transparent px-1 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] focus-visible:outline-2 focus-visible:outline-[var(--prism-ring)]"
+              className="w-full rounded bg-transparent px-1 text-base sm:text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] focus-visible:outline-2 focus-visible:outline-[var(--prism-ring)]"
             />
           </div>
 

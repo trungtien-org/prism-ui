@@ -135,7 +135,7 @@ export function DataTable<T extends { id: string }>({
                 setPage(1);
               }}
               placeholder={searchPlaceholder}
-              className="w-full bg-transparent text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
+              className="w-full bg-transparent text-base sm:text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
             />
           </div>
         ) : null}

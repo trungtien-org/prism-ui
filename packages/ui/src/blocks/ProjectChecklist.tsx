@@ -123,7 +123,7 @@ export function ProjectChecklist({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Add milestone task..."
-          className="prism-inset h-9 flex-1 rounded-xl px-3 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
+          className="prism-inset h-9 flex-1 rounded-xl px-3 text-base sm:text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]"
         />
         <button
           type="submit"

@@ -34,7 +34,7 @@ export const InputGroup = React.forwardRef<HTMLInputElement, InputGroupProps>(
         <input
           ref={ref}
           className={cn(
-            "h-full w-full min-w-0 bg-transparent px-3 text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]",
+            "h-full w-full min-w-0 bg-transparent px-3 text-base sm:text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)]",
             className,
           )}
           {...props}

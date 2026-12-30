@@ -156,7 +156,7 @@ export function AiPromptConsole({
           onChange={(e) => setInput(e.target.value)}
           placeholder={placeholder}
           aria-label={placeholder}
-          className="prism-inset prism-focus-ring h-10 flex-1 rounded-[var(--prism-radius-sm)] px-3.5 text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)]"
+          className="prism-inset prism-focus-ring h-10 flex-1 rounded-[var(--prism-radius-sm)] px-3.5 text-base sm:text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)]"
         />
         <Button type="submit" variant="primary" size="md">
           <SendIcon size={15} />
