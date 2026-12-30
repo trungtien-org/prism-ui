@@ -24,11 +24,17 @@ const SIZE_MAP = {
   lg: "h-13 w-13 text-base",
 };
 
+const SIZE_PX = {
+  sm: 32,
+  md: 40,
+  lg: 52,
+} as const;
+
 const STATUS_MAP = {
-  online: "bg-emerald-400",
-  busy: "bg-rose-400",
-  away: "bg-amber-400",
-  offline: "bg-slate-400",
+  online: "bg-[var(--prism-success)]",
+  busy: "bg-[var(--prism-danger)]",
+  away: "bg-[var(--prism-warning)]",
+  offline: "bg-[var(--prism-muted)]",
 };
 
 export function Avatar({
@@ -57,12 +63,7 @@ export function Avatar({
         )}
       >
         {src && !failed ? (
-          <img
-            src={src}
-            alt={alt}
-            onError={() => setFailed(true)}
-            className="h-full w-full object-cover"
-          />
+          <img src={src} alt={alt} width={SIZE_PX[size]} height={SIZE_PX[size]} onError={() => setFailed(true)} className="h-full w-full object-cover" />
         ) : (
           <span>{initials}</span>
         )}

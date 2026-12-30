@@ -61,7 +61,7 @@ export function Select({
       <BaseSelect.Trigger
         aria-label={ariaLabel}
         className={cn(
-          "prism-inset prism-focus-ring inline-flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--prism-radius-sm)] px-3.5 text-sm text-[var(--prism-fg)] transition-colors hover:border-[var(--prism-border-strong)] disabled:cursor-not-allowed disabled:opacity-45",
+          "prism-inset prism-focus-ring inline-flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--prism-radius-sm)] px-3.5 text-base sm:text-sm text-[var(--prism-fg)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--prism-border-strong)] disabled:cursor-not-allowed disabled:opacity-45",
           className,
         )}
       >

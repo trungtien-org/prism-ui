@@ -17,9 +17,30 @@ interface ReleaseEntry {
 
 const RELEASES: readonly ReleaseEntry[] = [
   {
+    version: "2.4.0",
+    date: "2026-12-30",
+    tag: "Latest",
+    titleEn: "12 Optical Micro-Components, Tactile Craft Overhaul & Tabs Fix",
+    titleVi: "12 Vi điều khiển Quang học Mới, Đại tu Độ tinh xảo Xúc giác & Sửa Active Tab",
+    highlightsEn: [
+      "Added 12 new zero-bloat optical micro-components (113 total registry items: 3 base + 70 UI + 40 blocks): OpticalSegmentedControl, NumberStepper, StatusDot, OpticalCallout, CopyField, InlineEdit, AvatarGroup, PrismRating, OpticalSparkline, OpticalMeter, SlideToConfirm, and EmptyState.",
+      "Fixed invisible active tab indicator in Tabs.tsx (Base UI v1 uses data-active / aria-selected='true' rather than data-selected).",
+      "Refined all 5 optical material CSS tokens (restrained Anodized highlight & Liquid Glass dark ambient, concentric inner radius tokens, color-scheme sync, transition-storm guard on theme switch, and .prism-well reducing border nesting to <= 2 layers).",
+      "Upgraded tactile & responsive ergonomics: removed hover hit-target lift, added 3-tier press scales (0.97 / 0.94 / 0.90), 44x44px coarse-pointer touch target expansion, 16px mobile inputs, 100dvh + overflow-x: clip, and zero-FOUC inline theme boot script.",
+      "Fixed Avatar img width/height attributes, semantic status tokens, and Badge top-alignment on wrapping labels.",
+    ],
+    highlightsVi: [
+      "Bổ sung 12 vi điều khiển quang học mới (tổng 113 mục registry: 3 base + 70 UI + 40 blocks): OpticalSegmentedControl, NumberStepper, StatusDot, OpticalCallout, CopyField, InlineEdit, AvatarGroup, PrismRating, OpticalSparkline, OpticalMeter, SlideToConfirm và EmptyState.",
+      "Sửa dứt điểm lỗi tab đang chọn vô hình trong Tabs.tsx (Base UI v1 gắn data-active / aria-selected='true' thay vì data-selected).",
+      "Tinh chỉnh tiết chế 5 vật liệu quang học (hạ chói sáng Anodized & ambient Liquid Glass tối, thêm bo góc đồng tâm, đồng bộ color-scheme, cờ chống bão transition khi đổi theme và lớp .prism-well giảm chồng viền <= 2 lớp).",
+      "Nâng cấp công thái học xúc giác & di động: bỏ nhấc -1px khi hover, chuẩn hóa 3 mức nhấn (0.97 / 0.94 / 0.90), vùng chạm 44×44px trên cảm ứng, input 16px mobile, 100dvh + overflow-x: clip và boot script chống chớp FOUC.",
+      "Bổ sung kích thước width/height cho ảnh Avatar, token ngữ nghĩa và căn chấm tròn đầu dòng cho Badge khi xuống hàng.",
+    ],
+  },
+  {
     version: "2.3.0",
     date: "2026-12-29",
-    tag: "Latest",
+    tag: "Optical",
     titleEn: "Competitor Optical Study, Liquid Glass / Acrylic / Anodized Polish & Flagship Docs",
     titleVi: "Soi đối thủ trực tiếp, Tinh chỉnh quang học Kính Lỏng / Mica / Nhôm CNC & Đại tu README",
     highlightsEn: [
@@ -114,7 +135,7 @@ export function ReleasesPage({ locale }: ReleasesPageProps) {
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 pt-8 pb-20">
       <div className="flex flex-col gap-2">
         <Badge variant="accent" dot className="w-fit">
-          CHANGELOG · v2.3.0
+          CHANGELOG · v2.4.0
         </Badge>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.releases.title}
@@ -133,7 +154,7 @@ export function ReleasesPage({ locale }: ReleasesPageProps) {
                 <span className="prism-mono text-base font-bold text-[var(--prism-fg)]">
                   v{rel.version}
                 </span>
-                <Badge variant={rel.version === "2.3.0" ? "accent" : "glass"}>
+                <Badge variant={rel.version === "2.4.0" ? "accent" : "glass"}>
                   {rel.tag}
                 </Badge>
               </div>

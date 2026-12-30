@@ -126,7 +126,7 @@ export function Optical404({
             placeholder={
               locale === "vi" ? "Tìm đường dẫn nhanh..." : "Locate a destination route..."
             }
-            className="prism-focus-ring w-full rounded bg-transparent px-1 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)]"
+            className="prism-focus-ring w-full rounded bg-transparent px-1 text-base sm:text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)]"
           />
         </div>
 

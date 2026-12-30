@@ -102,11 +102,11 @@ export function MaterialSwatchLab({
             lightMode="fixed"
             includeOpticalFilters={false}
             className={cn(
-              "relative overflow-hidden p-3.5 transition-[transform,box-shadow] duration-300",
+              "relative overflow-hidden p-3.5 transition-[box-shadow,border-color] duration-[var(--prism-duration-base)] ease-[var(--prism-ease-out)]",
               studio.stageClass,
               selected
-                ? "ring-2 ring-[var(--prism-accent)] ring-offset-2 ring-offset-transparent shadow-xl"
-                : "border border-black/15 shadow-md hover:-translate-y-0.5",
+                ? "ring-1 ring-[var(--prism-accent)] shadow-lg"
+                : "border border-black/15 shadow-md [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--prism-border-strong)]",
             )}
           >
             {mat.id === "liquid-glass" ? (

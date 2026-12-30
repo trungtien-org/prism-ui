@@ -1,16 +1,16 @@
-# `@trungtien-org/prism-ui` (`v2.3.0`)
+# `@trungtien-org/prism-ui` (`v2.4.0`)
 
 Optical Glass, Pointer-Reactive Lighting & 5 Physical Architectural Materials component library for **React 19** & **Tailwind CSS v4**.
 
 - **5 Physical Materials × Light/Dark (10/10 WCAG 2.1 AA):** `liquid-glass`, `acrylic`, plus **3 exclusive materials**: `ceramic`, `anodized`, and `obsidian`
-- **58 Accessible Base UI Primitives** built on `@base-ui/react`
+- **70 Accessible Base UI Primitives** built on `@base-ui/react`
 - **40 Optical, Spatial & Commercial App Blocks**
 - **76 Minimal Geometric SVG Icons** (`@trungtien-org/prism-ui/icons`)
 - **60fps Pure-CSS Light Rig** (`<PrismProvider>` / `<LightRigProvider>`), zero WebGL2 overhead, automatic `prefers-reduced-motion` & `prefers-reduced-transparency` fallbacks
 
 ## Recommended Install (shadcn Registry — Works Immediately)
 
-Install any of the **101 free registry items** directly into your React 19 + Tailwind CSS v4 + shadcn project:
+Install any of the **113 free registry items** directly into your React 19 + Tailwind CSS v4 + shadcn project:
 
 ```bash
 npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json

@@ -3,11 +3,12 @@ import {
   Badge,
   Button,
   CheckIcon,
-  CodeIcon,
+  CopyField,
   CopyIcon,
   CpuIcon,
   Input,
   OpticalCard,
+  OpticalSegmentedControl,
   SearchIcon,
   TerminalIcon,
 } from "@trungtien-org/prism-ui";
@@ -103,35 +104,13 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
                 cmd: "prism-ui skill add all --claude",
               },
             ].map((row) => (
-              <div
+              <CopyField
                 key={row.id}
-                className="prism-inset flex flex-col gap-1.5 rounded-xl p-3.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[var(--prism-fg-secondary)]">
-                    {row.label}
-                  </span>
-                  <Button
-                    size="xs"
-                    variant="soft"
-                    onClick={() => copyText(row.id, row.cmd)}
-                  >
-                    {copiedId === row.id ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-                    <span>
-                      {copiedId === row.id
-                        ? locale === "vi"
-                          ? "Đã chép"
-                          : "Copied"
-                        : locale === "vi"
-                          ? "Chép"
-                          : "Copy"}
-                    </span>
-                  </Button>
-                </div>
-                <code className="prism-mono overflow-x-auto text-xs text-[var(--prism-fg)]">
-                  {row.cmd}
-                </code>
-              </div>
+                value={row.cmd}
+                label={row.label}
+                copyLabel={locale === "vi" ? "Chép" : "Copy"}
+                copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
+              />
             ))}
           </div>
 
@@ -206,24 +185,20 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {(["all", "executable", "playbook"] as const).map((k) => (
-              <Button
-                key={k}
-                size="sm"
-                variant={kindFilter === k ? "primary" : "glass"}
-                onClick={() => setKindFilter(k)}
-              >
-                {k === "all"
-                  ? locale === "vi"
-                    ? "Tất cả"
-                    : "All"
-                  : k === "executable"
-                    ? locale === "vi"
-                      ? "Kiểm toán chạy được"
-                      : "Executable"
-                    : "Playbook"}
-              </Button>
-            ))}
+            <OpticalSegmentedControl
+              size="sm"
+              value={kindFilter}
+              onValueChange={setKindFilter}
+              ariaLabel={locale === "vi" ? "Lọc loại kỹ năng" : "Filter skill kind"}
+              options={[
+                { value: "all", label: locale === "vi" ? "Tất cả" : "All" },
+                {
+                  value: "executable",
+                  label: locale === "vi" ? "Kiểm toán" : "Executable",
+                },
+                { value: "playbook", label: "Playbook" },
+              ]}
+            />
             <div className="w-52">
               <Input
                 value={query}
@@ -237,13 +212,13 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filteredSkills.map((sk) => (
-            <OpticalCard key={sk.name} className="flex flex-col justify-between gap-4 p-5">
-              <div className="flex flex-col gap-2">
+            <OpticalCard key={sk.name} className="flex min-w-0 flex-col justify-between gap-4 p-5">
+              <div className="flex min-w-0 flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="prism-mono text-xs font-semibold text-[var(--prism-accent)]">
+                  <span className="prism-mono truncate text-xs font-semibold text-[var(--prism-accent)]">
                     {sk.name}
                   </span>
-                  <Badge variant={sk.kind === "executable" ? "accent" : "glass"}>
+                  <Badge variant={sk.kind === "executable" ? "accent" : "glass"} className="shrink-0">
                     {sk.kind}
                   </Badge>
                 </div>
@@ -255,19 +230,11 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
                 </p>
               </div>
 
-              <div className="prism-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2">
-                <code className="prism-mono truncate text-[11px] text-[var(--prism-fg)]">
-                  {sk.installCommand}
-                </code>
-                <button
-                  type="button"
-                  aria-label={`Copy install command for ${sk.name}`}
-                  onClick={() => copyText(sk.name, sk.installCommand)}
-                  className="prism-focus-ring cursor-pointer rounded text-[var(--prism-accent)] hover:opacity-80"
-                >
-                  {copiedId === sk.name ? <CheckIcon size={14} /> : <CodeIcon size={14} />}
-                </button>
-              </div>
+              <CopyField
+                value={sk.installCommand}
+                copyLabel={locale === "vi" ? "Chép" : "Copy"}
+                copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
+              />
             </OpticalCard>
           ))}
         </div>

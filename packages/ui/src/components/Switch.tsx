@@ -46,13 +46,13 @@ export function Switch({
         onCheckedChange?.(value);
       }}
       className={cn(
-        "prism-focus-ring inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-[var(--prism-border-strong)] bg-[var(--prism-surface-inset)] p-0.5 transition-colors",
+        "group prism-focus-ring inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-[var(--prism-border-strong)] bg-[var(--prism-surface-inset)] p-0.5 transition-colors duration-[var(--prism-duration-fast)] ease-[var(--prism-ease-out)]",
         "data-[checked]:bg-[var(--prism-accent)] data-[checked]:border-transparent",
         "disabled:cursor-not-allowed disabled:opacity-45",
         className,
       )}
     >
-      <BaseSwitch.Thumb className="pointer-events-none block h-4.5 w-4.5 rounded-full border border-[var(--prism-border-strong)] bg-[var(--prism-surface-elevated)] shadow-sm transition-[transform,background-color] duration-200 ease-[var(--prism-ease-spring)] data-[checked]:translate-x-5 data-[checked]:border-transparent data-[checked]:bg-[var(--prism-accent-fg)]" />
+      <BaseSwitch.Thumb className="pointer-events-none block h-4 w-4 rounded-full border border-[var(--prism-border-strong)] bg-[var(--prism-surface-elevated)] shadow-sm transition-transform duration-[var(--prism-duration-travel)] ease-[var(--prism-ease-glide)] motion-reduce:transition-none group-active:scale-x-[1.12] data-[checked]:translate-x-5 data-[checked]:border-transparent data-[checked]:bg-[var(--prism-accent-fg)]" />
     </BaseSwitch.Root>
   );
 

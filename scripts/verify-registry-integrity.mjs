@@ -3,7 +3,7 @@
  * Prism UI — Registry Integrity & Distribution Verifier
  *
  * Enforces:
- * 1. >= 101 items in apps/web/public/r/registry.json
+ * 1. >= 113 items in apps/web/public/r/registry.json
  * 2. Every item JSON exists and has non-empty files[].content
  * 3. 0 relative "../" imports inside any /r/*.json file content
  * 4. 100% of registryDependencies are full URLs pointing to valid registry items
@@ -41,8 +41,8 @@ function main() {
   const validSlugs = new Set(items.map((i) => i.name));
   const errors = [];
 
-  if (items.length < 101) {
-    errors.push(`Expected >= 101 registry items, found ${items.length}`);
+  if (items.length < 113) {
+    errors.push(`Expected >= 113 registry items, found ${items.length}`);
   }
 
   let totalDepUrls = 0;

@@ -4,10 +4,10 @@
 
 ### Optical Glass, Pointer-Reactive Lighting & 5 Physical Architectural Materials for shadcn, React 19 & Tailwind CSS v4
 
-[![Version](https://img.shields.io/badge/version-v2.3.0-0ea5e9?style=flat-square)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.4.0-0ea5e9?style=flat-square)](./CHANGELOG.md)
 [![CI](https://github.com/trungtien-org/prism-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/trungtien-org/prism-ui/actions/workflows/ci.yml)
 [![Deploy Docs](https://github.com/trungtien-org/prism-ui/actions/workflows/pages.yml/badge.svg)](https://trungtien-org.github.io/prism-ui/)
-[![Registry](https://img.shields.io/badge/shadcn_registry-101_items-6366f1?style=flat-square)](https://trungtien-org.github.io/prism-ui/r/registry.json)
+[![Registry](https://img.shields.io/badge/shadcn_registry-113_items-6366f1?style=flat-square)](https://trungtien-org.github.io/prism-ui/r/registry.json)
 [![Icons](https://img.shields.io/badge/geometric_icons-76_SVGs-8b5cf6?style=flat-square)](https://trungtien-org.github.io/prism-ui/icons)
 [![React 19](https://img.shields.io/badge/React-19-0ea5e9?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -15,11 +15,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-10b981?style=flat-square)](./LICENSE)
 
 <p>
-  <strong>101 free, MIT-licensed shadcn-ready components &amp; blocks</strong> switching seamlessly across <strong>Liquid Glass</strong>, <strong>Frosted Acrylic</strong>, and <strong>3 exclusive physical materials nobody else builds</strong> — <strong>Japanese Ceramic</strong>, <strong>CNC Anodized Aluminum</strong>, and <strong>Volcanic Obsidian</strong> — powered by a 60fps pure-CSS pointer Light Rig (zero WebGL2 overhead), mathematically audited WCAG 2.1 AA contrast across all 10 material × mode combinations, 76 geometric SVG icons, a standalone CLI + stdio MCP server, and 10 modular AI skills.
+  <strong>113 free, MIT-licensed shadcn-ready components &amp; blocks</strong> switching seamlessly across <strong>Liquid Glass</strong>, <strong>Frosted Acrylic</strong>, and <strong>3 exclusive physical materials nobody else builds</strong> — <strong>Japanese Ceramic</strong>, <strong>CNC Anodized Aluminum</strong>, and <strong>Volcanic Obsidian</strong> — powered by a 60fps pure-CSS pointer Light Rig (zero WebGL2 overhead), mathematically audited WCAG 2.1 AA contrast across all 10 material × mode combinations, 76 geometric SVG icons, a standalone CLI + stdio MCP server, and 10 modular AI skills.
 </p>
 
 **[Live Showcase (EN / VI)](https://trungtien-org.github.io/prism-ui/)** ·
-**[Components (58)](https://trungtien-org.github.io/prism-ui/components)** ·
+**[Components (70)](https://trungtien-org.github.io/prism-ui/components)** ·
 **[Blocks (40)](https://trungtien-org.github.io/prism-ui/blocks)** ·
 **[Studios (3)](https://trungtien-org.github.io/prism-ui/studios)** ·
 **[Templates (3)](https://trungtien-org.github.io/prism-ui/templates)** ·
@@ -34,44 +34,47 @@
 
 ---
 
-## Visual Showcase (`v2.3.0`)
+## Visual Showcase (`v2.4.0`)
 
-Every screenshot below is captured directly from the live `v2.3.0` production build via headless Chromium (`1440×900`):
+Every screenshot below is captured directly from the live `v2.4.0` production build via headless Chromium (`1440×900`, `2x` supersampled):
 
-### 1. Liquid Glass (Dark) — Curved Optical Meniscus, Refractive Stage & 1-Click Material Switcher
-![Prism UI v2.3.0 Liquid Glass Dark Hero](./docs/screenshots/hero-liquid-glass-dark.png)
+### 1. Liquid Glass (Dark) — Restrained Optical Meniscus, 1-Row Material Switcher & `CopyField`
+![Prism UI v2.4.0 Liquid Glass Dark Hero](./docs/screenshots/hero-liquid-glass-dark.png)
 
 ### 2. Five Physical Architectural Materials (`01–05`) — Scoped Native Lighting Studios (`<PrismProvider target="self">`)
-![Prism UI v2.3.0 Five Physical Materials Row](./docs/screenshots/materials-five-row.png)
+![Prism UI v2.4.0 Five Physical Materials Row](./docs/screenshots/materials-five-row.png)
 
-### 3. Exclusive Materials — Japanese Matte Ceramic (Light · Vietnamese) & CNC Anodized Aluminum (Light)
+### 3. New in `v2.4.0` — 12 Optical Micro-Components Bento
+![Prism UI v2.4.0 12 Optical Micro-Components Bento](./docs/screenshots/micro-bento-v24.png)
+
+### 4. Exclusive Materials — Japanese Matte Ceramic (Light · Vietnamese) & CNC Anodized Aluminum (Light)
 <table>
   <tr>
     <td width="50%">
-      <img src="./docs/screenshots/ceramic-light-vi.png" alt="Prism UI v2.3.0 Japanese Ceramic Light Vietnamese" />
+      <img src="./docs/screenshots/ceramic-light-vi.png" alt="Prism UI v2.4.0 Japanese Ceramic Light Vietnamese" />
       <p align="center"><sub><strong>03 Ceramic (Light · VI)</strong> — 100% opaque glazed porcelain, sculpted shadows &amp; diacritic-safe Vietnamese typography</sub></p>
     </td>
     <td width="50%">
-      <img src="./docs/screenshots/anodized-light-cnc.png" alt="Prism UI v2.3.0 CNC Anodized Aluminum Light" />
-      <p align="center"><sub><strong>04 Anodized (Light)</strong> — 100% opaque CNC brushed aluminum with triple-band liquid-metal anisotropic sheen</sub></p>
+      <img src="./docs/screenshots/anodized-light-cnc.png" alt="Prism UI v2.4.0 CNC Anodized Aluminum Light" />
+      <p align="center"><sub><strong>04 Anodized (Light)</strong> — 100% opaque CNC brushed aluminum with refined triple-band liquid-metal anisotropic sheen</sub></p>
     </td>
   </tr>
 </table>
 
-### 4. Dedicated `/docs/:slug` API Pages, Interactive Studios & Full-App Templates
+### 5. Dedicated `/docs/:slug` API Pages, Interactive Studios & Full-App Templates
 <table>
   <tr>
     <td width="33.3%">
-      <img src="./docs/screenshots/docs-optical-card.png" alt="Prism UI v2.3.0 /docs/optical-card API Detail Page" />
-      <p align="center"><sub><strong>/docs/optical-card</strong> — Live material preview, shadcn CLI, deps &amp; auto-extracted Props API</sub></p>
+      <img src="./docs/screenshots/docs-segmented-control.png" alt="Prism UI v2.4.0 /docs/segmented-control API Detail Page" />
+      <p align="center"><sub><strong>/docs/segmented-control</strong> — Live GPU sliding-pill preview, CopyField CLI, OpticalCallout &amp; Props API</sub></p>
     </td>
     <td width="33.3%">
-      <img src="./docs/screenshots/studios-ceramic-light-vi.png" alt="Prism UI v2.3.0 Interactive Optical Studios" />
-      <p align="center"><sub><strong>/studios (VI)</strong> — Live Light Rig, Refraction Lens &amp; CSS/JSON/JSX/CLI Token Exporter</sub></p>
+      <img src="./docs/screenshots/studios-ceramic-light-vi.png" alt="Prism UI v2.4.0 Interactive Optical Studios" />
+      <p align="center"><sub><strong>/studios (VI)</strong> — Crisp active tabs, Light Rig sliding pills, Refraction Lens &amp; Token Exporter</sub></p>
     </td>
     <td width="33.3%">
-      <img src="./docs/screenshots/templates-obsidian-dark.png" alt="Prism UI v2.3.0 Full-App Obsidian Dark Template" />
-      <p align="center"><sub><strong>/templates (Obsidian)</strong> — Spatial AI Workspace, Fintech Wealth &amp; Smart-Home Hub</sub></p>
+      <img src="./docs/screenshots/templates-obsidian-dark.png" alt="Prism UI v2.4.0 Full-App Obsidian Dark Template" />
+      <p align="center"><sub><strong>/templates (Obsidian)</strong> — Fintech Wealth right-aligned tabular numbers, OpticalMeter &amp; OpticalSparkline</sub></p>
     </td>
   </tr>
 </table>
@@ -80,7 +83,7 @@ Every screenshot below is captured directly from the live `v2.3.0` production bu
 
 ## Five Physical Materials × `<PrismProvider>` & `<LightRigProvider>`
 
-Switch materials globally on `<html>` (`target="root"`) or isolate multiple materials side-by-side (`target="self"`) via `data-prism-theme` and `data-prism-mode`. All 101 components read the same `--prism-*` semantic tokens — zero prop changes required.
+Switch materials globally on `<html>` (`target="root"`) or isolate multiple materials side-by-side (`target="self"`) via `data-prism-theme` and `data-prism-mode`. All 113 registry items read the same `--prism-*` semantic tokens — zero prop changes required.
 
 | # | Material | `data-prism-theme` | Exclusive? | Backdrop Optics | Card / Button Radius | Physical & Optical Signature |
 |---|---|---|:-:|---|---:|---|
@@ -103,10 +106,10 @@ Switch materials globally on `<html>` (`target="root"`) or isolate multiple mate
 
 Full clean-room visual & architectural study available in [`docs/competitor-study.md`](./docs/competitor-study.md):
 
-| Feature | **Prism UI (`v2.3.0`)** | Liquid Glass UI | Glassy UI | Mo Ui Kit | Gallium UI | Ti UI Library |
+| Feature | **Prism UI (`v2.4.0`)** | Liquid Glass UI | Glassy UI | Mo Ui Kit | Gallium UI | Ti UI Library |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | **License / Cost** | **MIT · 100% Free** | MIT (Free) | MIT (Free) | `$99` (54 free / 643 paid) | Preview npm | Google Sign-in gated |
-| **shadcn Registry Items** | **101 items** (58 UI + 40 blocks + 3 base) | ~22 components | 54 components | Figma + React kits | 42 components | Effects snippets |
+| **shadcn Registry Items** | **113 items** (70 UI + 40 blocks + 3 base) | ~22 components | 54 components | Figma + React kits | 42 components | Effects snippets |
 | **Exclusive Physical Materials** | **5 materials** (incl. Ceramic, Anodized, Obsidian) | Glass only | Glass only | Pastel glass | Liquid metal only | Multi-style snippets |
 | **Rendering Runtime** | **Pure CSS + rAF (0 WebGL · 60fps)** | WebGL2 required | CSS + Chromium SVG | CSS / Tailwind | WebGL2 required | CSS / GLSL / 3D |
 | **WCAG 2.1 AA Audited** | **10/10 combos (`>= 5.49:1`)** | — | — | — | — | — |
@@ -118,7 +121,7 @@ Full clean-room visual & architectural study available in [`docs/competitor-stud
 
 ### Option 1 (Recommended — Works Immediately): shadcn Registry JSON
 
-Install any of the **101 free registry items** directly into any React 19 + Tailwind CSS v4 + shadcn project. Every item declares full HTTPS URL `registryDependencies`, rewrites internal imports cleanly to `@/components/ui/prism/*` and `@/lib/prism/*`, includes external npm dependencies, and prepends `"use client";` for Next.js App Router:
+Install any of the **113 free registry items** directly into any React 19 + Tailwind CSS v4 + shadcn project. Every item declares full HTTPS URL `registryDependencies`, rewrites internal imports cleanly to `@/components/ui/prism/*` and `@/lib/prism/*`, includes external npm dependencies, and prepends `"use client";` for Next.js App Router:
 
 ```bash
 npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json
@@ -164,7 +167,7 @@ export function App() {
 
 ### Option 2 — Scoped Packages (`@trungtien-org/prism-ui` & `@trungtien-org/prism-ui-cli`)
 
-> **Distribution transparency:** `@trungtien-org/prism-ui` and `@trungtien-org/prism-ui-cli` (`v2.3.0`) are currently distributed via **GitHub / local tarball (`npm pack`)** and are **not yet published to npmjs.org**. Do **not** run unscoped `npm install prism-ui`, as that package name on npmjs.org belongs to an unrelated third-party project.
+> **Distribution transparency:** `@trungtien-org/prism-ui` and `@trungtien-org/prism-ui-cli` (`v2.4.0`) are currently distributed via **GitHub / local tarball (`npm pack`)** and are **not yet published to npmjs.org**. Do **not** run unscoped `npm install prism-ui`, as that package name on npmjs.org belongs to an unrelated third-party project.
 
 ```bash
 # Build & pack locally from a cloned repo:
@@ -181,19 +184,19 @@ node /path/to/prism-ui/packages/cli/dist/index.js skill add all --claude
 
 ---
 
-## Complete Component & Block Catalog (101 Registry Items · 100% Live Docs)
+## Complete Component & Block Catalog (113 Registry Items · 100% Live Docs)
 
 Every single item below has a dedicated interactive API page at `https://trungtien-org.github.io/prism-ui/docs/<slug>` and a live shadcn JSON endpoint at `https://trungtien-org.github.io/prism-ui/r/<slug>.json`.
 
 ### Foundation Kits (3)
 [`prism-styles`](https://trungtien-org.github.io/prism-ui/docs/prism-styles) · [`prism-provider`](https://trungtien-org.github.io/prism-ui/docs/prism-provider) · [`prism-icons`](https://trungtien-org.github.io/prism-ui/docs/prism-icons) *(76 geometric 1.65px-stroke SVGs — [browse all 76 icons](https://trungtien-org.github.io/prism-ui/icons))*
 
-### Accessible Base UI Primitives on `@base-ui/react` (58)
-- **Actions & Triggers (6):** [`button`](https://trungtien-org.github.io/prism-ui/docs/button) · [`icon-button`](https://trungtien-org.github.io/prism-ui/docs/icon-button) · [`action-button`](https://trungtien-org.github.io/prism-ui/docs/action-button) · [`hold-button`](https://trungtien-org.github.io/prism-ui/docs/hold-button) · [`toggle-group`](https://trungtien-org.github.io/prism-ui/docs/toggle-group) · [`kbd`](https://trungtien-org.github.io/prism-ui/docs/kbd)
-- **Forms & Inputs (18):** [`input`](https://trungtien-org.github.io/prism-ui/docs/input) · [`textarea`](https://trungtien-org.github.io/prism-ui/docs/textarea) · [`label`](https://trungtien-org.github.io/prism-ui/docs/label) · [`form-field`](https://trungtien-org.github.io/prism-ui/docs/form-field) · [`input-group`](https://trungtien-org.github.io/prism-ui/docs/input-group) · [`otp-input`](https://trungtien-org.github.io/prism-ui/docs/otp-input) · [`secret-field`](https://trungtien-org.github.io/prism-ui/docs/secret-field) · [`tag-input`](https://trungtien-org.github.io/prism-ui/docs/tag-input) · [`checkbox`](https://trungtien-org.github.io/prism-ui/docs/checkbox) · [`radio-group`](https://trungtien-org.github.io/prism-ui/docs/radio-group) · [`switch`](https://trungtien-org.github.io/prism-ui/docs/switch) · [`ceramic-toggle`](https://trungtien-org.github.io/prism-ui/docs/ceramic-toggle) · [`slider`](https://trungtien-org.github.io/prism-ui/docs/slider) · [`select`](https://trungtien-org.github.io/prism-ui/docs/select) · [`combobox`](https://trungtien-org.github.io/prism-ui/docs/combobox) · [`calendar`](https://trungtien-org.github.io/prism-ui/docs/calendar) · [`date-picker`](https://trungtien-org.github.io/prism-ui/docs/date-picker) · [`file-dropzone`](https://trungtien-org.github.io/prism-ui/docs/file-dropzone)
+### Accessible Base UI Primitives on `@base-ui/react` (70)
+- **Actions & Triggers (8):** [`button`](https://trungtien-org.github.io/prism-ui/docs/button) · [`icon-button`](https://trungtien-org.github.io/prism-ui/docs/icon-button) · [`action-button`](https://trungtien-org.github.io/prism-ui/docs/action-button) · [`hold-button`](https://trungtien-org.github.io/prism-ui/docs/hold-button) · [`toggle-group`](https://trungtien-org.github.io/prism-ui/docs/toggle-group) · [`segmented-control`](https://trungtien-org.github.io/prism-ui/docs/segmented-control) · [`slide-to-confirm`](https://trungtien-org.github.io/prism-ui/docs/slide-to-confirm) · [`kbd`](https://trungtien-org.github.io/prism-ui/docs/kbd)
+- **Forms & Inputs (22):** [`input`](https://trungtien-org.github.io/prism-ui/docs/input) · [`textarea`](https://trungtien-org.github.io/prism-ui/docs/textarea) · [`label`](https://trungtien-org.github.io/prism-ui/docs/label) · [`form-field`](https://trungtien-org.github.io/prism-ui/docs/form-field) · [`input-group`](https://trungtien-org.github.io/prism-ui/docs/input-group) · [`number-stepper`](https://trungtien-org.github.io/prism-ui/docs/number-stepper) · [`copy-field`](https://trungtien-org.github.io/prism-ui/docs/copy-field) · [`inline-edit`](https://trungtien-org.github.io/prism-ui/docs/inline-edit) · [`rating`](https://trungtien-org.github.io/prism-ui/docs/rating) · [`otp-input`](https://trungtien-org.github.io/prism-ui/docs/otp-input) · [`secret-field`](https://trungtien-org.github.io/prism-ui/docs/secret-field) · [`tag-input`](https://trungtien-org.github.io/prism-ui/docs/tag-input) · [`checkbox`](https://trungtien-org.github.io/prism-ui/docs/checkbox) · [`radio-group`](https://trungtien-org.github.io/prism-ui/docs/radio-group) · [`switch`](https://trungtien-org.github.io/prism-ui/docs/switch) · [`ceramic-toggle`](https://trungtien-org.github.io/prism-ui/docs/ceramic-toggle) · [`slider`](https://trungtien-org.github.io/prism-ui/docs/slider) · [`select`](https://trungtien-org.github.io/prism-ui/docs/select) · [`combobox`](https://trungtien-org.github.io/prism-ui/docs/combobox) · [`calendar`](https://trungtien-org.github.io/prism-ui/docs/calendar) · [`date-picker`](https://trungtien-org.github.io/prism-ui/docs/date-picker) · [`file-dropzone`](https://trungtien-org.github.io/prism-ui/docs/file-dropzone)
 - **Overlays, Dialogs & Menus (10):** [`dialog`](https://trungtien-org.github.io/prism-ui/docs/dialog) · [`alert-dialog`](https://trungtien-org.github.io/prism-ui/docs/alert-dialog) · [`sheet`](https://trungtien-org.github.io/prism-ui/docs/sheet) · [`drawer`](https://trungtien-org.github.io/prism-ui/docs/drawer) · [`popover`](https://trungtien-org.github.io/prism-ui/docs/popover) · [`hover-card`](https://trungtien-org.github.io/prism-ui/docs/hover-card) · [`tooltip`](https://trungtien-org.github.io/prism-ui/docs/tooltip) · [`dropdown-menu`](https://trungtien-org.github.io/prism-ui/docs/dropdown-menu) · [`context-menu`](https://trungtien-org.github.io/prism-ui/docs/context-menu) · [`command-palette`](https://trungtien-org.github.io/prism-ui/docs/command-palette)
 - **Navigation & Layout (9):** [`card`](https://trungtien-org.github.io/prism-ui/docs/card) · [`tabs`](https://trungtien-org.github.io/prism-ui/docs/tabs) · [`accordion`](https://trungtien-org.github.io/prism-ui/docs/accordion) · [`collapsible`](https://trungtien-org.github.io/prism-ui/docs/collapsible) · [`breadcrumb`](https://trungtien-org.github.io/prism-ui/docs/breadcrumb) · [`pagination`](https://trungtien-org.github.io/prism-ui/docs/pagination) · [`separator`](https://trungtien-org.github.io/prism-ui/docs/separator) · [`scroll-area`](https://trungtien-org.github.io/prism-ui/docs/scroll-area) · [`resizable`](https://trungtien-org.github.io/prism-ui/docs/resizable)
-- **Feedback, Status & Data Display (15):** [`alert`](https://trungtien-org.github.io/prism-ui/docs/alert) · [`announcement-bar`](https://trungtien-org.github.io/prism-ui/docs/announcement-bar) · [`toast`](https://trungtien-org.github.io/prism-ui/docs/toast) · [`badge`](https://trungtien-org.github.io/prism-ui/docs/badge) · [`avatar`](https://trungtien-org.github.io/prism-ui/docs/avatar) · [`progress`](https://trungtien-org.github.io/prism-ui/docs/progress) · [`liquid-progress-bar`](https://trungtien-org.github.io/prism-ui/docs/liquid-progress-bar) · [`spinner`](https://trungtien-org.github.io/prism-ui/docs/spinner) · [`skeleton`](https://trungtien-org.github.io/prism-ui/docs/skeleton) · [`animated-number`](https://trungtien-org.github.io/prism-ui/docs/animated-number) · [`countdown`](https://trungtien-org.github.io/prism-ui/docs/countdown) · [`stat-metric`](https://trungtien-org.github.io/prism-ui/docs/stat-metric) · [`table`](https://trungtien-org.github.io/prism-ui/docs/table) · [`code-block`](https://trungtien-org.github.io/prism-ui/docs/code-block) · [`carousel`](https://trungtien-org.github.io/prism-ui/docs/carousel)
+- **Feedback, Status & Data Display (21):** [`alert`](https://trungtien-org.github.io/prism-ui/docs/alert) · [`callout`](https://trungtien-org.github.io/prism-ui/docs/callout) · [`announcement-bar`](https://trungtien-org.github.io/prism-ui/docs/announcement-bar) · [`toast`](https://trungtien-org.github.io/prism-ui/docs/toast) · [`badge`](https://trungtien-org.github.io/prism-ui/docs/badge) · [`status-dot`](https://trungtien-org.github.io/prism-ui/docs/status-dot) · [`avatar`](https://trungtien-org.github.io/prism-ui/docs/avatar) · [`avatar-group`](https://trungtien-org.github.io/prism-ui/docs/avatar-group) · [`progress`](https://trungtien-org.github.io/prism-ui/docs/progress) · [`liquid-progress-bar`](https://trungtien-org.github.io/prism-ui/docs/liquid-progress-bar) · [`meter`](https://trungtien-org.github.io/prism-ui/docs/meter) · [`sparkline`](https://trungtien-org.github.io/prism-ui/docs/sparkline) · [`spinner`](https://trungtien-org.github.io/prism-ui/docs/spinner) · [`skeleton`](https://trungtien-org.github.io/prism-ui/docs/skeleton) · [`animated-number`](https://trungtien-org.github.io/prism-ui/docs/animated-number) · [`countdown`](https://trungtien-org.github.io/prism-ui/docs/countdown) · [`stat-metric`](https://trungtien-org.github.io/prism-ui/docs/stat-metric) · [`table`](https://trungtien-org.github.io/prism-ui/docs/table) · [`code-block`](https://trungtien-org.github.io/prism-ui/docs/code-block) · [`carousel`](https://trungtien-org.github.io/prism-ui/docs/carousel) · [`empty-state`](https://trungtien-org.github.io/prism-ui/docs/empty-state)
 
 ### Optical, Spatial & Commercial App Blocks (40)
 - **Signature Optical & Spatial (15):** [`optical-card`](https://trungtien-org.github.io/prism-ui/docs/optical-card) · [`spatial-dock`](https://trungtien-org.github.io/prism-ui/docs/spatial-dock) · [`floating-command-orb`](https://trungtien-org.github.io/prism-ui/docs/floating-command-orb) · [`refraction-lens`](https://trungtien-org.github.io/prism-ui/docs/refraction-lens) · [`ambient-weather-glass`](https://trungtien-org.github.io/prism-ui/docs/ambient-weather-glass) · [`material-swatch-lab`](https://trungtien-org.github.io/prism-ui/docs/material-swatch-lab) · [`bento-spotlight-grid`](https://trungtien-org.github.io/prism-ui/docs/bento-spotlight-grid) · [`light-rig-control-bar`](https://trungtien-org.github.io/prism-ui/docs/light-rig-control-bar) · [`glass-metric-strip`](https://trungtien-org.github.io/prism-ui/docs/glass-metric-strip) · [`spatial-notification-stack`](https://trungtien-org.github.io/prism-ui/docs/spatial-notification-stack) · [`optical-media-player`](https://trungtien-org.github.io/prism-ui/docs/optical-media-player) · [`tactile-dial-control`](https://trungtien-org.github.io/prism-ui/docs/tactile-dial-control) · [`ai-prompt-console`](https://trungtien-org.github.io/prism-ui/docs/ai-prompt-console) · [`pricing-glass-matrix`](https://trungtien-org.github.io/prism-ui/docs/pricing-glass-matrix) · [`smart-device-tile`](https://trungtien-org.github.io/prism-ui/docs/smart-device-tile)
@@ -261,7 +264,7 @@ Every material × Light/Dark pair is alpha-composited over its real `--prism-bg`
 ### Runtime & Bundle Benchmarks
 - **Initial Docs Entry Chunk:** `25.05 KB` (`9.37 KB` gzip) via `React.lazy` route splitting + Vite `manualChunks`
 - **GPU & Animation Budget:** `0` WebGL2 contexts required; single rAF-throttled Light Rig auto-pauses on `document.hidden`; honors `prefers-reduced-motion` & `prefers-reduced-transparency`
-- **Quality Gates (`npm test`):** `101/101` (100%) live showcase coverage, `101/101` registry integrity (`214` full-URL deps, `0` relative TS imports), `0` Vietnamese diacritic risks, `0` sub-11px fonts, `5/5` Knowns UI Skills checkers (`0` errors on `packages/ui/src`), and `0px` horizontal overflow on `390px` mobile across all 10 combos
+- **Quality Gates (`npm test`):** `113/113` (100%) live showcase coverage, `113/113` registry integrity (`233` full-URL deps, `0` relative TS imports), `0` Vietnamese diacritic risks, `0` sub-11px fonts, `7/7` strict craft/a11y/responsive checkers (`0` issues across both `packages/ui/src` and `apps/web/src`), `0px` horizontal overflow and `>= 16px` mobile inputs across all 10 combos
 
 ---
 
@@ -294,7 +297,7 @@ Prism UI is part of the **`trungtien-org`** open-source React 19 + Tailwind CSS 
 | **Dial UI** | Tactile hardware, industrial design & analog synthesizer controls | [Live Docs](https://trungtien-org.github.io/dial-ui/) | [`trungtien-org/dial-ui`](https://github.com/trungtien-org/dial-ui) |
 | **Folio UI** | Tactile print, paper craft & editorial publication systems | [Live Docs](https://trungtien-org.github.io/folio-ui/) | [`trungtien-org/folio-ui`](https://github.com/trungtien-org/folio-ui) |
 | **Inkwell UI** | Hand-drawn ink, watercolor, drafting, woodblock & chalk art mediums | [Live Docs](https://trungtien-org.github.io/inkwell-ui/) | [`trungtien-org/inkwell-ui`](https://github.com/trungtien-org/inkwell-ui) |
-| **Prism UI** *(this repo)* | Optical glass, pointer Light Rig & 5 physical architectural materials (`101` items) | [Live Docs](https://trungtien-org.github.io/prism-ui/) | [`trungtien-org/prism-ui`](https://github.com/trungtien-org/prism-ui) |
+| **Prism UI** *(this repo)* | Optical glass, pointer Light Rig & 5 physical architectural materials (`113` items) | [Live Docs](https://trungtien-org.github.io/prism-ui/) | [`trungtien-org/prism-ui`](https://github.com/trungtien-org/prism-ui) |
 | **Forma UI** | Swiss graphic, Bauhaus, neo-brutal, high-density TUI & kinetic poster UI | [Live Docs](https://trungtien-org.github.io/forma-ui/) | [`trungtien-org/forma-ui`](https://github.com/trungtien-org/forma-ui) |
 | **Gov UI** | Authoritative, WCAG 2.2 AA/AAA portals for universities & public services | [Live Docs](https://trungtien-org.github.io/gov-ui/) | [`trungtien-org/gov-ui`](https://github.com/trungtien-org/gov-ui) |
 

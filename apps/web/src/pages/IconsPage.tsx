@@ -2,13 +2,13 @@ import * as React from "react";
 import {
   Badge,
   Button,
-  CheckIcon,
-  CopyIcon,
+  CopyField,
+  EmptyState,
   Input,
+  OpticalSegmentedControl,
   PRISM_ICONS,
   PRISM_ICON_NAMES,
   SearchIcon,
-  TerminalIcon,
   usePrism,
   type PrismIconName,
 } from "@trungtien-org/prism-ui";
@@ -46,7 +46,7 @@ export function IconsPage({ locale }: IconsPageProps) {
       <div className="flex flex-col gap-3">
         <Badge variant="accent" dot className="w-fit">
           {PRISM_ICON_NAMES.length}{" "}
-          {locale === "vi" ? "BIỂU TƯỢNG HÌNH HỌC · NÉT 1.65PX" : "GEOMETRIC ICONS · 1.65PX STROKE"}
+          {locale === "vi" ? "BIỂU TƯỢNG HÌNH HỌC · NÉT MẢNH" : "GEOMETRIC ICONS · FINE STROKE"}
         </Badge>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.icons.title}
@@ -56,30 +56,12 @@ export function IconsPage({ locale }: IconsPageProps) {
         </p>
 
         {/* Install pill */}
-        <div className="prism-surface mt-1 flex w-full max-w-2xl items-center justify-between gap-3 rounded-[var(--prism-radius-md)] px-4 py-2.5">
-          <div className="flex min-w-0 items-center gap-2.5 overflow-x-auto">
-            <TerminalIcon size={15} className="shrink-0 text-[var(--prism-accent)]" />
-            <code className="prism-mono text-xs text-[var(--prism-fg)]">
-              {SHADCN_ICONS_CMD}
-            </code>
-          </div>
-          <Button
-            size="xs"
-            variant="soft"
-            onClick={() => copyValue("__install", SHADCN_ICONS_CMD)}
-          >
-            {copied === "__install" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-            <span>
-              {copied === "__install"
-                ? locale === "vi"
-                  ? "Đã chép"
-                  : "Copied"
-                : locale === "vi"
-                  ? "Sao chép"
-                  : "Copy"}
-            </span>
-          </Button>
-        </div>
+        <CopyField
+          value={SHADCN_ICONS_CMD}
+          copyLabel={locale === "vi" ? "Sao chép" : "Copy"}
+          copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
+          className="mt-1 w-full max-w-2xl"
+        />
       </div>
 
       {/* Controls */}
@@ -95,57 +77,68 @@ export function IconsPage({ locale }: IconsPageProps) {
           />
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-[var(--prism-muted)]">
-            {locale === "vi" ? "Kích thước:" : "Size:"}
-          </span>
-          {([16, 20, 24, 28] as const).map((px) => (
-            <Button
-              key={px}
-              size="xs"
-              variant={size === px ? "primary" : "glass"}
-              onClick={() => {
-                playSound("tick");
-                setSize(px);
-              }}
-            >
-              {px}px
-            </Button>
-          ))}
-          <span className="prism-mono ml-2 text-xs text-[var(--prism-muted)]">
+        <div className="flex flex-wrap items-center gap-3">
+          <OpticalSegmentedControl
+            size="sm"
+            value={String(size)}
+            onValueChange={(next) => setSize(Number(next) as 16 | 20 | 24 | 28)}
+            ariaLabel={locale === "vi" ? "Kích thước biểu tượng" : "Icon size"}
+            options={([16, 20, 24, 28] as const).map((px) => ({
+              value: String(px),
+              label: `${px}px`,
+            }))}
+          />
+          <span className="prism-mono text-xs tabular-nums text-[var(--prism-muted)]">
             {filtered.length} / {PRISM_ICON_NAMES.length}
           </span>
         </div>
       </div>
 
       {/* Icons Grid */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-        {filtered.map((iconName: PrismIconName) => {
-          const IconComponent = PRISM_ICONS[iconName];
-          const jsx = `<${iconName} size={${size}} />`;
-          const isCopied = copied === iconName;
-          return (
-            <button
-              key={iconName}
-              type="button"
-              onClick={() => copyValue(iconName, jsx)}
-              title={jsx}
-              className="prism-surface prism-interactive prism-focus-ring flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[var(--prism-radius-lg)] p-4 text-center"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--prism-surface-inset)] text-[var(--prism-fg)]">
-                <IconComponent size={size} />
-              </span>
-              <span className="prism-mono w-full truncate text-[11px] font-medium text-[var(--prism-fg-secondary)]">
-                {isCopied
-                  ? locale === "vi"
-                    ? "Đã chép JSX"
-                    : "Copied JSX"
-                  : iconName.replace(/Icon$/, "")}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      {filtered.length === 0 ? (
+        <EmptyState
+          icon={<SearchIcon size={20} />}
+          title={locale === "vi" ? "Không tìm thấy biểu tượng" : "No icons matched"}
+          description={
+            locale === "vi"
+              ? "Thử từ khóa khác hoặc đặt lại bộ lọc."
+              : "Try another keyword or reset the search query."
+          }
+          action={
+            <Button size="sm" variant="primary" onClick={() => setQuery("")}>
+              {locale === "vi" ? "Xóa tìm kiếm" : "Clear search"}
+            </Button>
+          }
+        />
+      ) : (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          {filtered.map((iconName: PrismIconName) => {
+            const IconComponent = PRISM_ICONS[iconName];
+            const jsx = `<${iconName} size={${size}} />`;
+            const isCopied = copied === iconName;
+            return (
+              <button
+                key={iconName}
+                type="button"
+                onClick={() => copyValue(iconName, jsx)}
+                title={jsx}
+                className="prism-surface prism-interactive prism-press-chip prism-focus-ring flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[var(--prism-radius-lg)] p-4 text-center"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--prism-surface-inset)] text-[var(--prism-fg)]">
+                  <IconComponent size={size} />
+                </span>
+                <span className="prism-mono w-full truncate text-[11px] font-medium text-[var(--prism-fg-secondary)]">
+                  {isCopied
+                    ? locale === "vi"
+                      ? "Đã chép JSX"
+                      : "Copied JSX"
+                    : iconName.replace(/Icon$/, "")}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

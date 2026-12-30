@@ -7,6 +7,7 @@ import {
   AnimatedNumber,
   AnnouncementBar,
   Avatar,
+  AvatarGroup,
   Badge,
   Breadcrumb,
   Button,
@@ -24,16 +25,19 @@ import {
   Combobox,
   CommandPalette,
   ContextMenu,
+  CopyField,
   Countdown,
   DatePicker,
   Dialog,
   Drawer,
   DropdownMenu,
+  EmptyState,
   FileDropzone,
   FormField,
   HoldButton,
   HoverCard,
   IconButton,
+  InlineEdit,
   Input,
   InputGroup,
   JsonInspector,
@@ -41,6 +45,11 @@ import {
   Label,
   LiquidProgressBar,
   NumberInput,
+  NumberStepper,
+  OpticalCallout,
+  OpticalMeter,
+  OpticalSegmentedControl,
+  OpticalSparkline,
   OtpInput,
   PRISM_ICONS,
   PRISM_ICON_NAMES,
@@ -49,6 +58,7 @@ import {
   PasswordInput,
   Popover,
   PrismProvider,
+  PrismRating,
   Progress,
   RadioGroup,
   Resizable,
@@ -60,10 +70,12 @@ import {
   Separator,
   Sheet,
   Skeleton,
+  SlideToConfirm,
   Slider,
   SparklesIcon,
   Spinner,
   StatMetric,
+  StatusDot,
   Switch,
   Table,
   TableBody,
@@ -338,8 +350,8 @@ export const SHOWCASE_BASE_ITEMS: readonly ShowcaseItem[] = [
     categoryVi: "Nền tảng",
     title: "Prism Geometric Icons (76)",
     titleVi: "Bộ Icon Hình học (76)",
-    description: "76 sleek 1.65px-stroke geometric SVG icons with searchable PRISM_ICONS map and tree-shakeable exports.",
-    descriptionVi: "76 biểu tượng SVG hình học nét 1.65px sắc nét hỗ trợ lọc trực tiếp và tree-shaking.",
+    description: "76 sleek fine-stroke (1.65) geometric SVG icons with searchable PRISM_ICONS map and tree-shakeable exports.",
+    descriptionVi: "76 biểu tượng SVG hình học nét mảnh (1.65) sắc nét hỗ trợ lọc trực tiếp và tree-shaking.",
     span: "full",
     code: `import { PrismLogoIcon, ApertureIcon, SparklesIcon } from "@/components/ui/prism/PrismIcon";\n\n<ApertureIcon size={20} />`,
     renderDemo: () => <IconsPreviewDemo />,
@@ -1467,13 +1479,410 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
         <JsonInspector
           name="prismTokens"
           data={{
-            version: "2.0.0",
+            version: "2.4.0",
             materials: ["liquid-glass", "acrylic", "ceramic", "anodized", "obsidian"],
             wcagAA: true,
-            items: 101,
+            items: 113,
           }}
         />
       </div>
     ),
   },
+
+  // Wave 6 (v2.4.0) — 12 Optical Micro-Components
+  {
+    slug: "segmented-control",
+    group: "ui",
+    category: "Actions",
+    categoryVi: "Hành động",
+    title: "OpticalSegmentedControl",
+    titleVi: "OpticalSegmentedControl",
+    description: "Tactile segmented radio group with a GPU transform-only sliding optical pill, roving tabindex, and concentric radius.",
+    descriptionVi: "Bộ chọn phân đoạn với pill quang học trượt thuần transform trên GPU, điều hướng mũi tên và bo góc đồng tâm.",
+    code: `<OpticalSegmentedControl value={mode} onValueChange={setMode} options={[{ value: "pointer", label: "Pointer" }, { value: "ambient", label: "Ambient" }, { value: "fixed", label: "Fixed" }]} />`,
+    renderDemo: (locale) => <SegmentedControlDemo locale={locale} />,
+  },
+  {
+    slug: "number-stepper",
+    group: "ui",
+    category: "Inputs & Forms",
+    categoryVi: "Nhập liệu & Biểu mẫu",
+    title: "NumberStepper",
+    titleVi: "NumberStepper",
+    description: "Precision numeric stepper with tabular-nums readout, hold-to-repeat acceleration, and spinbutton keyboard semantics.",
+    descriptionVi: "Bộ tăng giảm số chính xác với chữ số tabular-nums, nhấn giữ tự lặp và chuẩn phím spinbutton.",
+    code: `<NumberStepper value={blur} onValueChange={setBlur} min={0} max={32} step={2} unit="px" label="Blur Radius" />`,
+    renderDemo: (locale) => <NumberStepperDemo locale={locale} />,
+  },
+  {
+    slug: "status-dot",
+    group: "ui",
+    category: "Feedback & Data",
+    categoryVi: "Phản hồi & Dữ liệu",
+    title: "StatusDot",
+    titleVi: "StatusDot",
+    description: "Semantic presence dot with reduced-motion-safe pulse halo across online, syncing, away, busy, and offline states.",
+    descriptionVi: "Chấm trạng thái ngữ nghĩa hỗ trợ vòng sáng pulse an toàn giảm chuyển động cho 5 trạng thái.",
+    code: `<StatusDot status="online" label="Online" />\n<StatusDot status="syncing" label="Syncing" />`,
+    renderDemo: (locale) => (
+      <div className="flex flex-wrap items-center gap-4">
+        <StatusDot status="online" label={locale === "vi" ? "Trực tuyến" : "Online"} />
+        <StatusDot status="syncing" label={locale === "vi" ? "Đang đồng bộ" : "Syncing"} />
+        <StatusDot status="away" label={locale === "vi" ? "Tạm vắng" : "Away"} />
+        <StatusDot status="busy" label={locale === "vi" ? "Bận" : "Busy"} />
+        <StatusDot status="offline" label={locale === "vi" ? "Ngoại tuyến" : "Offline"} />
+      </div>
+    ),
+  },
+  {
+    slug: "callout",
+    group: "ui",
+    category: "Feedback & Data",
+    categoryVi: "Phản hồi & Dữ liệu",
+    title: "OpticalCallout",
+    titleVi: "OpticalCallout",
+    description: "Single-border architectural note callout with subtle tint, leading semantic stripe, optional action, and dismissal.",
+    descriptionVi: "Khối chú giải một lớp viền hairline kèm dải chỉ báo dọc, nền tint nhẹ và nút đóng tùy chọn.",
+    code: `<OpticalCallout tone="info" title="Optical Spec">Concentric inner radius scales automatically across 5 materials.</OpticalCallout>`,
+    renderDemo: (locale) => <CalloutDemo locale={locale} />,
+  },
+  {
+    slug: "copy-field",
+    group: "ui",
+    category: "Inputs & Forms",
+    categoryVi: "Nhập liệu & Biểu mẫu",
+    title: "CopyField",
+    titleVi: "CopyField",
+    description: "Single-border monospace copy field with right-edge scroll fade, fallback clipboard support, and live announcement.",
+    descriptionVi: "Ô lệnh sao chép 1 viền duy nhất kèm gradient fade cuộn ngang, fallback clipboard và thông báo aria-live.",
+    code: `<CopyField value="npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json" />`,
+    renderDemo: (locale) => (
+      <div className="flex flex-col gap-3">
+        <CopyField
+          value="npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json"
+          label={locale === "vi" ? "Lệnh cài shadcn" : "shadcn Install Command"}
+          copyLabel={locale === "vi" ? "Chép" : "Copy"}
+          copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
+        />
+        <CopyField
+          value="https://trungtien-org.github.io/prism-ui/r/registry.json"
+          label={locale === "vi" ? "Endpoint Registry" : "Registry Endpoint"}
+          copyLabel={locale === "vi" ? "Chép" : "Copy"}
+          copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "inline-edit",
+    group: "ui",
+    category: "Inputs & Forms",
+    categoryVi: "Nhập liệu & Biểu mẫu",
+    title: "InlineEdit",
+    titleVi: "InlineEdit",
+    description: "Zero-layout-shift inline editable text with identical view/edit box geometry, Enter save, and Escape cancel.",
+    descriptionVi: "Chỉnh sửa văn bản tại chỗ không giật layout, lưu bằng Enter, hủy bằng Escape kèm hoàn trả focus.",
+    code: `<InlineEdit defaultValue="Optical Studio v2.4" onSave={(v) => console.log(v)} />`,
+    renderDemo: (locale) => <InlineEditDemo locale={locale} />,
+  },
+  {
+    slug: "avatar-group",
+    group: "ui",
+    category: "Feedback & Data",
+    categoryVi: "Phản hồi & Dữ liệu",
+    title: "AvatarGroup",
+    titleVi: "AvatarGroup",
+    description: "Overlapping optical avatar stack with concentric cutout rings and interactive +N overflow counter.",
+    descriptionVi: "Nhóm ảnh đại diện xếp chồng có vòng cắt đồng tâm và nút +N mở rộng số lượng thành viên.",
+    code: `<AvatarGroup items={members} max={4} />`,
+    renderDemo: (locale) => <AvatarGroupDemo locale={locale} />,
+  },
+  {
+    slug: "rating",
+    group: "ui",
+    category: "Inputs & Forms",
+    categoryVi: "Nhập liệu & Biểu mẫu",
+    title: "PrismRating",
+    titleVi: "PrismRating",
+    description: "Accessible star rating with keyboard radiogroup navigation, pointer-only hover preview, and read-only display.",
+    descriptionVi: "Đánh giá sao chuẩn radiogroup hỗ trợ phím mũi tên, xem trước bằng chuột và chế độ chỉ đọc.",
+    code: `<PrismRating value={rating} onValueChange={setRating} showValue />`,
+    renderDemo: (locale) => <RatingDemo locale={locale} />,
+  },
+  {
+    slug: "sparkline",
+    group: "ui",
+    category: "Feedback & Data",
+    categoryVi: "Phản hồi & Dữ liệu",
+    title: "OpticalSparkline",
+    titleVi: "OpticalSparkline",
+    description: "Zero-dependency smooth SVG sparkline with pointer/keyboard scrubbing and fixed-height tabular readout.",
+    descriptionVi: "Biểu đồ đường SVG siêu nhẹ hỗ trợ rê chuột & phím mũi tên soi từng điểm dữ liệu.",
+    code: `<OpticalSparkline data={latency} valueFormatter={(v) => \`\${v}ms\`} />`,
+    renderDemo: (locale) => (
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <OpticalSparkline
+          data={[
+            { value: 24, label: "08:00" },
+            { value: 19, label: "09:00" },
+            { value: 28, label: "10:00" },
+            { value: 22, label: "11:00" },
+            { value: 15, label: "12:00" },
+            { value: 17, label: "13:00" },
+            { value: 14, label: "14:00" },
+            { value: 12, label: "15:00" },
+          ]}
+          width={260}
+          height={54}
+          valueFormatter={(v) => `${v}ms`}
+          ariaLabel={locale === "vi" ? "Độ trễ khung hình" : "Frame latency"}
+        />
+        <span className="text-xs text-[var(--prism-muted)]">
+          {locale === "vi"
+            ? "Rê chuột hoặc bấm phím mũi tên để soi từng điểm."
+            : "Hover or use arrow keys to scrub points."}
+        </span>
+      </div>
+    ),
+  },
+  {
+    slug: "meter",
+    group: "ui",
+    category: "Feedback & Data",
+    categoryVi: "Phản hồi & Dữ liệu",
+    title: "OpticalMeter",
+    titleVi: "OpticalMeter",
+    description: "3-zone capacity meter (Optimal / Elevated / Critical) using GPU scaleX fill and optional segmented ticks.",
+    descriptionVi: "Thước đo dung lượng 3 vùng ngưỡng dùng transform scaleX mượt và tùy chọn chia vạch kiến trúc.",
+    code: `<OpticalMeter value={74} label="Context Window" segmented />`,
+    renderDemo: (locale) => (
+      <div className="flex w-full flex-col gap-3">
+        <OpticalMeter value={38} label={locale === "vi" ? "CPU Cụm máy" : "CPU Utilization"} size="sm" />
+        <OpticalMeter value={74} label={locale === "vi" ? "Ngữ cảnh AI" : "Context Window"} size="sm" segmented />
+        <OpticalMeter value={92} label="GPU VRAM" size="sm" />
+      </div>
+    ),
+  },
+  {
+    slug: "slide-to-confirm",
+    group: "ui",
+    category: "Actions",
+    categoryVi: "Hành động",
+    title: "SlideToConfirm",
+    titleVi: "SlideToConfirm",
+    description: "High-stakes confirmation slider with 1:1 pointer capture drag, velocity commit threshold, and keyboard fallback.",
+    descriptionVi: "Thanh trượt xác nhận thao tác quan trọng với kéo thả 1:1, ngưỡng vận tốc và hỗ trợ phím Enter/Space.",
+    code: `<SlideToConfirm label="Slide to publish v2.4" onConfirm={publish} />`,
+    renderDemo: (locale) => <SlideToConfirmDemo locale={locale} />,
+  },
+  {
+    slug: "empty-state",
+    group: "ui",
+    category: "Feedback & Data",
+    categoryVi: "Phản hồi & Dữ liệu",
+    title: "EmptyState",
+    titleVi: "EmptyState",
+    description: "Calm material-aware empty state pedestal with role='status', clear guidance, and primary/secondary actions.",
+    descriptionVi: "Khung trạng thái trống thoáng đãng chuẩn role='status', bệ icon quang học và nút khôi phục bộ lọc.",
+    code: `<EmptyState title="No matches" description="Try another query." action={<Button>Reset</Button>} />`,
+    renderDemo: (locale) => (
+      <EmptyState
+        compact
+        icon={<SearchIcon size={18} />}
+        title={
+          locale === "vi"
+            ? "Không tìm thấy thành phần phù hợp"
+            : "No optical components matched"
+        }
+        description={
+          locale === "vi"
+            ? "Thử xóa từ khóa hoặc chuyển sang nhóm vật liệu khác."
+            : "Clear your query or switch to another material group."
+        }
+        action={
+          <Button size="xs" variant="primary">
+            {locale === "vi" ? "Xóa bộ lọc" : "Reset filters"}
+          </Button>
+        }
+      />
+    ),
+  },
 ];
+
+function SegmentedControlDemo({ locale }: { locale: "en" | "vi" }) {
+  const [val, setVal] = React.useState<"pointer" | "ambient" | "fixed">("pointer");
+  const [sz, setSz] = React.useState<"sm" | "md">("md");
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <OpticalSegmentedControl
+          size={sz}
+          value={val}
+          onValueChange={setVal}
+          ariaLabel={locale === "vi" ? "Chế độ chiếu sáng" : "Light mode"}
+          options={[
+            { value: "pointer", label: locale === "vi" ? "Theo chuột" : "Pointer" },
+            { value: "ambient", label: locale === "vi" ? "Quỹ đạo" : "Ambient" },
+            { value: "fixed", label: locale === "vi" ? "Cố định" : "Fixed" },
+          ]}
+        />
+        <OpticalSegmentedControl
+          size="sm"
+          value={sz}
+          onValueChange={setSz}
+          ariaLabel="Control size"
+          options={[
+            { value: "sm", label: "sm" },
+            { value: "md", label: "md" },
+          ]}
+        />
+      </div>
+      <p className="prism-mono text-xs text-[var(--prism-muted)]">
+        {locale === "vi" ? "Đang chọn" : "Selected"}: <strong className="text-[var(--prism-accent)]">{val}</strong>
+      </p>
+    </div>
+  );
+}
+
+function NumberStepperDemo({ locale }: { locale: "en" | "vi" }) {
+  const [blur, setBlur] = React.useState(16);
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <NumberStepper
+        value={blur}
+        onValueChange={setBlur}
+        min={0}
+        max={32}
+        step={2}
+        unit="px"
+        label={locale === "vi" ? "Độ mờ quang học" : "Blur Radius"}
+      />
+      <div
+        className="prism-surface flex h-12 flex-1 min-w-[140px] items-center justify-center rounded-[var(--prism-radius-sm)] px-3 text-xs font-medium text-[var(--prism-fg)]"
+        style={{ backdropFilter: `blur(${blur}px)` }}
+      >
+        {locale === "vi" ? `Xem trước ${blur}px` : `Preview ${blur}px blur`}
+      </div>
+    </div>
+  );
+}
+
+function CalloutDemo({ locale }: { locale: "en" | "vi" }) {
+  const [tone, setTone] = React.useState<"info" | "success" | "warning" | "danger" | "neutral">("info");
+  return (
+    <div className="flex flex-col gap-3">
+      <OpticalSegmentedControl
+        size="sm"
+        value={tone}
+        onValueChange={setTone}
+        options={[
+          { value: "info", label: "info" },
+          { value: "success", label: "success" },
+          { value: "warning", label: "warning" },
+          { value: "danger", label: "danger" },
+          { value: "neutral", label: "neutral" },
+        ]}
+      />
+      <OpticalCallout
+        key={tone}
+        tone={tone}
+        title={locale === "vi" ? `Ghi chú trạng thái ${tone}` : `${tone.toUpperCase()} optical callout`}
+        dismissible
+      >
+        {locale === "vi"
+          ? "Thiết kế đúng 1 lớp viền hairline, nền tint nhẹ và tương phản WCAG AA trên cả 5 vật liệu."
+          : "Single hairline border with subtle tonal tint and verified WCAG AA legibility across all 5 materials."}
+      </OpticalCallout>
+    </div>
+  );
+}
+
+function InlineEditDemo({ locale }: { locale: "en" | "vi" }) {
+  const [title, setTitle] = React.useState("Optical Light Studio v2.4");
+  const [saved, setSaved] = React.useState(false);
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <InlineEdit
+        value={title}
+        onSave={(next) => {
+          setTitle(next);
+          setSaved(true);
+          window.setTimeout(() => setSaved(false), 1500);
+        }}
+        ariaLabel={locale === "vi" ? "Tên không gian" : "Workspace name"}
+      />
+      <span className="text-xs text-[var(--prism-muted)]">
+        {saved
+          ? locale === "vi"
+            ? "Đã lưu thay đổi"
+            : "Saved"
+          : locale === "vi"
+            ? "Nhấn để sửa · Enter lưu · Esc hủy"
+            : "Click to edit · Enter saves · Esc cancels"}
+      </span>
+    </div>
+  );
+}
+
+function AvatarGroupDemo({ locale }: { locale: "en" | "vi" }) {
+  const [expanded, setExpanded] = React.useState(false);
+  const members = [
+    { id: "1", alt: "Linh Tran", status: "online" as const },
+    { id: "2", alt: "Minh Nguyen", status: "busy" as const },
+    { id: "3", alt: "An Pham", status: "away" as const },
+    { id: "4", alt: "Huy Le", status: "online" as const },
+    { id: "5", alt: "Sora Sato", status: "offline" as const },
+    { id: "6", alt: "Kai Ito", status: "online" as const },
+  ];
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <AvatarGroup
+        items={members}
+        max={expanded ? members.length : 4}
+        onOverflowClick={() => setExpanded(true)}
+      />
+      <Button size="xs" variant="glass" onClick={() => setExpanded((e) => !e)}>
+        {expanded
+          ? locale === "vi"
+            ? "Thu gọn (max 4)"
+            : "Collapse (max 4)"
+          : locale === "vi"
+            ? "Hiện đủ 6 người"
+            : "Show all 6"}
+      </Button>
+    </div>
+  );
+}
+
+function RatingDemo({ locale }: { locale: "en" | "vi" }) {
+  const [score, setScore] = React.useState(4);
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <PrismRating
+        value={score}
+        onValueChange={setScore}
+        showValue
+        label={locale === "vi" ? "Đánh giá chất liệu" : "Material rating"}
+      />
+      <div className="flex items-center gap-2 text-xs text-[var(--prism-muted)]">
+        <span>{locale === "vi" ? "Chỉ đọc:" : "Read-only:"}</span>
+        <PrismRating value={4.8} readOnly showValue size="sm" />
+      </div>
+    </div>
+  );
+}
+
+function SlideToConfirmDemo({ locale }: { locale: "en" | "vi" }) {
+  const [confirmed, setConfirmed] = React.useState(false);
+  return (
+    <div className="flex w-full items-center justify-center">
+      <SlideToConfirm
+        label={locale === "vi" ? "Trượt để phát hành v2.4" : "Slide to publish v2.4"}
+        confirmedLabel={locale === "vi" ? "Đã xác nhận phát hành" : "Published v2.4"}
+        confirmed={confirmed}
+        onConfirm={() => setConfirmed(true)}
+        onReset={() => setConfirmed(false)}
+      />
+    </div>
+  );
+}

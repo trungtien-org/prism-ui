@@ -1,11 +1,11 @@
-# Prism UI (v2.3.0)
+# Prism UI (v2.4.0)
 
 > Open-source Optical Glass, Pointer-Reactive Lighting & Tactile Architectural Materials UI library for React 19 & Tailwind CSS v4. One unified accessible component API switching seamlessly across 5 physical materials (`liquid-glass`, `acrylic`, `ceramic`, `anodized`, `obsidian`) in Light & Dark modes, powered by a rAF-throttled Light Rig, optional SVG optical refraction, subtle ceramic/glass Web Audio acoustics, and 76 geometric icons.
 
 ## Installation
 
 ### Option 1 (Recommended — Works Immediately): shadcn-compatible Registry JSON
-Install any of the 101 free items directly into your React 19 + Tailwind v4 project with full URL dependency resolution and `@/components/ui/prism/*` + `@/lib/prism/*` aliases:
+Install any of the 113 free items directly into your React 19 + Tailwind v4 project with full URL dependency resolution and `@/components/ui/prism/*` + `@/lib/prism/*` aliases:
 
 ```bash
 npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json
@@ -53,7 +53,7 @@ Managed automatically by `<PrismProvider>` (or scoped with `target="self"`):
 
 - `data-prism-theme`:
   - `"liquid-glass"`: Refractive optical crystal (blur 28px, card radius 26px, pill buttons)
-  - `"acrylic"`: Frosted PMMA mica slab with micro-noise (blur 16px, card radius 14px, 10px buttons)
+  - `"acrylic"`: Frosted PMMA mica slab with micro-noise (blur 18px, card radius 14px, 10px buttons)
   - `"ceramic"`: 100% opaque Japanese matte porcelain (blur 0px, card radius 20px, 16px buttons)
   - `"anodized"`: 100% opaque CNC brushed titanium/aluminum (blur 0px, card radius 8px, 6px buttons)
   - `"obsidian"`: Volcanic piano black with 1px silver spotlight hairline (blur 10px, card radius 12px, 8px buttons)
@@ -77,7 +77,7 @@ Managed automatically by `<PrismProvider>` (or scoped with `target="self"`):
 - **PrismProvider, LightRig & Acoustic Synth** (`prism-provider`): Context provider managing 5 optical materials, Light/Dark modes, rAF-throttled pointer/ambient/fixed Light Rig CSS variables, SVG refraction filters, OS reduced-motion/transparency listeners, and zero-asset glass/ceramic Web Audio cues. — Registry: `https://trungtien-org.github.io/prism-ui/r/prism-provider.json`
 - **Prism Geometric Icons (76)** (`prism-icons`): 76 sleek minimal 1.65px-stroke geometric SVG icons with PRISM_ICONS map and PRISM_ICON_NAMES export. — Registry: `https://trungtien-org.github.io/prism-ui/r/prism-icons.json`
 
-## Accessible Base Components (58)
+## Accessible Base Components (70)
 - **Accordion** (`accordion`): Smooth accessible disclosure accordion built on @base-ui/react/accordion. — Registry: `https://trungtien-org.github.io/prism-ui/r/accordion.json`
 - **ActionButton** (`action-button`): Stateful optical button transitioning smoothly across idle, loading, success, and error states with specular feedback and acoustic cues. — Registry: `https://trungtien-org.github.io/prism-ui/r/action-button.json`
 - **Alert** (`alert`): High-legibility semantic optical banner alert for info, success, warning, and danger notices. — Registry: `https://trungtien-org.github.io/prism-ui/r/alert.json`
@@ -85,10 +85,12 @@ Managed automatically by `<PrismProvider>` (or scoped with `target="self"`):
 - **AnimatedNumber** (`animated-number`): Smooth rAF-interpolated tabular-nums counter with prefix, suffix, decimals, locale formatting, and reduced-motion safeguard. — Registry: `https://trungtien-org.github.io/prism-ui/r/animated-number.json`
 - **AnnouncementBar** (`announcement-bar`): Floating optical top announcement ribbon with specular glow, optional countdown pill, CTA button, and dismissible state. — Registry: `https://trungtien-org.github.io/prism-ui/r/announcement-bar.json`
 - **Avatar** (`avatar`): Optical framed user avatar with glass ring, status dot, and graceful monogram fallback. — Registry: `https://trungtien-org.github.io/prism-ui/r/avatar.json`
+- **AvatarGroup** (`avatar-group`): Overlapping optical avatar stack with concentric cutout rings, semantic +N overflow counter, and hover focus elevation. — Registry: `https://trungtien-org.github.io/prism-ui/r/avatar-group.json`
 - **Badge** (`badge`): Precision translucent pill badge with semantic status tones and crisp legibility. — Registry: `https://trungtien-org.github.io/prism-ui/r/badge.json`
 - **Breadcrumb** (`breadcrumb`): Clean accessible optical breadcrumb trail with crisp separators. — Registry: `https://trungtien-org.github.io/prism-ui/r/breadcrumb.json`
 - **Button** (`button`): Optical tactile button with glass, primary, ceramic, outline, ghost, and danger variants plus optional sound cues. — Registry: `https://trungtien-org.github.io/prism-ui/r/button.json`
 - **Calendar** (`calendar`): Optical glass and matte ceramic month calendar supporting single or date-range selection, event indicators, and EN/VI localization. — Registry: `https://trungtien-org.github.io/prism-ui/r/calendar.json`
+- **OpticalCallout** (`callout`): Single-border architectural note callout with subtle tonal tint, leading semantic accent stripe, optional action, and dismissal. — Registry: `https://trungtien-org.github.io/prism-ui/r/callout.json`
 - **Card** (`card`): Architectural material card with optional pointer-reactive specular rim and micro-texture layers. — Registry: `https://trungtien-org.github.io/prism-ui/r/card.json`
 - **Carousel** (`carousel`): Spatial optical card carousel with depth perspective, smooth spring slides, keyboard navigation, and luminous dot indicators. — Registry: `https://trungtien-org.github.io/prism-ui/r/carousel.json`
 - **CeramicToggle** (`ceramic-toggle`): Signature tactile ceramic/glass physical rocker toggle with high-contrast thumb across all 10 material x mode pairs and acoustic cue. — Registry: `https://trungtien-org.github.io/prism-ui/r/ceramic-toggle.json`
@@ -98,36 +100,46 @@ Managed automatically by `<PrismProvider>` (or scoped with `target="self"`):
 - **Combobox** (`combobox`): Searchable single or multi-select optical combobox with grouped options, removable glass chips, clear button, and keyboard navigation. — Registry: `https://trungtien-org.github.io/prism-ui/r/combobox.json`
 - **CommandPalette** (`command-palette`): Raycast-inspired optical command palette with live search filtering, keyboard shortcuts, and grouped commands. — Registry: `https://trungtien-org.github.io/prism-ui/r/command-palette.json`
 - **ContextMenu** (`context-menu`): Right-click frosted optical context menu with pointer coordinates, keyboard shortcuts, separators, checkboxes, and destructive items. — Registry: `https://trungtien-org.github.io/prism-ui/r/context-menu.json`
+- **CopyField** (`copy-field`): Single-border monospace copy field with right-edge scroll fade, fallback clipboard support, and screen-reader confirmation. — Registry: `https://trungtien-org.github.io/prism-ui/r/copy-field.json`
 - **Countdown** (`countdown`): Four-tile optical glass and ceramic countdown timer with tabular-nums, specular edges, and live ticking support. — Registry: `https://trungtien-org.github.io/prism-ui/r/countdown.json`
 - **DatePicker** (`date-picker`): Optical date picker combining a recessed glass trigger, @base-ui/react popover, interactive Calendar, Today shortcut, and clear control. — Registry: `https://trungtien-org.github.io/prism-ui/r/date-picker.json`
 - **Dialog** (`dialog`): Floating optical modal dialog with frosted backdrop and specular elevation built on @base-ui/react/dialog. — Registry: `https://trungtien-org.github.io/prism-ui/r/dialog.json`
 - **Drawer** (`drawer`): Slide-in frosted optical glass drawer from bottom or right edge with tactile grip handle, backdrop blur, and Escape dismissal. — Registry: `https://trungtien-org.github.io/prism-ui/r/drawer.json`
 - **DropdownMenu** (`dropdown-menu`): Optical contextual dropdown menu built on @base-ui/react/menu. — Registry: `https://trungtien-org.github.io/prism-ui/r/dropdown-menu.json`
+- **EmptyState** (`empty-state`): Calm material-aware empty state container with optical icon pedestal, clear messaging, and primary/secondary actions. — Registry: `https://trungtien-org.github.io/prism-ui/r/empty-state.json`
 - **FileDropzone** (`file-dropzone`): Drag-and-drop optical file upload zone with glowing specular perimeter on drag-over, format and size validation, and removable file queue. — Registry: `https://trungtien-org.github.io/prism-ui/r/file-dropzone.json`
 - **FormField** (`form-field`): Production form field wrapper with accessible ARIA error/description wiring plus PasswordInput, SearchInput, and stepper NumberInput. — Registry: `https://trungtien-org.github.io/prism-ui/r/form-field.json`
 - **HoldButton** (`hold-button`): Tactile press-and-hold optical confirmation button filling smoothly with luminous refractive energy before firing. — Registry: `https://trungtien-org.github.io/prism-ui/r/hold-button.json`
 - **HoverCard** (`hover-card`): Floating specular optical preview card revealed smoothly on pointer hover or keyboard focus. — Registry: `https://trungtien-org.github.io/prism-ui/r/hover-card.json`
 - **IconButton** (`icon-button`): Circular or squircle optical icon button with accessible aria-label support. — Registry: `https://trungtien-org.github.io/prism-ui/r/icon-button.json`
+- **InlineEdit** (`inline-edit`): Zero-layout-shift inline editable text control with matching view/edit geometry, Enter save, Escape cancel, and polite announcement. — Registry: `https://trungtien-org.github.io/prism-ui/r/inline-edit.json`
 - **Input** (`input`): Recessed optical text input with optional leading/trailing adornments and accessible focus ring. — Registry: `https://trungtien-org.github.io/prism-ui/r/input.json`
 - **InputGroup** (`input-group`): Unified recessed optical input frame combining leading prefixes, icons, trailing units, and embedded action buttons. — Registry: `https://trungtien-org.github.io/prism-ui/r/input-group.json`
 - **Kbd** (`kbd`): Tactile sculpted keycap badge for keyboard shortcuts. — Registry: `https://trungtien-org.github.io/prism-ui/r/kbd.json`
 - **Label** (`label`): Accessible optical typography label with optional required indicator and secondary hint badge. — Registry: `https://trungtien-org.github.io/prism-ui/r/label.json`
 - **LiquidProgressBar** (`liquid-progress-bar`): Signature fluid optical progress tube adapting across all 5 physical materials with specular meniscus highlight. — Registry: `https://trungtien-org.github.io/prism-ui/r/liquid-progress-bar.json`
+- **OpticalMeter** (`meter`): Semantic 3-zone capacity meter with GPU scaleX transform fill, optional segmented ticks, and WCAG meter ARIA roles. — Registry: `https://trungtien-org.github.io/prism-ui/r/meter.json`
+- **NumberStepper** (`number-stepper`): Precision tactile numeric stepper with tabular-nums readout, long-press repeat, keyboard spinbutton semantics, and boundary clamping. — Registry: `https://trungtien-org.github.io/prism-ui/r/number-stepper.json`
 - **OtpInput** (`otp-input`): Multi-slot optical glass verification code input with paste distribution, Arrow/Backspace navigation, and optional masked mode. — Registry: `https://trungtien-org.github.io/prism-ui/r/otp-input.json`
 - **Pagination** (`pagination`): Tactile glass pagination controls with keyboard focus and tabular numerals. — Registry: `https://trungtien-org.github.io/prism-ui/r/pagination.json`
 - **Popover** (`popover`): Floating optical popover panel built on @base-ui/react/popover. — Registry: `https://trungtien-org.github.io/prism-ui/r/popover.json`
 - **Progress** (`progress`): Accessible progress bar built on @base-ui/react/progress. — Registry: `https://trungtien-org.github.io/prism-ui/r/progress.json`
 - **RadioGroup** (`radio-group`): Accessible optical radio group built on @base-ui/react/radio-group and @base-ui/react/radio. — Registry: `https://trungtien-org.github.io/prism-ui/r/radio-group.json`
+- **PrismRating** (`rating`): Accessible optical star rating control with keyboard radiogroup navigation, pointer-only hover preview, and tabular numeric readout. — Registry: `https://trungtien-org.github.io/prism-ui/r/rating.json`
 - **Resizable** (`resizable`): Smooth pointer-draggable optical split-pane workspace (ResizableSplit) supporting horizontal or vertical orientation and keyboard resizing. — Registry: `https://trungtien-org.github.io/prism-ui/r/resizable.json`
 - **ScrollArea** (`scroll-area`): Accessible optical scroll container built on @base-ui/react/scroll-area. — Registry: `https://trungtien-org.github.io/prism-ui/r/scroll-area.json`
 - **SecretField** (`secret-field`): Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy, and optional regenerate action. — Registry: `https://trungtien-org.github.io/prism-ui/r/secret-field.json`
+- **OpticalSegmentedControl** (`segmented-control`): Tactile segmented radio group with a GPU-accelerated sliding optical pill, roving tabindex, and concentric radius geometry. — Registry: `https://trungtien-org.github.io/prism-ui/r/segmented-control.json`
 - **Select** (`select`): Translucent optical select dropdown built on @base-ui/react/select. — Registry: `https://trungtien-org.github.io/prism-ui/r/select.json`
 - **Separator** (`separator`): Precision hairline specular divider built on @base-ui/react/separator. — Registry: `https://trungtien-org.github.io/prism-ui/r/separator.json`
 - **Sheet** (`sheet`): Slide-over optical glass drawer sheet built on @base-ui/react/dialog. — Registry: `https://trungtien-org.github.io/prism-ui/r/sheet.json`
 - **Skeleton** (`skeleton`): Translucent light-sweep loading placeholder honoring reduced-motion. — Registry: `https://trungtien-org.github.io/prism-ui/r/skeleton.json`
+- **SlideToConfirm** (`slide-to-confirm`): High-stakes tactile confirmation slider with 1:1 pointer capture drag, velocity-aware commit threshold, keyboard fallback, and live announcement. — Registry: `https://trungtien-org.github.io/prism-ui/r/slide-to-confirm.json`
 - **Slider** (`slider`): Precision optical range slider built on @base-ui/react/slider with glowing indicator and tactile thumb. — Registry: `https://trungtien-org.github.io/prism-ui/r/slider.json`
+- **OpticalSparkline** (`sparkline`): Zero-dependency smooth SVG sparkline with pointer and keyboard scrubbing, unique gradient fills, and fixed-height tabular readout. — Registry: `https://trungtien-org.github.io/prism-ui/r/sparkline.json`
 - **Spinner** (`spinner`): Refractive optical loading spinner with ring, prism-orbit, and pulse-dots variants respecting reduced motion. — Registry: `https://trungtien-org.github.io/prism-ui/r/spinner.json`
 - **StatMetric** (`stat-metric`): Tabular-numeral optical KPI metric card with delta pill and subtle trend indicator. — Registry: `https://trungtien-org.github.io/prism-ui/r/stat-metric.json`
+- **StatusDot** (`status-dot`): Semantic presence indicator with reduced-motion-safe optical pulse halo and accessible status labeling. — Registry: `https://trungtien-org.github.io/prism-ui/r/status-dot.json`
 - **Switch** (`switch`): Accessible optical toggle switch built on @base-ui/react/switch with calibrated light/dark/obsidian checked state contrast. — Registry: `https://trungtien-org.github.io/prism-ui/r/switch.json`
 - **Table** (`table`): Translucent architectural data table with hairline row dividers and responsive horizontal scroll. — Registry: `https://trungtien-org.github.io/prism-ui/r/table.json`
 - **Tabs** (`tabs`): Segmented optical glass tabs built on @base-ui/react/tabs. — Registry: `https://trungtien-org.github.io/prism-ui/r/tabs.json`

@@ -105,8 +105,8 @@ function PrismShowcaseShell({ initialLocale }: { initialLocale: Locale }) {
     const titles: Record<string, string> = {
       home:
         locale === "vi"
-          ? `${base} — 101+ Thành phần Kính Lỏng & 5 Chất liệu Vật lý cho shadcn`
-          : `${base} — 101+ Liquid Glass & 5 Physical Material Components for shadcn`,
+          ? `${base} — 113+ Thành phần Kính Lỏng & 5 Chất liệu Vật lý cho shadcn`
+          : `${base} — 113+ Liquid Glass & 5 Physical Material Components for shadcn`,
       components: `${t.nav.components} · ${base}`,
       blocks: `${t.nav.blocks} · ${base}`,
       studios: `${t.nav.studios} · ${base}`,
@@ -163,7 +163,7 @@ function PrismShowcaseShell({ initialLocale }: { initialLocale: Locale }) {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="prism-display text-sm font-semibold text-[var(--prism-fg)]">
-              Prism UI v2.3 ·{" "}
+              Prism UI v2.4 ·{" "}
               <span className="prism-mono text-xs text-[var(--prism-accent)]">
                 {theme} / {mode}
               </span>

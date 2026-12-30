@@ -22,13 +22,14 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
         ? "h-8 w-8"
         : size === "lg"
           ? "h-11 w-11"
-          : "h-9.5 w-9.5";
+          : "h-9 w-9";
     return (
       <Button
         ref={ref}
         size="icon"
         className={cn(
           dims,
+          "prism-touch-target",
           shape === "circle" ? "rounded-full" : "rounded-[var(--prism-radius-sm)]",
           "p-0",
           className,

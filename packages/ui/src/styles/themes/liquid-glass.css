@@ -13,6 +13,9 @@
   --prism-radius-xl: 26px;
   --prism-radius-btn: 9999px;
   --prism-radius-badge: 9999px;
+  --prism-inset-pad: 12px;
+  --prism-duration-fast: 140ms;
+  --prism-duration-base: 210ms;
   --prism-rim-width: 1px;
   --prism-display-tracking: -0.028em;
   --prism-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -106,10 +109,10 @@
 [data-prism-theme="liquid-glass"][data-prism-mode="dark"] {
   --prism-bg: #050a1c;
   --prism-bg-ambient:
-    radial-gradient(760px circle at 12% 8%, rgba(14, 165, 233, 0.46), transparent 50%),
-    radial-gradient(740px circle at 88% 14%, rgba(124, 58, 237, 0.46), transparent 50%),
-    radial-gradient(680px circle at 54% 58%, rgba(236, 72, 153, 0.32), transparent 54%),
-    radial-gradient(640px circle at 22% 94%, rgba(20, 184, 166, 0.34), transparent 52%),
+    radial-gradient(760px circle at 12% 8%, rgba(14, 165, 233, 0.30), transparent 50%),
+    radial-gradient(740px circle at 88% 14%, rgba(124, 58, 237, 0.28), transparent 50%),
+    radial-gradient(680px circle at 54% 58%, rgba(236, 72, 153, 0.18), transparent 54%),
+    radial-gradient(640px circle at 22% 94%, rgba(20, 184, 166, 0.20), transparent 52%),
     linear-gradient(145deg, #04091b 0%, #0b1130 50%, #140929 100%);
   --prism-surface: rgba(16, 30, 64, 0.30);
   --prism-surface-elevated: rgba(22, 40, 82, 0.38);
@@ -164,28 +167,28 @@
   --prism-surface-backdrop: blur(28px) saturate(215%) brightness(1.10);
   --prism-noise-opacity: 0;
   --prism-brush-opacity: 0;
-  --prism-chromatic-opacity: 0.96;
+  --prism-chromatic-opacity: 0.72;
   --prism-rim-opacity: 1;
 
   --prism-shadow-sm:
     0 8px 24px -4px rgba(0, 6, 24, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.56),
-    inset 1px 0 0 rgba(125, 211, 252, 0.44),
-    inset 0 -1px 3px rgba(125, 211, 252, 0.16);
+    inset 1px 0 0 rgba(125, 211, 252, 0.36),
+    inset 0 -1px 3px rgba(125, 211, 252, 0.14);
   --prism-shadow-md:
     0 22px 52px -12px rgba(0, 6, 26, 0.62),
-    0 8px 24px -6px rgba(56, 189, 248, 0.22),
-    inset 0 2px 0 rgba(255, 255, 255, 0.64),
-    inset 1px 0 0 rgba(125, 211, 252, 0.52),
-    inset 0 -2px 8px rgba(167, 139, 250, 0.18),
-    inset -1px -1px 0 rgba(244, 114, 182, 0.34);
+    0 8px 24px -6px rgba(56, 189, 248, 0.16),
+    inset 0 2px 0 rgba(255, 255, 255, 0.60),
+    inset 1px 0 0 rgba(125, 211, 252, 0.42),
+    inset 0 -2px 8px rgba(167, 139, 250, 0.14),
+    inset -1px -1px 0 rgba(244, 114, 182, 0.20);
   --prism-shadow-lg:
     0 34px 80px -14px rgba(0, 6, 28, 0.74),
-    0 12px 32px -8px rgba(124, 58, 237, 0.28),
-    inset 0 2px 0 rgba(255, 255, 255, 0.74),
-    inset 2px 0 0 rgba(125, 211, 252, 0.58),
-    inset 0 -3px 12px rgba(125, 211, 252, 0.20),
-    inset -1px -1px 0 rgba(244, 114, 182, 0.40);
+    0 12px 32px -8px rgba(124, 58, 237, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.68),
+    inset 2px 0 0 rgba(125, 211, 252, 0.46),
+    inset 0 -3px 12px rgba(125, 211, 252, 0.16),
+    inset -1px -1px 0 rgba(244, 114, 182, 0.24);
 }
 
 /* Prismatic rainbow dispersion specular meniscus unique to Liquid Glass */

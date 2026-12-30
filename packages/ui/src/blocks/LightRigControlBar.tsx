@@ -16,6 +16,7 @@ import { cn } from "../lib/cn";
 import type { PrismLightMode, PrismRefraction } from "../lib/types";
 import { usePrism } from "../provider/PrismProvider";
 import { Slider } from "../components/Slider";
+import { OpticalSegmentedControl } from "../components/SegmentedControl";
 
 export interface LightRigControlBarProps {
   locale?: "en" | "vi";
@@ -38,16 +39,16 @@ export function LightRigControlBar({
     playSound,
   } = usePrism();
 
-  const lightModes: Array<{ id: PrismLightMode; label: string }> = [
-    { id: "pointer", label: locale === "vi" ? "Theo chuột" : "Pointer" },
-    { id: "ambient", label: locale === "vi" ? "Quỹ đạo" : "Ambient" },
-    { id: "fixed", label: locale === "vi" ? "Cố định" : "Fixed" },
+  const lightModes: Array<{ value: PrismLightMode; label: string }> = [
+    { value: "pointer", label: locale === "vi" ? "Theo chuột" : "Pointer" },
+    { value: "ambient", label: locale === "vi" ? "Quỹ đạo" : "Ambient" },
+    { value: "fixed", label: locale === "vi" ? "Cố định" : "Fixed" },
   ];
 
-  const refractions: Array<{ id: PrismRefraction; label: string }> = [
-    { id: "off", label: locale === "vi" ? "Tắt" : "Off" },
-    { id: "subtle", label: locale === "vi" ? "Dịu" : "Subtle" },
-    { id: "vivid", label: locale === "vi" ? "Sắc nét" : "Vivid" },
+  const refractions: Array<{ value: PrismRefraction; label: string }> = [
+    { value: "off", label: locale === "vi" ? "Tắt" : "Off" },
+    { value: "subtle", label: locale === "vi" ? "Dịu" : "Subtle" },
+    { value: "vivid", label: locale === "vi" ? "Sắc nét" : "Vivid" },
   ];
 
   return (
@@ -86,57 +87,33 @@ export function LightRigControlBar({
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="flex flex-col gap-2">
+        <div className="flex min-w-0 flex-col gap-2">
           <span className="text-xs font-medium text-[var(--prism-muted)]">
             {locale === "vi" ? "Chế độ chiếu sáng" : "Light Mode"}
           </span>
-          <div className="prism-inset grid grid-cols-3 gap-1 rounded-[var(--prism-radius-sm)] p-1">
-            {lightModes.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => {
-                  playSound("tap");
-                  setLightMode(m.id);
-                }}
-                className={cn(
-                  "cursor-pointer rounded-[var(--prism-radius-xs)] px-2 py-1.5 text-xs font-medium transition-[transform,opacity,background-color,border-color,box-shadow]",
-                  lightMode === m.id
-                    ? "bg-[var(--prism-surface-elevated)] text-[var(--prism-fg)] shadow-[var(--prism-shadow-sm)]"
-                    : "text-[var(--prism-muted)] hover:text-[var(--prism-fg)]",
-                )}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
+          <OpticalSegmentedControl
+            options={lightModes}
+            value={lightMode}
+            onValueChange={(next) => setLightMode(next)}
+            size="sm"
+            fullWidth
+            ariaLabel={locale === "vi" ? "Chế độ chiếu sáng" : "Light Mode"}
+          />
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex min-w-0 flex-col gap-2">
           <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--prism-muted)]">
-            <ApertureIcon size={13} />
+            <ApertureIcon size={13} aria-hidden="true" />
             {locale === "vi" ? "Khúc xạ thấu kính" : "Lens Refraction"}
           </span>
-          <div className="prism-inset grid grid-cols-3 gap-1 rounded-[var(--prism-radius-sm)] p-1">
-            {refractions.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => {
-                  playSound("glass");
-                  setRefraction(r.id);
-                }}
-                className={cn(
-                  "cursor-pointer rounded-[var(--prism-radius-xs)] px-2 py-1.5 text-xs font-medium transition-[transform,opacity,background-color,border-color,box-shadow]",
-                  refraction === r.id
-                    ? "bg-[var(--prism-surface-elevated)] text-[var(--prism-fg)] shadow-[var(--prism-shadow-sm)]"
-                    : "text-[var(--prism-muted)] hover:text-[var(--prism-fg)]",
-                )}
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
+          <OpticalSegmentedControl
+            options={refractions}
+            value={refraction}
+            onValueChange={(next) => setRefraction(next)}
+            size="sm"
+            fullWidth
+            ariaLabel={locale === "vi" ? "Khúc xạ thấu kính" : "Lens Refraction"}
+          />
         </div>
 
         <div className="flex flex-col justify-center">

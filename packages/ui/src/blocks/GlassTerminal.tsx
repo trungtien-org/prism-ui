@@ -121,7 +121,7 @@ export function GlassTerminal({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type 'help', 'status', or 'prism'..."
-          className="prism-mono prism-focus-ring w-full rounded bg-transparent px-1 text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)]"
+          className="prism-mono prism-focus-ring w-full rounded bg-transparent px-1 text-base sm:text-xs text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)]"
         />
       </form>
     </div>

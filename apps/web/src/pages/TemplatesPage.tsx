@@ -17,11 +17,14 @@ import {
   LockIcon,
   OpticalCard,
   OpticalMediaPlayer,
+  OpticalMeter,
+  OpticalSparkline,
   ShieldIcon,
   SmartDeviceTile,
   SparklesIcon,
   SpatialDock,
   SpatialNotificationStack,
+  StatusDot,
   Table,
   TableBody,
   TableCell,
@@ -96,9 +99,10 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                     </p>
                   </div>
                 </div>
-                <Badge variant="success" dot>
-                  {locale === "vi" ? "Trực tuyến" : "Live"}
-                </Badge>
+                <StatusDot
+                  status="online"
+                  label={locale === "vi" ? "Trực tuyến" : "Live"}
+                />
               </div>
 
               <div className="flex justify-center py-2">
@@ -155,7 +159,7 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                   {
                     id: "t1",
                     app: "Registry",
-                    title: locale === "vi" ? "Đã đồng bộ 101 mục" : "101 items synced",
+                    title: locale === "vi" ? "Đã đồng bộ 113 mục" : "113 items synced",
                     message: locale === "vi" ? "shadcn JSON + llms.txt sẵn sàng" : "shadcn JSON + llms.txt ready",
                     time: "1m",
                     tone: "accent",
@@ -240,9 +244,9 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                 <TableHeader>
                   <TableRow>
                     <TableHead>{locale === "vi" ? "Tài sản" : "Asset"}</TableHead>
-                    <TableHead>{locale === "vi" ? "Tỷ trọng" : "Allocation"}</TableHead>
-                    <TableHead>{locale === "vi" ? "Giá trị" : "Valuation"}</TableHead>
-                    <TableHead>24h</TableHead>
+                    <TableHead className="text-right">{locale === "vi" ? "Tỷ trọng" : "Allocation"}</TableHead>
+                    <TableHead className="text-right">{locale === "vi" ? "Giá trị" : "Valuation"}</TableHead>
+                    <TableHead className="text-right">24h</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -256,12 +260,12 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                       <TableCell className="font-semibold text-[var(--prism-fg)]">
                         {name}
                       </TableCell>
-                      <TableCell className="prism-mono">{alloc}</TableCell>
-                      <TableCell className="prism-mono font-semibold text-[var(--prism-fg)]">
+                      <TableCell className="prism-mono text-right tabular-nums">{alloc}</TableCell>
+                      <TableCell className="prism-mono text-right font-semibold tabular-nums text-[var(--prism-fg)]">
                         {val}
                       </TableCell>
-                      <TableCell>
-                        <Badge variant="success">{change}</Badge>
+                      <TableCell className="text-right">
+                        <Badge variant="success" className="tabular-nums">{change}</Badge>
                       </TableCell>
                     </TableRow>
                   ))}
@@ -288,14 +292,25 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                 </Badge>
               </div>
 
-              <div className="prism-inset flex flex-col gap-2 rounded-2xl p-4">
+              <div className="prism-well flex flex-col gap-3 rounded-2xl p-4">
                 <span className="prism-mono text-xs text-[var(--prism-muted)]">
                   TITANIUM ANODIZED · **** 4829
                 </span>
-                <span className="prism-display prism-mono text-2xl font-semibold text-[var(--prism-fg)]">
+                <span className="prism-display prism-mono text-2xl font-semibold tabular-nums text-[var(--prism-fg)]">
                   $48,500 / {locale === "vi" ? "tháng" : "mo"}
                 </span>
-                <LiquidProgressBar value={34} size="sm" tone="accent" />
+                <OpticalMeter
+                  value={34}
+                  label={locale === "vi" ? "Hạn mức chi tiêu" : "Monthly spend"}
+                  size="sm"
+                />
+                <OpticalSparkline
+                  data={[12, 18, 16, 22, 27, 29, 34]}
+                  width={220}
+                  height={36}
+                  tone="success"
+                  valueFormatter={(v) => `$${v}k`}
+                />
               </div>
 
               <div className="flex flex-col gap-3">

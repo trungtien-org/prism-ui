@@ -1,17 +1,15 @@
-import * as React from "react";
 import {
   ArrowRightIcon,
   Badge,
   Button,
-  CheckIcon,
   ChevronLeftIcon,
   CodeBlock,
-  CopyIcon,
+  CopyField,
   LayersIcon,
+  OpticalCallout,
+  OpticalSegmentedControl,
   PRISM_THEMES,
-  ShieldIcon,
   TerminalIcon,
-  cn,
   usePrism,
 } from "@trungtien-org/prism-ui";
 import propsCatalog from "../data/component-props.json";
@@ -45,9 +43,8 @@ interface ComponentDetailPageProps {
 }
 
 export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) {
-  const { theme, setTheme, mode, toggleMode, playSound } = usePrism();
+  const { theme, setTheme, mode, toggleMode } = usePrism();
   const { navigate, hrefFor } = useRouter();
-  const [copiedId, setCopiedId] = React.useState("");
 
   const index = SHOWCASE_ALL_ITEMS.findIndex((i) => i.slug === slug);
   const item = index >= 0 ? SHOWCASE_ALL_ITEMS[index] : undefined;
@@ -73,13 +70,6 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
 
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `prism-ui add ${item.slug}`;
-
-  const copy = (id: string, value: string) => {
-    void navigator.clipboard?.writeText(value);
-    playSound("confirm");
-    setCopiedId(id);
-    window.setTimeout(() => setCopiedId(""), 1600);
-  };
 
   const parentRoute = item.group === "block" ? "/blocks" : "/components";
   const parentLabel =
@@ -151,26 +141,18 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
             {locale === "vi" ? "Bản xem trước tương tác trực tiếp" : "Live Interactive Preview"}
           </span>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            {PRISM_THEMES.map((mat) => (
-              <button
-                key={mat.id}
-                type="button"
-                onClick={() => {
-                  playSound(mat.id === "ceramic" ? "ceramic" : "glass");
-                  setTheme(mat.id);
-                }}
-                className={cn(
-                  "prism-btn prism-focus-ring cursor-pointer px-2.5 py-1 text-xs font-medium transition-colors",
-                  theme === mat.id
-                    ? "bg-[var(--prism-accent)] text-[var(--prism-accent-fg)]"
-                    : "prism-inset text-[var(--prism-fg-secondary)] hover:text-[var(--prism-fg)]",
-                )}
-              >
-                {locale === "vi" ? mat.nameVi : mat.name}
-              </button>
-            ))}
-            <Button size="xs" variant="glass" onClick={toggleMode}>
+          <div className="flex flex-wrap items-center gap-2">
+            <OpticalSegmentedControl
+              size="sm"
+              value={theme}
+              onValueChange={(next) => setTheme(next)}
+              ariaLabel={locale === "vi" ? "Chọn chất liệu" : "Select material"}
+              options={PRISM_THEMES.map((mat) => ({
+                value: mat.id,
+                label: locale === "vi" ? mat.nameVi : mat.name,
+              }))}
+            />
+            <Button size="sm" variant="glass" onClick={toggleMode}>
               {mode === "dark"
                 ? locale === "vi"
                   ? "Chế độ Tối"
@@ -182,14 +164,14 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
           </div>
         </div>
 
-        <div className="prism-inset flex min-h-40 w-full items-center justify-center rounded-[var(--prism-radius-md)] p-5 sm:p-7">
-          <div className="w-full">{item.renderDemo(locale)}</div>
+        <div className="prism-well flex min-h-40 w-full min-w-0 items-center justify-center rounded-[var(--prism-radius-inner)] p-5 sm:p-7">
+          <div className="w-full min-w-0">{item.renderDemo(locale)}</div>
         </div>
       </section>
 
       {/* Install & Dependencies Grid */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <section className="prism-surface flex flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5 lg:col-span-7">
+        <section className="prism-surface flex min-w-0 flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5 lg:col-span-7">
           <div className="flex items-center gap-2">
             <TerminalIcon size={17} className="text-[var(--prism-accent)]" />
             <h2 className="prism-display text-lg font-semibold text-[var(--prism-fg)]">
@@ -197,53 +179,23 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
             </h2>
           </div>
 
-          <div className="prism-inset flex flex-col gap-2 rounded-xl p-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[var(--prism-fg-secondary)]">
-                {locale === "vi" ? "1. shadcn CLI (Chạy thật ngay)" : "1. shadcn CLI (Recommended)"}
-              </span>
-              <Button size="xs" variant="soft" onClick={() => copy("shadcn", shadcnCmd)}>
-                {copiedId === "shadcn" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-                <span>
-                  {copiedId === "shadcn"
-                    ? locale === "vi"
-                      ? "Đã chép"
-                      : "Copied"
-                    : locale === "vi"
-                      ? "Chép"
-                      : "Copy"}
-                </span>
-              </Button>
-            </div>
-            <code className="prism-mono overflow-x-auto text-xs text-[var(--prism-fg)]">
-              {shadcnCmd}
-            </code>
-          </div>
+          <CopyField
+            value={shadcnCmd}
+            label={locale === "vi" ? "1. shadcn CLI (Chạy thật ngay)" : "1. shadcn CLI (Recommended)"}
+            copyLabel={locale === "vi" ? "Chép" : "Copy"}
+            copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
+          />
 
-          <div className="prism-inset flex flex-col gap-2 rounded-xl p-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[var(--prism-fg-secondary)]">
-                {locale === "vi"
-                  ? "2. @trungtien-org/prism-ui-cli (GitHub / Tarball nội bộ)"
-                  : "2. @trungtien-org/prism-ui-cli (GitHub / Local Tarball)"}
-              </span>
-              <Button size="xs" variant="soft" onClick={() => copy("cli", cliCmd)}>
-                {copiedId === "cli" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-                <span>
-                  {copiedId === "cli"
-                    ? locale === "vi"
-                      ? "Đã chép"
-                      : "Copied"
-                    : locale === "vi"
-                      ? "Chép"
-                      : "Copy"}
-                </span>
-              </Button>
-            </div>
-            <code className="prism-mono overflow-x-auto text-xs text-[var(--prism-fg)]">
-              {cliCmd}
-            </code>
-          </div>
+          <CopyField
+            value={cliCmd}
+            label={
+              locale === "vi"
+                ? "2. @trungtien-org/prism-ui-cli (GitHub / Tarball nội bộ)"
+                : "2. @trungtien-org/prism-ui-cli (GitHub / Local Tarball)"
+            }
+            copyLabel={locale === "vi" ? "Chép" : "Copy"}
+            copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
+          />
 
           <p className="text-xs leading-relaxed text-[var(--prism-muted)]">
             {locale === "vi"
@@ -308,14 +260,11 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
             </div>
           </div>
 
-          <div className="prism-inset flex items-start gap-2.5 rounded-xl p-3">
-            <ShieldIcon size={16} className="mt-0.5 shrink-0 text-[var(--prism-success)]" />
-            <p className="text-xs leading-relaxed text-[var(--prism-fg-secondary)]">
-              {locale === "vi"
-                ? "Hỗ trợ đầy đủ :focus-visible trên 10 tổ hợp chất liệu × chế độ, tự động tôn trọng prefers-reduced-motion và prefers-reduced-transparency."
-                : "Verified :focus-visible across all 10 material × mode combinations, honoring OS prefers-reduced-motion and prefers-reduced-transparency automatically."}
-            </p>
-          </div>
+          <OpticalCallout tone="success">
+            {locale === "vi"
+              ? "Hỗ trợ đầy đủ :focus-visible trên 10 tổ hợp chất liệu × chế độ, tự động tôn trọng prefers-reduced-motion và prefers-reduced-transparency."
+              : "Verified :focus-visible across all 10 material × mode combinations, honoring OS prefers-reduced-motion and prefers-reduced-transparency automatically."}
+          </OpticalCallout>
         </section>
       </div>
 
@@ -345,8 +294,13 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
         </div>
 
         {meta?.props && meta.props.length > 0 ? (
-          <div className="overflow-x-auto">
+          <div className="min-w-0 overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
+              <caption className="sr-only">
+                {locale === "vi"
+                  ? `Danh sách thuộc tính của ${item.titleVi}`
+                  : `Props API table for ${item.title}`}
+              </caption>
               <thead>
                 <tr className="border-b border-[var(--prism-border)] text-[var(--prism-muted)]">
                   <th className="py-2.5 pr-4 font-semibold">Prop</th>

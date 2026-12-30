@@ -21,7 +21,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       return (
         <div
           className={cn(
-            "prism-input prism-inset flex h-10 w-full items-center gap-2 rounded-[var(--prism-radius-sm)] px-3 transition-colors focus-within:border-[var(--prism-border-strong)] focus-within:ring-2 focus-within:ring-[var(--prism-ring)]/40",
+            "prism-input prism-inset flex h-10 w-full items-center gap-2 rounded-[var(--prism-radius-sm)] px-3 transition-colors focus-within:border-[var(--prism-border-strong)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--prism-ring)]/40",
             invalid && "border-[var(--prism-danger)]",
             className,
           )}
@@ -32,7 +32,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             aria-invalid={invalid || undefined}
-            className="w-full bg-transparent text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--prism-ring)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full bg-transparent text-base sm:text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             {...props}
           />
           {trailingElement ? (
@@ -47,7 +47,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         ref={ref}
         aria-invalid={invalid || undefined}
         className={cn(
-          "prism-input prism-inset prism-focus-ring flex h-10 w-full rounded-[var(--prism-radius-sm)] px-3.5 text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+          "prism-input prism-inset prism-focus-ring flex h-10 w-full rounded-[var(--prism-radius-sm)] px-3.5 text-base sm:text-sm text-[var(--prism-fg)] placeholder:text-[var(--prism-muted)] transition-colors disabled:cursor-not-allowed disabled:opacity-50",
           invalid && "border-[var(--prism-danger)]",
           className,
         )}

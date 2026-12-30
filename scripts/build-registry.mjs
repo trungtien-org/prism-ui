@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Prism UI Registry, Component Props, Sitemap & llms.txt Generator (v2.3.0)
+ * Prism UI Registry, Component Props, Sitemap & llms.txt Generator (v2.4.0)
  *
  * Scans packages/ui/src/components/*.tsx and packages/ui/src/blocks/*.tsx for @registry
  * JSDoc pragmas, combines them with core base items (prism-styles, prism-provider,
@@ -24,7 +24,7 @@ const WEB_DATA_DIR = path.join(ROOT, "apps", "web", "src", "data");
 
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
-const VERSION = "2.3.0";
+const VERSION = "2.4.0";
 
 const DEFAULT_BASE_URL = (
   process.env.PRISM_REGISTRY_BASE_URL ||
@@ -265,7 +265,41 @@ function collectBaseItems() {
   ];
 }
 
-function inferRegistryDeps(content, declared) {
+function buildFileSlugMap(subdirs) {
+  const map = new Map();
+  for (const subdir of subdirs) {
+    const dir = path.join(UI_SRC, subdir);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir)) {
+      if (!file.endsWith(".tsx") || file.endsWith(".test.tsx") || file.endsWith(".spec.tsx") || file === "index.tsx") {
+        continue;
+      }
+      const raw = fs.readFileSync(path.join(dir, file), "utf8");
+      const pragma = parseRegistryPragma(raw);
+      if (pragma?.name) {
+        const baseName = file.replace(/\.(ts|tsx)$/, "");
+        map.set(baseName, pragma.name);
+        map.set(`${subdir}/${baseName}`, pragma.name);
+      }
+    }
+  }
+  return map;
+}
+
+function toKebabSlug(target, subdirHint, fileSlugMap) {
+  const baseName = target.replace(/\.(ts|tsx)$/, "");
+  if (fileSlugMap) {
+    if (subdirHint && fileSlugMap.has(`${subdirHint}/${baseName}`)) {
+      return fileSlugMap.get(`${subdirHint}/${baseName}`);
+    }
+    if (fileSlugMap.has(baseName)) {
+      return fileSlugMap.get(baseName);
+    }
+  }
+  return baseName.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+}
+
+function inferRegistryDeps(content, declared, fileSlugMap, currentSubdir) {
   const slugs = new Set(declared.map((d) => d.trim()).filter(Boolean));
   const importRe = /(?:from|import)\s+["'](\.[^"']+)["']/g;
   let match;
@@ -278,29 +312,17 @@ function inferRegistryDeps(content, declared) {
     } else if (spec.startsWith("../components/")) {
       const target = spec.slice("../components/".length).split("/")[0];
       if (target && target !== "index") {
-        const kebab = target
-          .replace(/\.(ts|tsx)$/, "")
-          .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-          .toLowerCase();
-        slugs.add(kebab);
+        slugs.add(toKebabSlug(target, "components", fileSlugMap));
       }
     } else if (spec.startsWith("../blocks/")) {
       const target = spec.slice("../blocks/".length).split("/")[0];
       if (target && target !== "index") {
-        const kebab = target
-          .replace(/\.(ts|tsx)$/, "")
-          .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-          .toLowerCase();
-        slugs.add(kebab);
+        slugs.add(toKebabSlug(target, "blocks", fileSlugMap));
       }
     } else if (spec.startsWith("./")) {
       const target = spec.slice("./".length).split("/")[0];
       if (target && target !== "index") {
-        const kebab = target
-          .replace(/\.(ts|tsx)$/, "")
-          .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-          .toLowerCase();
-        slugs.add(kebab);
+        slugs.add(toKebabSlug(target, currentSubdir, fileSlugMap));
       }
     }
   }
@@ -375,7 +397,7 @@ function extractPropsMetadata(source, title) {
   };
 }
 
-function scanDirectoryItems(subdir, defaultType) {
+function scanDirectoryItems(subdir, defaultType, fileSlugMap) {
   const dir = path.join(UI_SRC, subdir);
   if (!fs.existsSync(dir)) return { items: [], propsMap: {} };
 
@@ -407,6 +429,8 @@ function scanDirectoryItems(subdir, defaultType) {
     const registryDependencies = inferRegistryDeps(
       rawContent,
       splitCsv(pragma.registryDependencies),
+      fileSlugMap,
+      subdir,
     );
     const dependencies = detectExternalDeps(
       rawContent,
@@ -520,7 +544,7 @@ Managed automatically by \`<PrismProvider>\` (or scoped with \`target="self"\`):
 
 - \`data-prism-theme\`:
   - \`"liquid-glass"\`: Refractive optical crystal (blur 28px, card radius 26px, pill buttons)
-  - \`"acrylic"\`: Frosted PMMA mica slab with micro-noise (blur 16px, card radius 14px, 10px buttons)
+  - \`"acrylic"\`: Frosted PMMA mica slab with micro-noise (blur 18px, card radius 14px, 10px buttons)
   - \`"ceramic"\`: 100% opaque Japanese matte porcelain (blur 0px, card radius 20px, 16px buttons)
   - \`"anodized"\`: 100% opaque CNC brushed titanium/aluminum (blur 0px, card radius 8px, 6px buttons)
   - \`"obsidian"\`: Volcanic piano black with 1px silver spotlight hairline (blur 10px, card radius 12px, 8px buttons)
@@ -586,14 +610,17 @@ ${urls}
 }
 
 function main() {
+  const fileSlugMap = buildFileSlugMap(["components", "blocks"]);
   const baseItems = collectBaseItems();
   const { items: componentItems, propsMap: compProps } = scanDirectoryItems(
     "components",
     "ui",
+    fileSlugMap,
   );
   const { items: blockItems, propsMap: blockProps } = scanDirectoryItems(
     "blocks",
     "block",
+    fileSlugMap,
   );
   const allItems = [...baseItems, ...componentItems, ...blockItems];
 

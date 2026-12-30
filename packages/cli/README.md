@@ -1,4 +1,4 @@
-# `@trungtien-org/prism-ui-cli` (`v2.3.0`)
+# `@trungtien-org/prism-ui-cli` (`v2.4.0`)
 
 Standalone CLI and built-in zero-dependency **stdio MCP server** for **Prism UI**, bundled with offline registry JSON (`r/*.json`), `llms.txt`, and all **10 modular `prism-*` AI skills** inside `dist/assets/` so every command works from any directory outside the monorepo.
 

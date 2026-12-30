@@ -14,6 +14,9 @@
   --prism-radius-xl: 12px;
   --prism-radius-btn: 8px;
   --prism-radius-badge: 6px;
+  --prism-inset-pad: 4px;
+  --prism-duration-fast: 110ms;
+  --prism-duration-base: 170ms;
   --prism-rim-width: 1px;
   --prism-display-tracking: -0.032em;
   --prism-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
@@ -87,7 +90,7 @@
   --prism-bg-ambient:
     radial-gradient(640px circle at 50% -12%, rgba(255, 255, 255, 0.065), transparent 56%);
   --prism-surface: #0e0e13;
-  --prism-surface-elevated: #14141c;
+  --prism-surface-elevated: #181822;
   --prism-surface-subtle: #09090d;
   --prism-surface-inset: #050507;
   --prism-surface-solid: #0e0e13;

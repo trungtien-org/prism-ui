@@ -22,7 +22,7 @@ test("CLI init, list, add --dry-run, and skill list work against local registry"
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "prism-cli-test-"));
   try {
     const versionOut = runCli(["--version"], tmpDir).trim();
-    assert.equal(versionOut, "2.3.0");
+    assert.equal(versionOut, "2.4.0");
 
     const initOut = runCli(["init", "--cwd", tmpDir, "--registry", LOCAL_REGISTRY]);
     assert.match(initOut, /Created/);
@@ -58,9 +58,12 @@ test("CLI & MCP run 100% standalone from outside the monorepo (os.tmpdir) using 
   try {
     // 1. CLI list from outside repo with NO --registry flag
     const listOut = runCli(["list"], outsideDir);
-    assert.match(listOut, /101 items/);
+    assert.match(listOut, /113 items/);
     assert.match(listOut, /optical-card/);
     assert.match(listOut, /spatial-dock/);
+    assert.match(listOut, /segmented-control/);
+    assert.match(listOut, /slide-to-confirm/);
+    assert.match(listOut, /sparkline/);
 
     // 2. CLI skill list & skill add from outside repo
     const skillListOut = runCli(["skill", "list"], outsideDir);
@@ -159,12 +162,12 @@ test("CLI & MCP run 100% standalone from outside the monorepo (os.tmpdir) using 
     });
 
     assert.equal(responses.length, 7);
-    assert.equal(responses[0].result.serverInfo.version, "2.3.0");
+    assert.equal(responses[0].result.serverInfo.version, "2.4.0");
     assert.equal(responses[1].result.tools.length, 8);
 
     const compPayload = JSON.parse(responses[2].result.content[0].text);
     assert.equal(compPayload.degraded, false);
-    assert.ok(compPayload.total >= 101, `Expected >= 101 items, got ${compPayload.total}`);
+    assert.ok(compPayload.total >= 113, `Expected >= 113 items, got ${compPayload.total}`);
 
     const skillPayload = JSON.parse(responses[3].result.content[0].text);
     assert.equal(skillPayload.total, 10);

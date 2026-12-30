@@ -1,5 +1,14 @@
 import * as React from "react";
-import { Badge, Input, SearchIcon, SparklesIcon, cn, usePrism } from "@trungtien-org/prism-ui";
+import {
+  Badge,
+  Button,
+  EmptyState,
+  Input,
+  OpticalSegmentedControl,
+  SearchIcon,
+  cn,
+  usePrism,
+} from "@trungtien-org/prism-ui";
 import registryIndex from "../../public/r/registry.json";
 import { SHOWCASE_BLOCK_ITEMS } from "../data/showcase-blocks";
 import { SHOWCASE_BASE_ITEMS, SHOWCASE_UI_ITEMS } from "../data/showcase-ui";
@@ -119,34 +128,23 @@ export function ShowcaseCatalog({
       {/* Filter Bar */}
       <div className="prism-surface-elevated flex flex-col gap-3 rounded-[var(--prism-radius-xl)] p-4">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {groupTabs.map((tab) => {
-              const active = group === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    playSound("tick");
-                    setGroup(tab.id);
-                    setCategory("all");
-                  }}
-                  className={cn(
-                    "prism-btn prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--prism-radius-btn)] px-3 py-1.5 text-xs font-semibold transition-colors",
-                    active
-                      ? "bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] shadow-[0_4px_14px_-2px_var(--prism-accent-glow)]"
-                      : "prism-inset text-[var(--prism-fg-secondary)] hover:text-[var(--prism-fg)]",
-                  )}
-                >
-                  <span>{tab.label}</span>
-                  <span className="prism-mono text-[11px] opacity-80">{tab.count}</span>
-                </button>
-              );
-            })}
-          </div>
+          <OpticalSegmentedControl
+            options={groupTabs.map((tab) => ({
+              value: tab.id,
+              label: tab.label,
+              badge: tab.count,
+            }))}
+            value={group}
+            onValueChange={(next) => {
+              setGroup(next);
+              setCategory("all");
+            }}
+            size="md"
+            ariaLabel={locale === "vi" ? "Lọc theo nhóm" : "Filter by group"}
+          />
 
           <div className="flex items-center gap-3">
-            <span className="prism-mono hidden text-xs text-[var(--prism-muted)] sm:inline">
+            <span className="prism-mono hidden text-xs tabular-nums text-[var(--prism-muted)] sm:inline">
               {filtered.length} / {groupItems.length}
             </span>
             <div className="w-full md:w-72">
@@ -204,22 +202,32 @@ export function ShowcaseCatalog({
 
       {/* Live Demo Grid */}
       {filtered.length === 0 ? (
-        <div
-          role="status"
-          className="prism-surface flex flex-col items-center justify-center gap-2 rounded-[var(--prism-radius-xl)] py-16 text-center"
-        >
-          <SparklesIcon size={22} className="text-[var(--prism-accent)]" />
-          <p className="text-sm font-semibold text-[var(--prism-fg)]">
-            {locale === "vi"
+        <EmptyState
+          icon={<SearchIcon size={20} />}
+          title={
+            locale === "vi"
               ? "Không tìm thấy thành phần phù hợp"
-              : "No matching registry items found"}
-          </p>
-          <p className="text-xs text-[var(--prism-muted)]">
-            {locale === "vi"
+              : "No matching registry items found"
+          }
+          description={
+            locale === "vi"
               ? "Thử xóa bộ lọc hoặc tìm từ khóa khác."
-              : "Clear the search query or pick another category."}
-          </p>
-        </div>
+              : "Clear the search query or pick another category."
+          }
+          action={
+            <Button
+              size="sm"
+              variant="primary"
+              onClick={() => {
+                setQuery("");
+                setCategory("all");
+                setGroup("all");
+              }}
+            >
+              {locale === "vi" ? "Xóa bộ lọc" : "Reset filters"}
+            </Button>
+          }
+        />
       ) : (
         <div className="grid items-start gap-5 lg:grid-cols-2">
           {filtered.map((item) => (

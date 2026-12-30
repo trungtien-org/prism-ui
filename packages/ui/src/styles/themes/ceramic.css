@@ -14,6 +14,7 @@
   --prism-radius-xl: 20px;
   --prism-radius-btn: 16px;
   --prism-radius-badge: 12px;
+  --prism-inset-pad: 8px;
   --prism-rim-width: 1px;
   --prism-display-tracking: -0.016em;
   --prism-ease-spring: cubic-bezier(0.28, 1.08, 0.45, 1);
@@ -202,7 +203,7 @@
 }
 
 [data-prism-theme="ceramic"] .prism-btn:active:not(:disabled) {
-  transform: translateY(1px) scale(0.985);
+  transform: scale(0.97);
   box-shadow:
     inset 2px 3px 7px var(--prism-inner-shadow),
     inset -1px -1px 4px var(--prism-specular-soft);

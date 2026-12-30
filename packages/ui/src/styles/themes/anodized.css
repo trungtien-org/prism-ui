@@ -14,6 +14,9 @@
   --prism-radius-xl: 8px;
   --prism-radius-btn: 6px;
   --prism-radius-badge: 4px;
+  --prism-inset-pad: 4px;
+  --prism-duration-fast: 100ms;
+  --prism-duration-base: 160ms;
   --prism-rim-width: 1px;
   --prism-display-tracking: -0.012em;
   --prism-ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1);
@@ -51,22 +54,22 @@
   --prism-surface-texture:
     repeating-linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.36) 0px,
-      rgba(255, 255, 255, 0.36) 1px,
+      rgba(255, 255, 255, 0.24) 0px,
+      rgba(255, 255, 255, 0.24) 1px,
       transparent 1px,
       transparent 3px,
-      rgba(15, 23, 42, 0.065) 3px,
-      rgba(15, 23, 42, 0.065) 4px
+      rgba(15, 23, 42, 0.05) 3px,
+      rgba(15, 23, 42, 0.05) 4px
     ),
     linear-gradient(
       var(--prism-light-angle, 118deg),
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(148, 163, 184, 0.18) calc(var(--prism-light-x, 50%) - 24%),
-      rgba(255, 255, 255, 0.72) calc(var(--prism-light-x, 50%) - 10%),
-      rgba(255, 255, 255, 0.96) var(--prism-light-x, 50%),
-      rgba(100, 116, 139, 0.24) calc(var(--prism-light-x, 50%) + 12%),
-      rgba(255, 255, 255, 0.56) calc(var(--prism-light-x, 50%) + 26%),
-      rgba(255, 255, 255, 0.16) 100%
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(148, 163, 184, 0.14) calc(var(--prism-light-x, 50%) - 24%),
+      rgba(255, 255, 255, 0.38) calc(var(--prism-light-x, 50%) - 10%),
+      rgba(255, 255, 255, 0.56) var(--prism-light-x, 50%),
+      rgba(100, 116, 139, 0.18) calc(var(--prism-light-x, 50%) + 12%),
+      rgba(255, 255, 255, 0.32) calc(var(--prism-light-x, 50%) + 26%),
+      rgba(255, 255, 255, 0.10) 100%
     );
 
   --prism-fg: #0d131c;
@@ -145,13 +148,13 @@
     ),
     linear-gradient(
       var(--prism-light-angle, 118deg),
-      rgba(255, 255, 255, 0.03) 0%,
-      rgba(15, 23, 42, 0.26) calc(var(--prism-light-x, 50%) - 24%),
-      rgba(226, 236, 248, 0.20) calc(var(--prism-light-x, 50%) - 10%),
-      rgba(248, 250, 255, 0.34) var(--prism-light-x, 50%),
-      rgba(15, 23, 42, 0.28) calc(var(--prism-light-x, 50%) + 13%),
-      rgba(203, 213, 225, 0.16) calc(var(--prism-light-x, 50%) + 28%),
-      rgba(255, 255, 255, 0.06) 100%
+      rgba(255, 255, 255, 0.02) 0%,
+      rgba(15, 23, 42, 0.22) calc(var(--prism-light-x, 50%) - 24%),
+      rgba(226, 236, 248, 0.14) calc(var(--prism-light-x, 50%) - 10%),
+      rgba(248, 250, 255, 0.22) var(--prism-light-x, 50%),
+      rgba(15, 23, 42, 0.22) calc(var(--prism-light-x, 50%) + 13%),
+      rgba(203, 213, 225, 0.12) calc(var(--prism-light-x, 50%) + 28%),
+      rgba(255, 255, 255, 0.04) 100%
     );
 
   --prism-fg: #f3f6fa;

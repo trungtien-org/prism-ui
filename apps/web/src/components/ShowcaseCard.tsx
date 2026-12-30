@@ -5,6 +5,7 @@ import {
   CheckIcon,
   CodeBlock,
   CodeIcon,
+  CopyField,
   CopyIcon,
   TerminalIcon,
   cn,
@@ -45,7 +46,7 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
       data-showcase-slug={item.slug}
       data-showcase-group={item.group}
       className={cn(
-        "prism-surface prism-specular-card flex flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5",
+        "prism-surface prism-specular-card flex min-w-0 flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5",
         item.span === "full" && "lg:col-span-2",
       )}
     >
@@ -84,7 +85,7 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
                 playSound("soft");
                 navigate(`/docs/${item.slug}`);
               }}
-              className="prism-focus-ring inline-flex h-7.5 items-center gap-1 rounded-xl border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2.5 text-[11px] font-medium text-[var(--prism-fg)] transition-colors hover:border-[var(--prism-accent)]"
+              className="prism-press-chip prism-touch-target prism-focus-ring inline-flex h-8 items-center gap-1 rounded-xl border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2.5 text-[11px] font-medium text-[var(--prism-fg)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--prism-accent)]"
             >
               <span>{locale === "vi" ? "Tài liệu" : "Docs"}</span>
               <ArrowRightIcon size={11} />
@@ -94,7 +95,7 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
               type="button"
               onClick={handleCopyCli}
               title={shadcnCmd}
-              className="prism-focus-ring inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2.5 text-[11px] font-medium text-[var(--prism-fg)] transition-colors hover:border-[var(--prism-accent)]"
+              className="prism-press-chip prism-touch-target prism-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2.5 text-[11px] font-medium text-[var(--prism-fg)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--prism-accent)]"
             >
               {copiedCli ? (
                 <>
@@ -118,10 +119,10 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
               }}
               aria-expanded={showCode}
               className={cn(
-                "prism-focus-ring inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-medium transition-colors",
+                "prism-press-chip prism-touch-target prism-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-medium transition-colors",
                 showCode
                   ? "border-[var(--prism-accent)] bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
-                  : "border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] text-[var(--prism-fg)] hover:border-[var(--prism-border-strong)]",
+                  : "border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] text-[var(--prism-fg)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--prism-border-strong)]",
               )}
             >
               <CodeIcon size={12} />
@@ -142,34 +143,25 @@ export function ShowcaseCard({ item, locale }: ShowcaseCardProps) {
       </div>
 
       {/* Live Interactive Stage */}
-      <div className="prism-inset flex min-h-28 w-full items-center justify-center rounded-[var(--prism-radius-md)] p-4">
-        <div className="w-full">{item.renderDemo(locale)}</div>
+      <div className="prism-well flex min-h-28 w-full min-w-0 items-center justify-center rounded-[var(--prism-radius-inner)] p-4">
+        <div className="w-full min-w-0">{item.renderDemo(locale)}</div>
       </div>
 
       {/* Expandable JSX + shadcn Drawer */}
-      {showCode ? (
-        <div className="flex flex-col gap-2">
-          <div className="prism-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs">
-            <code className="prism-mono truncate text-[var(--prism-accent)]">
-              {shadcnCmd}
-            </code>
-            <button
-              type="button"
-              onClick={handleCopyCli}
-              className="prism-focus-ring shrink-0 cursor-pointer rounded text-[11px] font-semibold text-[var(--prism-fg)] hover:text-[var(--prism-accent)]"
-            >
-              {copiedCli
-                ? locale === "vi"
-                  ? "Đã chép"
-                  : "Copied"
-                : locale === "vi"
-                  ? "Chép"
-                  : "Copy"}
-            </button>
-          </div>
-          <CodeBlock code={item.code} language="tsx" filename={`${item.slug}.tsx`} />
+      <div className="prism-fold" data-open={showCode ? "true" : "false"}>
+        <div className={cn("flex min-w-0 flex-col gap-2", !showCode && "pointer-events-none")}>
+          {showCode ? (
+            <>
+              <CopyField
+                value={shadcnCmd}
+                copyLabel={locale === "vi" ? "Chép" : "Copy"}
+                copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
+              />
+              <CodeBlock code={item.code} language="tsx" filename={`${item.slug}.tsx`} />
+            </>
+          ) : null}
         </div>
-      ) : null}
+      </div>
     </article>
   );
 }

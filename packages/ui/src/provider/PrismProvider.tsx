@@ -306,15 +306,42 @@ export function PrismProvider({
   );
 
   // Sync attributes to root documentElement when target === "root"
+  const prevThemeModeRef = React.useRef<{ theme: PrismTheme; mode: PrismMode } | null>(null);
   React.useEffect(() => {
     if (target !== "root" || typeof document === "undefined") return;
     const root = document.documentElement;
+    const prev = prevThemeModeRef.current;
+    const isSwitch = prev !== null && (prev.theme !== theme || prev.mode !== mode);
+    prevThemeModeRef.current = { theme, mode };
+
+    let raf1: number | null = null;
+    let raf2: number | null = null;
+    if (isSwitch) {
+      root.setAttribute("data-prism-switching", "true");
+    }
+
     root.setAttribute("data-prism-theme", theme);
     root.setAttribute("data-prism-mode", mode);
+    root.style.colorScheme = mode;
     root.setAttribute("data-prism-refraction", refraction);
     root.setAttribute("data-prism-reduced-motion", String(reducedMotion));
     root.setAttribute("data-prism-reduced-transparency", String(reducedTransparency));
     applyLightVectorToElement(root, lightVector);
+
+    if (isSwitch && typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          root.removeAttribute("data-prism-switching");
+        });
+      });
+    } else if (isSwitch) {
+      root.removeAttribute("data-prism-switching");
+    }
+
+    return () => {
+      if (raf1 !== null && typeof window !== "undefined") window.cancelAnimationFrame(raf1);
+      if (raf2 !== null && typeof window !== "undefined") window.cancelAnimationFrame(raf2);
+    };
   }, [target, theme, mode, refraction, reducedMotion, reducedTransparency, lightVector]);
 
   // Sync light vector on self wrapper
@@ -462,6 +489,7 @@ export function PrismProvider({
           data-prism-refraction={refraction}
           data-prism-reduced-motion={String(reducedMotion)}
           data-prism-reduced-transparency={String(reducedTransparency)}
+          style={{ colorScheme: mode }}
           className={cn("prism-canvas", className)}
         >
           {includeOpticalFilters ? <PrismOpticalFilters /> : null}

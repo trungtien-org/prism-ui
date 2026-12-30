@@ -49,7 +49,7 @@ export function Checkbox({
         onCheckedChange?.(val);
       }}
       className={cn(
-        "prism-focus-ring inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--prism-border-strong)] bg-[var(--prism-surface-inset)] text-[var(--prism-accent-fg)] transition-[transform,opacity,background-color,border-color,box-shadow]",
+        "prism-focus-ring prism-press-chip inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--prism-border-strong)] bg-[var(--prism-surface-inset)] text-[var(--prism-accent-fg)] transition-[transform,opacity,background-color,border-color,box-shadow] duration-[var(--prism-duration-fast)] ease-[var(--prism-ease-out)] active:scale-[0.94]",
         "data-[checked]:bg-[var(--prism-accent)] data-[checked]:border-transparent data-[checked]:shadow-[0_2px_10px_var(--prism-accent-glow)]",
         "disabled:cursor-not-allowed disabled:opacity-45",
         className,
