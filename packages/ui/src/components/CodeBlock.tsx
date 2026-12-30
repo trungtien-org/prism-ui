@@ -31,8 +31,15 @@ export function CodeBlock({
   className,
 }: CodeBlockProps) {
   const { playSound } = usePrism();
-  const [copied, setCopied] = React.useState(false);
+  const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
   const [expanded, setExpanded] = React.useState(false);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const lines = React.useMemo(() => code.replace(/\n$/, "").split("\n"), [code]);
   const highlightSet = React.useMemo(() => new Set(highlightLines), [highlightLines]);
@@ -42,14 +49,43 @@ export function CodeBlock({
     isCollapsible && !expanded ? lines.slice(0, maxCollapsedLines) : lines;
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      // Fallback in non-clipboard environments
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    playSound("confirm");
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
+    let ok = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(code);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok && typeof document !== "undefined" && typeof document.execCommand === "function") {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = code;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
+      playSound("confirm");
+      setCopyStatus("copied");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 1600);
+    } else {
+      playSound("error");
+      setCopyStatus("error");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 3000);
+    }
   };
 
   return (
@@ -76,11 +112,13 @@ export function CodeBlock({
           onClick={handleCopy}
           className="prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--prism-border)] bg-[var(--prism-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--prism-fg)] transition-colors hover:border-[var(--prism-border-strong)]"
         >
-          {copied ? (
+          {copyStatus === "copied" ? (
             <>
               <CheckIcon size={12} className="text-[var(--prism-success)]" />
               <span>Copied</span>
             </>
+          ) : copyStatus === "error" ? (
+            <span className="text-[var(--prism-danger)]">Copy failed</span>
           ) : (
             <>
               <CopyIcon size={12} />

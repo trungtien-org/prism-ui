@@ -1,37 +1,37 @@
 <!doctype html>
-<html lang="en" data-prism-theme="liquid-glass" data-prism-mode="dark">
+<html lang="en" data-prism-theme="liquid-glass" data-prism-mode="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism UI — 113+ Liquid Glass & Physical Material Components for shadcn & React 19</title>
+    <title>Prism UI — Optical Surfaces &amp; 5 Physical Materials for React 19 &amp; shadcn</title>
     <meta
       name="description"
-      content="Free open-source React 19 & Tailwind CSS v4 component library for shadcn switching across 5 physical optical materials (Liquid Glass, Acrylic, Ceramic, Anodized, Obsidian) with 113+ live items, 60fps pointer Light Rig, CLI, MCP & AI Skills."
+      content="Open-source React 19 &amp; Tailwind CSS v4 component library switching across 5 physical optical materials (Liquid Glass, Acrylic, Ceramic, Anodized, Obsidian) with interactive key lighting, CLI, MCP &amp; shadcn Registry."
     />
     <link rel="canonical" href="https://trungtien-org.github.io/prism-ui/" />
 
     <!-- OpenGraph & Twitter Cards -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Prism UI" />
-    <meta property="og:title" content="Prism UI v2.4 — 113+ Liquid Glass & Physical Material Components for shadcn" />
+    <meta property="og:title" content="Prism UI — Optical Surfaces &amp; 5 Physical Materials for React 19" />
     <meta
       property="og:description"
-      content="5 distinct physical materials (Liquid Glass, Acrylic, Ceramic, Anodized, Obsidian) × Light/Dark, WCAG AA calibrated contrast, 113+ shadcn Registry items, 76 icons, CLI & stdio MCP."
+      content="5 distinct physical materials (Liquid Glass, Acrylic, Ceramic, Anodized, Obsidian) × Light/Dark, calibrated contrast, shadcn Registry, 76 icons, CLI &amp; stdio MCP."
     />
     <meta property="og:url" content="https://trungtien-org.github.io/prism-ui/" />
     <meta property="og:image" content="https://trungtien-org.github.io/prism-ui/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Prism UI — Five Physical Architectural Materials for React 19 and shadcn" />
+    <meta property="og:image:alt" content="Prism UI — Optical Surfaces and Five Physical Materials for React 19" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Prism UI v2.4 — Liquid Glass, Ceramic, Anodized & Obsidian for shadcn" />
+    <meta name="twitter:title" content="Prism UI — Optical Surfaces &amp; 5 Physical Materials" />
     <meta
       name="twitter:description"
-      content="Free 113+ React 19 & Tailwind v4 shadcn Registry components across 5 physical materials with 60fps pointer Light Rig."
+      content="Open-source React 19 &amp; Tailwind v4 shadcn Registry components across 5 physical materials with interactive Light Rig."
     />
     <meta name="twitter:image" content="https://trungtien-org.github.io/prism-ui/og.png" />
 
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -50,6 +50,12 @@
         var validThemes = ["liquid-glass", "acrylic", "ceramic", "anodized", "obsidian"];
         var t = params.get("theme");
         var m = params.get("mode");
+        var l = params.get("lang");
+        try {
+          if (!t) t = localStorage.getItem("prism-ui-theme");
+          if (!m) m = localStorage.getItem("prism-ui-mode");
+          if (!l) l = localStorage.getItem("prism-ui-lang");
+        } catch (e) {}
         var root = document.documentElement;
         if (t && validThemes.indexOf(t) !== -1) {
           root.setAttribute("data-prism-theme", t);
@@ -58,7 +64,11 @@
           root.setAttribute("data-prism-mode", m);
           root.style.colorScheme = m;
         } else {
-          root.style.colorScheme = root.getAttribute("data-prism-mode") === "light" ? "light" : "dark";
+          root.setAttribute("data-prism-mode", "light");
+          root.style.colorScheme = "light";
+        }
+        if (l === "vi" || l === "en") {
+          root.lang = l;
         }
       })();
     </script>

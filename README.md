@@ -7,7 +7,7 @@
 [![Version](https://img.shields.io/badge/version-v2.4.0-0ea5e9?style=flat-square)](./CHANGELOG.md)
 [![CI](https://github.com/trungtien-org/prism-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/trungtien-org/prism-ui/actions/workflows/ci.yml)
 [![Deploy Docs](https://github.com/trungtien-org/prism-ui/actions/workflows/pages.yml/badge.svg)](https://trungtien-org.github.io/prism-ui/)
-[![Registry](https://img.shields.io/badge/shadcn_registry-113_items-6366f1?style=flat-square)](https://trungtien-org.github.io/prism-ui/r/registry.json)
+[![Registry](https://img.shields.io/badge/shadcn_registry-118_items-6366f1?style=flat-square)](https://trungtien-org.github.io/prism-ui/r/registry.json)
 [![Icons](https://img.shields.io/badge/geometric_icons-76_SVGs-8b5cf6?style=flat-square)](https://trungtien-org.github.io/prism-ui/icons)
 [![React 19](https://img.shields.io/badge/React-19-0ea5e9?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -15,16 +15,16 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-10b981?style=flat-square)](./LICENSE)
 
 <p>
-  <strong>113 free, MIT-licensed shadcn-ready components &amp; blocks</strong> switching seamlessly across <strong>Liquid Glass</strong>, <strong>Frosted Acrylic</strong>, and <strong>3 exclusive physical materials nobody else builds</strong> — <strong>Japanese Ceramic</strong>, <strong>CNC Anodized Aluminum</strong>, and <strong>Volcanic Obsidian</strong> — powered by a 60fps pure-CSS pointer Light Rig (zero WebGL2 overhead), mathematically audited WCAG 2.1 AA contrast across all 10 material × mode combinations, 76 geometric SVG icons, a standalone CLI + stdio MCP server, and 10 modular AI skills.
+  <strong>118 free, MIT-licensed shadcn-ready registry items</strong> (3 foundation kits · 73 UI primitives · 42 optical &amp; app blocks) switching seamlessly across <strong>Liquid Glass</strong>, <strong>Frosted Acrylic</strong>, <strong>Japanese Ceramic</strong>, <strong>CNC Anodized Aluminum</strong>, and <strong>Volcanic Obsidian</strong> — built on a neutral studio optical lighting workbench with a pure-CSS Light Rig (zero WebGL2 overhead), audited WCAG 2.1 AA contrast across all 10 material × mode combinations, 76 geometric SVG icons, static HTTP-200 route entrypoints, a standalone CLI + stdio MCP server, and 10 modular AI skills.
 </p>
 
-**[Live Showcase (EN / VI)](https://trungtien-org.github.io/prism-ui/)** ·
-**[Components (70)](https://trungtien-org.github.io/prism-ui/components)** ·
-**[Blocks (40)](https://trungtien-org.github.io/prism-ui/blocks)** ·
-**[Studios (3)](https://trungtien-org.github.io/prism-ui/studios)** ·
+**[Live Studio (EN / VI)](https://trungtien-org.github.io/prism-ui/)** ·
+**[Components (73)](https://trungtien-org.github.io/prism-ui/components)** ·
+**[Blocks (42)](https://trungtien-org.github.io/prism-ui/blocks)** ·
+**[Labs (3)](https://trungtien-org.github.io/prism-ui/studios)** ·
 **[Templates (3)](https://trungtien-org.github.io/prism-ui/templates)** ·
 **[Icons (76)](https://trungtien-org.github.io/prism-ui/icons)** ·
-**[Skills &amp; MCP](https://trungtien-org.github.io/prism-ui/skills)** ·
+**[CLI &amp; MCP](https://trungtien-org.github.io/prism-ui/skills)** ·
 **[Releases](https://trungtien-org.github.io/prism-ui/releases)** ·
 **[Registry JSON](https://trungtien-org.github.io/prism-ui/r/registry.json)** ·
 **[llms.txt](https://trungtien-org.github.io/prism-ui/llms.txt)** ·

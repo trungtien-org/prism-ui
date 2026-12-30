@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-inspector",
+  "type": "registry:block",
+  "title": "GlassInspector",
+  "description": "Minimal studio inspector panel pairing a calm matte reading surface with grouped optical controls and live telemetry footer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+  ],
+  "files": [
+    {
+      "path": "ui/prism/GlassInspector.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n/**\n * @registry\n * name=\"glass-inspector\"\n * type=\"block\"\n * title=\"GlassInspector\"\n * description=\"Minimal studio inspector panel pairing a calm matte reading surface with grouped optical controls and live telemetry footer.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/prism/cn\";\n\nexport interface GlassInspectorSection {\n  id: string;\n  label: string;\n  content: React.ReactNode;\n}\n\nexport interface GlassInspectorProps {\n  title: string;\n  subtitle?: string;\n  badge?: React.ReactNode;\n  sections: GlassInspectorSection[];\n  footer?: React.ReactNode;\n  surface?: \"reading\" | \"optical\";\n  className?: string;\n}\n\nexport function GlassInspector({\n  title,\n  subtitle,\n  badge,\n  sections,\n  footer,\n  surface = \"reading\",\n  className,\n}: GlassInspectorProps) {\n  return (\n    <aside\n      aria-label={title}\n      className={cn(\n        surface === \"optical\" ? \"prism-surface prism-specular-card\" : \"prism-doc-surface\",\n        \"flex min-w-0 flex-col overflow-hidden rounded-[var(--prism-radius-lg)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-start justify-between gap-3 border-b border-[var(--prism-border)] px-4 py-3\">\n        <div className=\"min-w-0\">\n          <h2 className=\"prism-display truncate text-sm font-semibold text-[var(--prism-fg)]\">\n            {title}\n          </h2>\n          {subtitle ? (\n            <p className=\"mt-0.5 text-xs text-[var(--prism-muted)]\">{subtitle}</p>\n          ) : null}\n        </div>\n        {badge ? <div className=\"shrink-0\">{badge}</div> : null}\n      </div>\n\n      <div className=\"flex flex-1 flex-col divide-y divide-[var(--prism-border)]\">\n        {sections.map((section) => (\n          <div key={section.id} className=\"flex flex-col gap-2.5 px-4 py-3\">\n            <span className=\"prism-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--prism-muted)]\">\n              {section.label}\n            </span>\n            <div className=\"min-w-0\">{section.content}</div>\n          </div>\n        ))}\n      </div>\n\n      {footer ? (\n        <div className=\"border-t border-[var(--prism-border)] bg-[var(--prism-surface-inset)] px-4 py-2 text-xs text-[var(--prism-muted)]\">\n          {footer}\n        </div>\n      ) : null}\n    </aside>\n  );\n}\n"
+    }
+  ]
+}

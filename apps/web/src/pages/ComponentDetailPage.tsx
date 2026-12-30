@@ -1,4 +1,6 @@
+import * as React from "react";
 import {
+  AdaptiveSurface,
   ArrowRightIcon,
   Badge,
   Button,
@@ -6,9 +8,9 @@ import {
   CodeBlock,
   CopyField,
   LayersIcon,
-  OpticalCallout,
+  MaterialPicker,
   OpticalSegmentedControl,
-  PRISM_THEMES,
+  Switch,
   TerminalIcon,
   usePrism,
 } from "@trungtien-org/prism-ui";
@@ -43,8 +45,18 @@ interface ComponentDetailPageProps {
 }
 
 export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) {
-  const { theme, setTheme, mode, toggleMode } = usePrism();
+  const {
+    theme,
+    setTheme,
+    mode,
+    setMode,
+    toggleMode,
+    reducedTransparency,
+    setReducedTransparency,
+  } = usePrism();
   const { navigate, hrefFor } = useRouter();
+  const [resetEpoch, setResetEpoch] = React.useState(0);
+  const [codeMode, setCodeMode] = React.useState<"synced" | "snippet">("synced");
 
   const index = SHOWCASE_ALL_ITEMS.findIndex((i) => i.slug === slug);
   const item = index >= 0 ? SHOWCASE_ALL_ITEMS[index] : undefined;
@@ -55,10 +67,10 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-4 py-20 text-center">
         <Badge variant="warning">404</Badge>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)]">
-          {locale === "vi" ? `Không tìm thấy mục "${slug}"` : `Component "${slug}" not found`}
+          {locale === "vi" ? `Không tìm thấy mục "${slug}"` : `Item "${slug}" not found`}
         </h1>
         <Button variant="primary" onClick={() => navigate("/components")}>
-          {locale === "vi" ? "Quay lại Danh mục Thành phần" : "Back to Component Catalog"}
+          {locale === "vi" ? "Quay lại Danh mục Thành phần" : "Back to Catalog"}
         </Button>
       </div>
     );
@@ -71,6 +83,16 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `prism-ui add ${item.slug}`;
 
+  const syncedCode = `<PrismProvider\n  defaultTheme="${theme}"\n  defaultMode="${mode}"${reducedTransparency ? "\n  defaultReducedTransparency" : ""}\n>\n  ${item.code.replace(/\n/g, "\n  ")}\n</PrismProvider>`;
+  const displayedCode = codeMode === "synced" ? syncedCode : item.code;
+
+  const handleResetPlayground = () => {
+    setTheme("liquid-glass");
+    setMode("light");
+    setReducedTransparency(false);
+    setResetEpoch((n) => n + 1);
+  };
+
   const parentRoute = item.group === "block" ? "/blocks" : "/components";
   const parentLabel =
     item.group === "block"
@@ -82,7 +104,7 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
         : "Components";
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 pt-8 pb-20">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 pt-8 pb-20">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[var(--prism-muted)]">
         <a
@@ -93,7 +115,7 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
           }}
           className="prism-focus-ring rounded hover:text-[var(--prism-fg)]"
         >
-          {locale === "vi" ? "Tổng quan" : "Showcase"}
+          {locale === "vi" ? "Phòng sáng" : "Studio"}
         </a>
         <span>/</span>
         <a
@@ -107,22 +129,22 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
           {parentLabel}
         </a>
         <span>/</span>
-        <span className="prism-mono font-semibold text-[var(--prism-accent)]">{item.slug}</span>
+        <span className="prism-mono font-medium text-[var(--prism-fg)]">{item.slug}</span>
       </nav>
 
-      {/* Header */}
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="accent" dot>
-            {item.group.toUpperCase()}
-          </Badge>
-          <Badge variant="glass">
-            {locale === "vi" ? item.categoryVi : item.category}
-          </Badge>
+      {/* Calm Documentation Header */}
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--prism-muted)]">
+          <span className="prism-mono uppercase tracking-wider text-[var(--prism-accent)] font-semibold">
+            {item.group}
+          </span>
+          <span>·</span>
+          <span>{locale === "vi" ? item.categoryVi : item.category}</span>
           {meta?.sourcePath ? (
-            <span className="prism-mono text-xs text-[var(--prism-muted)]">
-              {meta.sourcePath}
-            </span>
+            <>
+              <span>·</span>
+              <span className="prism-mono">{meta.sourcePath}</span>
+            </>
           ) : null}
         </div>
 
@@ -134,54 +156,72 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
         </p>
       </div>
 
-      {/* Live Preview with Inline Material & Mode Switcher */}
-      <section className="prism-surface-elevated prism-specular-card flex flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="prism-mono text-xs font-semibold uppercase tracking-wider text-[var(--prism-accent)]">
-            {locale === "vi" ? "Bản xem trước tương tác trực tiếp" : "Live Interactive Preview"}
-          </span>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <OpticalSegmentedControl
-              size="sm"
-              value={theme}
-              onValueChange={(next) => setTheme(next)}
-              ariaLabel={locale === "vi" ? "Chọn chất liệu" : "Select material"}
-              options={PRISM_THEMES.map((mat) => ({
-                value: mat.id,
-                label: locale === "vi" ? mat.nameVi : mat.name,
-              }))}
+      {/* Interactive Optical Preview Stage — cleanly separated from calm reading docs below */}
+      <section className="prism-doc-surface overflow-hidden rounded-[var(--prism-radius-lg)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--prism-border)] px-4 py-3 sm:px-5">
+          <MaterialPicker locale={locale} layout="compact" />
+          <div className="flex flex-wrap items-center gap-3">
+            <Switch
+              checked={reducedTransparency}
+              onCheckedChange={setReducedTransparency}
+              label={locale === "vi" ? "Nền lì" : "Matte"}
             />
-            <Button size="sm" variant="glass" onClick={toggleMode}>
+            <Button size="xs" variant="outline" onClick={toggleMode}>
               {mode === "dark"
                 ? locale === "vi"
-                  ? "Chế độ Tối"
-                  : "Dark"
+                  ? "Tối → Sáng"
+                  : "Dark → Light"
                 : locale === "vi"
-                  ? "Chế độ Sáng"
-                  : "Light"}
+                  ? "Sáng → Tối"
+                  : "Light → Dark"}
+            </Button>
+            <Button size="xs" variant="ghost" onClick={handleResetPlayground}>
+              {locale === "vi" ? "Đặt lại" : "Reset"}
             </Button>
           </div>
         </div>
 
-        <div className="prism-well flex min-h-40 w-full min-w-0 items-center justify-center rounded-[var(--prism-radius-inner)] p-5 sm:p-7">
+        <div
+          key={`${item.slug}-${resetEpoch}`}
+          className="prism-canvas flex min-h-48 w-full min-w-0 items-center justify-center p-6 sm:p-8"
+        >
           <div className="w-full min-w-0">{item.renderDemo(locale)}</div>
         </div>
       </section>
 
-      {/* Install & Dependencies Grid */}
+      {/* Usage Example on stable matte reading surface — live-synced with playground controls */}
+      <section className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="prism-display text-xl font-semibold text-[var(--prism-fg)]">
+            {locale === "vi" ? "Ví dụ sử dụng (đồng bộ trực tiếp)" : "Usage Example (live-synced)"}
+          </h2>
+          <OpticalSegmentedControl
+            size="sm"
+            value={codeMode}
+            onValueChange={(next) => setCodeMode(next)}
+            ariaLabel={locale === "vi" ? "Chế độ hiển thị mã" : "Code view mode"}
+            options={[
+              { value: "synced", label: locale === "vi" ? "Kèm Provider" : "With Provider" },
+              { value: "snippet", label: "JSX" },
+            ]}
+          />
+        </div>
+        <CodeBlock code={displayedCode} language="tsx" filename={`${item.slug}.tsx`} />
+      </section>
+
+      {/* Install & Dependencies on calm solid reading surfaces */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <section className="prism-surface flex min-w-0 flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5 lg:col-span-7">
+        <AdaptiveSurface surfaceRole="reading" padding="md" className="flex min-w-0 flex-col gap-4 lg:col-span-7">
           <div className="flex items-center gap-2">
-            <TerminalIcon size={17} className="text-[var(--prism-accent)]" />
-            <h2 className="prism-display text-lg font-semibold text-[var(--prism-fg)]">
+            <TerminalIcon size={16} className="text-[var(--prism-accent)]" />
+            <h2 className="prism-display text-base font-semibold text-[var(--prism-fg)]">
               {locale === "vi" ? "Cài đặt qua shadcn Registry" : "Install via shadcn Registry"}
             </h2>
           </div>
 
           <CopyField
             value={shadcnCmd}
-            label={locale === "vi" ? "1. shadcn CLI (Chạy thật ngay)" : "1. shadcn CLI (Recommended)"}
+            label={locale === "vi" ? "1. shadcn CLI (Khuyên dùng)" : "1. shadcn CLI (Recommended)"}
             copyLabel={locale === "vi" ? "Chép" : "Copy"}
             copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
           />
@@ -190,8 +230,8 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
             value={cliCmd}
             label={
               locale === "vi"
-                ? "2. @trungtien-org/prism-ui-cli (GitHub / Tarball nội bộ)"
-                : "2. @trungtien-org/prism-ui-cli (GitHub / Local Tarball)"
+                ? "2. @trungtien-org/prism-ui-cli (GitHub / Tarball)"
+                : "2. @trungtien-org/prism-ui-cli (GitHub / Tarball)"
             }
             copyLabel={locale === "vi" ? "Chép" : "Copy"}
             copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
@@ -199,23 +239,23 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
 
           <p className="text-xs leading-relaxed text-[var(--prism-muted)]">
             {locale === "vi"
-              ? "Lưu ý: Mọi phụ thuộc trong registryDependencies đều dùng full URL và import tự động chuyển sang alias @/components/ui/prism/* và @/lib/prism/*. Gói @trungtien-org/prism-ui hiện chưa publish lên npmjs.org."
-              : "All registryDependencies resolve via full HTTPS URLs and rewrite internal imports to @/components/ui/prism/* and @/lib/prism/*. Scoped package @trungtien-org/prism-ui is currently distributed via GitHub/tarball (not yet on npmjs.org)."}
+              ? "Mọi registryDependencies đều dùng HTTPS URL đầy đủ và tự ánh xạ sang @/components/ui/prism/* và @/lib/prism/*."
+              : "All registryDependencies resolve via full HTTPS URLs and rewrite imports to @/components/ui/prism/* and @/lib/prism/*."}
           </p>
-        </section>
+        </AdaptiveSurface>
 
-        <section className="prism-surface flex flex-col justify-between gap-4 rounded-[var(--prism-radius-xl)] p-5 lg:col-span-5">
+        <AdaptiveSurface surfaceRole="reading" padding="md" className="flex flex-col justify-between gap-4 lg:col-span-5">
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
-              <LayersIcon size={17} className="text-[var(--prism-accent)]" />
-              <h2 className="prism-display text-lg font-semibold text-[var(--prism-fg)]">
+              <LayersIcon size={16} className="text-[var(--prism-accent)]" />
+              <h2 className="prism-display text-base font-semibold text-[var(--prism-fg)]">
                 {locale === "vi" ? "Phụ thuộc & Xuất khẩu" : "Dependencies & Exports"}
               </h2>
             </div>
 
             <div>
               <span className="text-xs font-semibold text-[var(--prism-muted)]">
-                {locale === "vi" ? "Gói npm phụ thuộc" : "npm Dependencies"}
+                {locale === "vi" ? "Gói npm" : "npm Dependencies"}
               </span>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {meta?.dependencies && meta.dependencies.length > 0 ? (
@@ -260,34 +300,29 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
             </div>
           </div>
 
-          <OpticalCallout tone="success">
+          <p className="border-t border-[var(--prism-border)] pt-3 text-xs leading-relaxed text-[var(--prism-muted)]">
             {locale === "vi"
-              ? "Hỗ trợ đầy đủ :focus-visible trên 10 tổ hợp chất liệu × chế độ, tự động tôn trọng prefers-reduced-motion và prefers-reduced-transparency."
-              : "Verified :focus-visible across all 10 material × mode combinations, honoring OS prefers-reduced-motion and prefers-reduced-transparency automatically."}
-          </OpticalCallout>
-        </section>
+              ? "Hỗ trợ :focus-visible, bàn phím và tự động tôn trọng prefers-reduced-motion & prefers-reduced-transparency."
+              : "Supports keyboard focus, :focus-visible, prefers-reduced-motion, and prefers-reduced-transparency."}
+          </p>
+        </AdaptiveSurface>
       </div>
 
-      {/* JSX Code Example */}
-      <section className="flex flex-col gap-3">
-        <h2 className="prism-display text-xl font-semibold text-[var(--prism-fg)]">
-          {locale === "vi" ? "Ví dụ sử dụng (React JSX)" : "Usage Example (React JSX)"}
-        </h2>
-        <CodeBlock code={item.code} language="tsx" filename={`${item.slug}.tsx`} />
-      </section>
-
-      {/* Auto-generated Props API Table */}
-      <section className="prism-surface flex flex-col gap-4 rounded-[var(--prism-radius-xl)] p-5">
+      {/* Props API Table on clean matte surface */}
+      <AdaptiveSurface surfaceRole="reading" padding="md" className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="prism-display text-xl font-semibold text-[var(--prism-fg)]">
-            {locale === "vi" ? "Bảng Thuộc tính (Props API)" : "Props API Reference"}
+          <h2 className="prism-display text-lg font-semibold text-[var(--prism-fg)]">
+            {locale === "vi" ? "Thuộc tính (Props API)" : "Props API"}
           </h2>
           {meta?.exports && meta.exports.length > 0 ? (
             <div className="flex flex-wrap gap-1.5">
               {meta.exports.slice(0, 6).map((exp) => (
-                <Badge key={exp} variant="glass" className="prism-mono text-xs">
+                <span
+                  key={exp}
+                  className="prism-mono rounded border border-[var(--prism-border)] bg-[var(--prism-surface-inset)] px-2 py-0.5 text-xs text-[var(--prism-fg-secondary)]"
+                >
                   {exp}
-                </Badge>
+                </span>
               ))}
             </div>
           ) : null}
@@ -349,16 +384,16 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
         ) : (
           <p className="text-xs text-[var(--prism-muted)]">
             {locale === "vi"
-              ? "Thành phần này kế thừa chuẩn HTML/Base UI attributes kèm prop className và tự động đồng bộ biến CSS --prism-*."
-              : "This item inherits standard HTML/Base UI attributes with className and responds automatically to --prism-* CSS variables."}
+              ? "Thành phần kế thừa chuẩn HTML/Base UI attributes kèm prop className và tự động đồng bộ biến CSS --prism-*."
+              : "Inherits standard HTML/Base UI attributes with className and responds automatically to --prism-* CSS variables."}
           </p>
         )}
-      </section>
+      </AdaptiveSurface>
 
       {/* Prev / Next Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--prism-border)] pt-6">
         {prevItem ? (
-          <Button variant="glass" size="sm" onClick={() => navigate(`/docs/${prevItem.slug}`)}>
+          <Button variant="outline" size="sm" onClick={() => navigate(`/docs/${prevItem.slug}`)}>
             <ChevronLeftIcon size={14} />
             <span>{locale === "vi" ? prevItem.titleVi : prevItem.title}</span>
           </Button>
@@ -366,7 +401,7 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
           <span />
         )}
         {nextItem ? (
-          <Button variant="glass" size="sm" onClick={() => navigate(`/docs/${nextItem.slug}`)}>
+          <Button variant="outline" size="sm" onClick={() => navigate(`/docs/${nextItem.slug}`)}>
             <span>{locale === "vi" ? nextItem.titleVi : nextItem.title}</span>
             <ArrowRightIcon size={14} />
           </Button>

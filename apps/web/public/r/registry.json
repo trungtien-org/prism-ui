@@ -137,6 +137,22 @@
       ]
     },
     {
+      "name": "adaptive-surface",
+      "type": "registry:ui",
+      "title": "AdaptiveSurface",
+      "description": "Semantic surface container switching cleanly between optical translucent glass, solid matte reading planes, and recessed wells while respecting prefers-reduced-transparency.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/AdaptiveSurface.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -538,6 +554,24 @@
       ]
     },
     {
+      "name": "depth-slider",
+      "type": "registry:ui",
+      "title": "DepthSlider",
+      "description": "Calibrated studio parameter slider for light azimuth, intensity, elevation, or blur depth with tabular readout, scale ticks, and keyboard precision.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/DepthSlider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -790,6 +824,23 @@
       ]
     },
     {
+      "name": "material-picker",
+      "type": "registry:ui",
+      "title": "MaterialPicker",
+      "description": "Tactile 5-material switcher for Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian with physical surface swatches and optional Light/Dark toggle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/MaterialPicker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "meter",
       "type": "registry:ui",
       "title": "OpticalMeter",
@@ -964,7 +1015,7 @@
       "name": "secret-field",
       "type": "registry:ui",
       "title": "SecretField",
-      "description": "Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy, and optional regenerate action.",
+      "description": "Optical API key and token inspector with masked/revealed toggle, one-click clipboard copy with real failure feedback, and optional regenerate action.",
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
@@ -1490,7 +1541,7 @@
       "name": "export-panel",
       "type": "registry:block",
       "title": "ExportPanel",
-      "description": "Multi-format optical token and component exporter supporting CSS Tokens, JSON, Tailwind v4, and React JSX with live preview and clipboard feedback.",
+      "description": "Multi-format optical token and component exporter supporting CSS Tokens, JSON, React JSX, and CLI with live Light Rig sync, real clipboard feedback, and file download.",
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/prism-ui/r/button.json",
@@ -1571,6 +1622,22 @@
       "files": [
         {
           "path": "ui/prism/FullChat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-inspector",
+      "type": "registry:block",
+      "title": "GlassInspector",
+      "description": "Minimal studio inspector panel pairing a calm matte reading surface with grouped optical controls and live telemetry footer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/GlassInspector.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1852,7 +1919,7 @@
       "name": "prompt-library",
       "type": "registry:block",
       "title": "PromptLibrary",
-      "description": "Filterable optical prompt template gallery with category chips, instant search, favorites, and one-click clipboard copy.",
+      "description": "Filterable optical prompt template gallery with category chips, instant search, and one-click clipboard copy with honest error feedback.",
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/prism-ui/r/badge.json",
@@ -1949,6 +2016,22 @@
       "files": [
         {
           "path": "ui/prism/SpatialNotificationStack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spatial-toolbar",
+      "type": "registry:block",
+      "title": "SpatialToolbar",
+      "description": "Slim floating optical studio toolbar with active tool states, grouped dividers, trailing telemetry readout, and reduced-transparency fallback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/SpatialToolbar.tsx",
           "type": "registry:ui"
         }
       ]

@@ -1,6 +1,5 @@
 import * as React from "react";
 import {
-  Badge,
   Button,
   CopyField,
   EmptyState,
@@ -13,6 +12,7 @@ import {
   type PrismIconName,
 } from "@trungtien-org/prism-ui";
 import { COPY, type Locale } from "../i18n/translations";
+import { copyTextSafely } from "../lib/clipboard";
 
 interface IconsPageProps {
   locale: Locale;
@@ -26,7 +26,17 @@ export function IconsPage({ locale }: IconsPageProps) {
   const { playSound } = usePrism();
   const [query, setQuery] = React.useState("");
   const [size, setSize] = React.useState<16 | 20 | 24 | 28>(20);
-  const [copied, setCopied] = React.useState<string>("");
+  const [copyState, setCopyState] = React.useState<{
+    id: string;
+    status: "copied" | "error";
+  } | null>(null);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -34,20 +44,30 @@ export function IconsPage({ locale }: IconsPageProps) {
     return PRISM_ICON_NAMES.filter((name) => name.toLowerCase().includes(q));
   }, [query]);
 
-  const copyValue = (id: string, value: string) => {
-    void navigator.clipboard?.writeText(value);
-    playSound("confirm");
-    setCopied(id);
-    window.setTimeout(() => setCopied(""), 1500);
+  const copyValue = async (id: string, value: string) => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const ok = await copyTextSafely(value);
+    if (ok) {
+      playSound("confirm");
+      setCopyState({ id, status: "copied" });
+      timerRef.current = setTimeout(() => setCopyState(null), 1500);
+    } else {
+      playSound("error");
+      setCopyState({ id, status: "error" });
+      timerRef.current = setTimeout(() => setCopyState(null), 3000);
+    }
   };
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 pt-8 pb-20">
-      <div className="flex flex-col gap-3">
-        <Badge variant="accent" dot className="w-fit">
+      <div className="flex flex-col gap-2">
+        <p className="prism-mono text-xs font-medium text-[var(--prism-muted)]">
           {PRISM_ICON_NAMES.length}{" "}
-          {locale === "vi" ? "BIỂU TƯỢNG HÌNH HỌC · NÉT MẢNH" : "GEOMETRIC ICONS · FINE STROKE"}
-        </Badge>
+          {locale === "vi" ? "biểu tượng hình học nét mảnh 1.65px" : "fine-stroke 1.65px geometric SVG icons"}
+        </p>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.icons.title}
         </h1>
@@ -65,7 +85,7 @@ export function IconsPage({ locale }: IconsPageProps) {
       </div>
 
       {/* Controls */}
-      <div className="prism-surface-elevated flex flex-wrap items-center justify-between gap-4 rounded-[var(--prism-radius-xl)] p-4">
+      <div className="prism-doc-surface flex flex-wrap items-center justify-between gap-4 rounded-[var(--prism-radius-lg)] p-4">
         <div className="w-full sm:w-80">
           <Input
             value={query}
@@ -115,24 +135,30 @@ export function IconsPage({ locale }: IconsPageProps) {
           {filtered.map((iconName: PrismIconName) => {
             const IconComponent = PRISM_ICONS[iconName];
             const jsx = `<${iconName} size={${size}} />`;
-            const isCopied = copied === iconName;
+            const itemStatus = copyState?.id === iconName ? copyState.status : "idle";
             return (
               <button
                 key={iconName}
                 type="button"
-                onClick={() => copyValue(iconName, jsx)}
+                onClick={() => {
+                  void copyValue(iconName, jsx);
+                }}
                 title={jsx}
-                className="prism-surface prism-interactive prism-press-chip prism-focus-ring flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[var(--prism-radius-lg)] p-4 text-center"
+                className="prism-doc-surface prism-interactive prism-press-chip prism-focus-ring flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[var(--prism-radius-md)] p-4 text-center"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--prism-surface-inset)] text-[var(--prism-fg)]">
                   <IconComponent size={size} />
                 </span>
                 <span className="prism-mono w-full truncate text-[11px] font-medium text-[var(--prism-fg-secondary)]">
-                  {isCopied
+                  {itemStatus === "copied"
                     ? locale === "vi"
                       ? "Đã chép JSX"
                       : "Copied JSX"
-                    : iconName.replace(/Icon$/, "")}
+                    : itemStatus === "error"
+                      ? locale === "vi"
+                        ? "Lỗi sao chép"
+                        : "Copy failed"
+                      : iconName.replace(/Icon$/, "")}
                 </span>
               </button>
             );

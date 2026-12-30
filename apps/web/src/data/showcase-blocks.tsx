@@ -18,6 +18,7 @@ import {
   FocusTimer,
   FolderDeck,
   FullChat,
+  GlassInspector,
   GlassMetricStrip,
   GlassTerminal,
   GridIcon,
@@ -44,12 +45,32 @@ import {
   SparklesIcon,
   SpatialDock,
   SpatialNotificationStack,
+  SpatialToolbar,
   SpatialWindow,
   TactileDialControl,
   Timeline,
   UptimeHeatmap,
 } from "@trungtien-org/prism-ui";
 import type { ShowcaseItem } from "./showcase-types";
+
+function SpatialToolbarDemo({ locale }: { locale: "en" | "vi" }) {
+  const [active, setActive] = React.useState("light");
+  return (
+    <div className="flex justify-center">
+      <SpatialToolbar
+        activeId={active}
+        onSelect={setActive}
+        ariaLabel={locale === "vi" ? "Thanh công cụ phòng sáng" : "Studio toolbar"}
+        items={[
+          { id: "light", label: locale === "vi" ? "Nguồn sáng" : "Light", icon: <CompassIcon size={14} /> },
+          { id: "lens", label: locale === "vi" ? "Thấu kính" : "Lens", icon: <ApertureIcon size={14} /> },
+          { id: "grid", label: locale === "vi" ? "Lưới đo" : "Grid", icon: <GridIcon size={14} />, dividerBefore: true },
+        ]}
+        trailing={<span className="prism-mono text-xs text-[var(--prism-muted)]">135°</span>}
+      />
+    </div>
+  );
+}
 
 function TactileDialDemo() {
   const [val, setVal] = React.useState(22);
@@ -167,15 +188,7 @@ export const SHOWCASE_BLOCK_ITEMS: readonly ShowcaseItem[] = [
     description: "Multi-state optical AI orb (idle, listening, thinking, speaking) with chromatic breathing aurora.",
     descriptionVi: "Quả cầu trợ lý AI đa trạng thái với hiệu ứng thở quang phổ dịu nhẹ.",
     code: `<FloatingCommandOrb state="thinking" label="Prism Orb" />`,
-    renderDemo: () => (
-      <div className="flex justify-center py-2">
-        <FloatingCommandOrb
-          state="thinking"
-          label="Prism Optical Orb"
-          sublabel="Refractive Copilot"
-        />
-      </div>
-    ),
+    renderDemo: () => <FloatingOrbDemo />,
   },
   {
     slug: "refraction-lens",
@@ -363,41 +376,7 @@ export const SHOWCASE_BLOCK_ITEMS: readonly ShowcaseItem[] = [
     descriptionVi: "Bảng giá thương mại nhiều gói với điểm nhấn specular nổi bật.",
     span: "full",
     code: `<PricingGlassMatrix tiers={tiers} />`,
-    renderDemo: () => (
-      <PricingGlassMatrix
-        tiers={[
-          {
-            id: "oss",
-            name: "Open Source",
-            price: "$0",
-            period: "/ forever",
-            description: "All 101 items, 5 materials, CLI & stdio MCP under MIT.",
-            badge: "MIT",
-            ctaLabel: "Install Free",
-            features: ["5 Materials × Light/Dark", "Dual npm + Registry", "Stdio MCP Server"],
-          },
-          {
-            id: "studio",
-            name: "Optical Studio",
-            price: "$29",
-            period: "/ seat",
-            description: "Design teams shipping flagship multi-brand glass products.",
-            badge: "Popular",
-            featured: true,
-            ctaLabel: "Launch Studio",
-            features: ["Custom IOR Tokens", "Bilingual EN/VI Kit", "Visual QA Suite"],
-          },
-          {
-            id: "arch",
-            name: "Architectural",
-            price: "Custom",
-            description: "Bespoke optical design systems for AI, fintech & desktop.",
-            ctaLabel: "Contact",
-            features: ["Private Registry", "WCAG AAA Sign-off", "Dedicated Support"],
-          },
-        ]}
-      />
-    ),
+    renderDemo: (locale) => <PricingMatrixDemo locale={locale} />,
   },
   {
     slug: "smart-device-tile",
@@ -749,6 +728,54 @@ export const SHOWCASE_BLOCK_ITEMS: readonly ShowcaseItem[] = [
     renderDemo: () => <MarketingShowcase />,
   },
   {
+    slug: "spatial-toolbar",
+    group: "block",
+    category: "Optical & Spatial",
+    categoryVi: "Quang học & Không gian",
+    title: "SpatialToolbar",
+    titleVi: "SpatialToolbar",
+    description:
+      "Slim floating optical studio toolbar with active tool states, grouped dividers, and reduced-transparency fallback.",
+    descriptionVi:
+      "Thanh công cụ nổi mảnh cho phòng ánh sáng với trạng thái chọn rõ, phân nhóm và fallback reduced-transparency.",
+    code: `<SpatialToolbar activeId="light" items={tools} trailing={<span>135°</span>} />`,
+    renderDemo: (locale) => <SpatialToolbarDemo locale={locale} />,
+  },
+  {
+    slug: "glass-inspector",
+    group: "block",
+    category: "Workspace & Productivity",
+    categoryVi: "Không gian làm việc",
+    title: "GlassInspector",
+    titleVi: "GlassInspector",
+    description:
+      "Minimal studio inspector panel combining a calm solid reading surface with grouped parameter rows and telemetry footer.",
+    descriptionVi:
+      "Bảng inspector tối giản trên nền đọc lì ổn định với các nhóm thông số và chân đo đạc.",
+    code: `<GlassInspector title="Optics Inspector" sections={sections} footer="AA Verified" />`,
+    renderDemo: (locale) => (
+      <GlassInspector
+        title={locale === "vi" ? "Thông số Quang học" : "Optical Inspector"}
+        subtitle={locale === "vi" ? "Phòng hiệu chỉnh bề mặt" : "Surface calibration bench"}
+        badge={<Badge variant="accent">IOR 1.48</Badge>}
+        sections={[
+          {
+            id: "s1",
+            label: locale === "vi" ? "Môi trường" : "Environment",
+            content: (
+              <p className="text-xs leading-relaxed text-[var(--prism-fg-secondary)]">
+                {locale === "vi"
+                  ? "Chữ và bảng thông số đặt trên nền ổn định, tách biệt lớp kính nổi."
+                  : "Typography and readouts sit on a stable matte plane separated from floating glass."}
+              </p>
+            ),
+          },
+        ]}
+        footer={locale === "vi" ? "Khung nhìn 60fps · 0 WebGL" : "60fps Light Rig · 0 WebGL"}
+      />
+    ),
+  },
+  {
     slug: "optical-404",
     group: "block",
     category: "SaaS & Delight",
@@ -762,3 +789,80 @@ export const SHOWCASE_BLOCK_ITEMS: readonly ShowcaseItem[] = [
     renderDemo: () => <Optical404 />,
   },
 ];
+
+
+function FloatingOrbDemo() {
+  const states = ["idle", "listening", "thinking", "speaking"] as const;
+  const [idx, setIdx] = React.useState(2);
+  const current = states[idx];
+  return (
+    <div className="flex flex-col items-center gap-2 py-2">
+      <FloatingCommandOrb
+        state={current}
+        label={`Orb: ${current}`}
+        sublabel="Click to cycle state"
+        onActivate={() => setIdx((i) => (i + 1) % states.length)}
+      />
+    </div>
+  );
+}
+
+function PricingMatrixDemo({ locale }: { locale: "en" | "vi" }) {
+  const [selected, setSelected] = React.useState<string>("");
+  return (
+    <div className="flex flex-col gap-3">
+      <PricingGlassMatrix
+        tiers={[
+          {
+            id: "oss",
+            name: "Open Source",
+            price: "$0",
+            period: "/ forever",
+            description: "All 118 items, 5 materials, CLI & stdio MCP under MIT.",
+            badge: "MIT",
+            ctaLabel: selected === "oss" ? (locale === "vi" ? "Đã chọn" : "Selected") : "Install Free",
+            features: ["5 Materials × Light/Dark", "shadcn Registry", "Stdio MCP Server"],
+            onSelect: () => setSelected("oss"),
+          },
+          {
+            id: "studio",
+            name: "Optical Studio",
+            price: "$29",
+            period: "/ seat",
+            description: "Sample commercial tier for local demo testing only.",
+            badge: "Demo",
+            featured: true,
+            ctaLabel: selected === "studio" ? (locale === "vi" ? "Đã chọn" : "Selected") : "Preview Plan",
+            features: ["Custom IOR Tokens", "Bilingual EN/VI Kit", "Visual QA Suite"],
+            onSelect: () => setSelected("studio"),
+          },
+          {
+            id: "arch",
+            name: "Architectural",
+            price: "Custom",
+            description: "Bespoke optical systems — sample tier (no checkout).",
+            ctaLabel: selected === "arch" ? (locale === "vi" ? "Đã chọn" : "Selected") : "Select Demo",
+            features: ["Private Registry", "WCAG Audit", "Dedicated Support"],
+            onSelect: () => setSelected("arch"),
+          },
+        ]}
+      />
+      {selected ? (
+        <div className="flex items-center justify-between gap-2 text-xs text-[var(--prism-muted)]">
+          <span>
+            {locale === "vi"
+              ? `Gói mẫu đang chọn: ${selected} (chỉ demo cục bộ, không thanh toán).`
+              : `Selected sample tier: ${selected} (local demo only, no checkout).`}
+          </span>
+          <button
+            type="button"
+            onClick={() => setSelected("")}
+            className="prism-focus-ring cursor-pointer underline hover:text-[var(--prism-fg)]"
+          >
+            {locale === "vi" ? "Đặt lại" : "Reset"}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}

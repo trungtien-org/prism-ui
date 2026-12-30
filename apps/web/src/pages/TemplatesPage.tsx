@@ -8,10 +8,12 @@ import {
   Button,
   CeramicToggle,
   CpuIcon,
+  Dialog,
   FanIcon,
   FloatingCommandOrb,
   GlassMetricStrip,
   HomeIcon,
+  Input,
   LampIcon,
   LiquidProgressBar,
   LockIcon,
@@ -58,16 +60,41 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
   });
 
   const [cardFrozen, setCardFrozen] = React.useState(false);
+  const [reserveBalance, setReserveBalance] = React.useState(418200);
+  const [transferOpen, setTransferOpen] = React.useState(false);
+  const [transferAmount, setTransferAmount] = React.useState("5000");
+  const [transferError, setTransferError] = React.useState("");
+  const [transferNote, setTransferNote] = React.useState("");
   const [aiDock, setAiDock] = React.useState("copilot");
+
+  const handleSimulateTransfer = () => {
+    const num = Number(transferAmount);
+    if (!Number.isFinite(num) || num <= 0) {
+      setTransferError(locale === "vi" ? "Nhập số tiền lớn hơn 0." : "Enter an amount greater than 0.");
+      return;
+    }
+    if (num > reserveBalance) {
+      setTransferError(locale === "vi" ? "Vượt quá số dư mẫu hiện có." : "Exceeds local demo reserve.");
+      return;
+    }
+    setReserveBalance((bal) => bal - num);
+    setTransferError("");
+    setTransferNote(
+      locale === "vi"
+        ? `Mô phỏng cục bộ: đã chuyển $${num.toLocaleString("en-US")} (không giao dịch thật).`
+        : `Local demo only: simulated -$${num.toLocaleString("en-US")} transfer (no real payment).`,
+    );
+    setTransferOpen(false);
+  };
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 pt-8 pb-20">
       <div className="flex flex-col gap-2">
-        <Badge variant="accent" className="w-fit">
+        <p className="prism-mono text-xs font-medium text-[var(--prism-muted)]">
           {locale === "vi"
-            ? "3 MẪU ỨNG DỤNG THƯƠNG MẠI HOÀN CHỈNH"
-            : "3 FULL-APP COMMERCIAL TEMPLATES"}
-        </Badge>
+            ? "3 không gian ứng dụng thực tế"
+            : "3 interactive application workspaces"}
+        </p>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.templates.title}
         </h1>
@@ -221,9 +248,9 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
               },
               {
                 id: "cash",
-                label: locale === "vi" ? "Thanh khoản Ngay" : "Liquid Reserve",
-                value: "$418,200",
-                delta: "+$18.5k",
+                label: locale === "vi" ? "Thanh khoản Ngay (Mẫu)" : "Liquid Reserve (Demo)",
+                value: `$${reserveBalance.toLocaleString("en-US")}`,
+                delta: reserveBalance === 418200 ? "+$18.5k" : "Demo updated",
                 positive: true,
                 sparkline: [50, 48, 52, 55, 54, 59, 61, 64],
               },
@@ -324,12 +351,75 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
                       : "Pause online & contactless spending"
                   }
                 />
-                <Button variant="primary" className="w-full">
-                  <ShieldIcon size={15} />
-                  <span>
-                    {locale === "vi" ? "Chuyển khoản Ký quỹ" : "Initiate Wire Transfer"}
-                  </span>
-                </Button>
+                <Dialog
+                  open={transferOpen}
+                  onOpenChange={(next) => {
+                    setTransferOpen(next);
+                    if (next) setTransferError("");
+                  }}
+                  title={locale === "vi" ? "Mô phỏng chuyển khoản (Demo)" : "Simulate Transfer (Demo)"}
+                  description={
+                    locale === "vi"
+                      ? "Dữ liệu mẫu cục bộ, không kết nối ngân hàng hay gửi giao dịch thật."
+                      : "Local sample state only — never sends real payment requests."
+                  }
+                  trigger={
+                    <Button variant="primary" className="w-full" disabled={cardFrozen}>
+                      <ShieldIcon size={15} />
+                      <span>
+                        {cardFrozen
+                          ? locale === "vi"
+                            ? "Thẻ đang tạm khóa"
+                            : "Card Frozen"
+                          : locale === "vi"
+                            ? "Mô phỏng Chuyển khoản (Demo)"
+                            : "Simulate Transfer (Demo)"}
+                      </span>
+                    </Button>
+                  }
+                  footer={
+                    <>
+                      <Button variant="outline" size="sm" onClick={() => setTransferOpen(false)}>
+                        {locale === "vi" ? "Hủy" : "Cancel"}
+                      </Button>
+                      <Button variant="primary" size="sm" onClick={handleSimulateTransfer}>
+                        {locale === "vi" ? "Xác nhận mẫu" : "Confirm Demo"}
+                      </Button>
+                    </>
+                  }
+                >
+                  <div className="flex flex-col gap-3">
+                    <Input
+                      type="number"
+                      value={transferAmount}
+                      onChange={(e) => setTransferAmount(e.target.value)}
+                      placeholder="5000"
+                    />
+                    {transferError ? (
+                      <p className="text-xs font-medium text-[var(--prism-danger)]">{transferError}</p>
+                    ) : null}
+                    <p className="text-xs text-[var(--prism-muted)]">
+                      {locale === "vi"
+                        ? `Số dư mẫu khả dụng: $${reserveBalance.toLocaleString("en-US")}`
+                        : `Available local demo reserve: $${reserveBalance.toLocaleString("en-US")}`}
+                    </p>
+                  </div>
+                </Dialog>
+                {transferNote ? (
+                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--prism-muted)]">
+                    <span>{transferNote}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReserveBalance(418200);
+                        setTransferNote("");
+                      }}
+                      className="prism-focus-ring shrink-0 cursor-pointer underline hover:text-[var(--prism-fg)]"
+                    >
+                      {locale === "vi" ? "Đặt lại" : "Reset"}
+                    </button>
+                  </div>
+                ) : null}
               </div>
             </OpticalCard>
           </div>

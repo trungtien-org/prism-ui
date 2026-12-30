@@ -4,7 +4,7 @@
  * name="export-panel"
  * type="block"
  * title="ExportPanel"
- * description="Multi-format optical token and component exporter supporting CSS Tokens, JSON, Tailwind v4, and React JSX with live preview and clipboard feedback."
+ * description="Multi-format optical token and component exporter supporting CSS Tokens, JSON, React JSX, and CLI with live Light Rig sync, real clipboard feedback, and file download."
  */
 import * as React from "react";
 import { CheckIcon, CopyIcon, DownloadIcon } from "../icons/PrismIcon";
@@ -18,39 +18,100 @@ export interface ExportPanelProps {
   className?: string;
 }
 
+const FORMAT_EXT: Record<ExportFormat, { ext: string; mime: string }> = {
+  css: { ext: "css", mime: "text/css;charset=utf-8" },
+  json: { ext: "json", mime: "application/json;charset=utf-8" },
+  jsx: { ext: "tsx", mime: "text/plain;charset=utf-8" },
+  cli: { ext: "sh", mime: "text/plain;charset=utf-8" },
+};
+
 export function ExportPanel({ className }: ExportPanelProps) {
-  const { theme, mode, refraction, playSound } = usePrism();
+  const { theme, mode, refraction, lightMode, lightVector, reducedTransparency, playSound } =
+    usePrism();
   const [format, setFormat] = React.useState<ExportFormat>("css");
-  const [copied, setCopied] = React.useState(false);
+  const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const snippets: Record<ExportFormat, string> = {
-    css: `[data-prism-theme="${theme}"][data-prism-mode="${mode}"] {\n  --prism-refraction-mode: "${refraction}";\n  --prism-light-angle: 135deg;\n  --prism-light-intensity: 0.82;\n}`,
+    css: `[data-prism-theme="${theme}"][data-prism-mode="${mode}"] {\n  --prism-refraction-mode: "${refraction}";\n  --prism-light-x: ${lightVector.x}%;\n  --prism-light-y: ${lightVector.y}%;\n  --prism-light-angle: ${Math.round(lightVector.angle)}deg;\n  --prism-light-intensity: ${lightVector.intensity};\n}`,
     json: JSON.stringify(
       {
         theme,
         mode,
         refraction,
-        lightMode: "pointer",
-        wcagFloor: "AA 4.5:1",
+        lightMode,
+        lightAngle: Math.round(lightVector.angle),
+        lightIntensity: lightVector.intensity,
+        reducedTransparency,
       },
       null,
       2,
     ),
-    jsx: `<PrismProvider\n  defaultTheme="${theme}"\n  defaultMode="${mode}"\n  defaultRefraction="${refraction}"\n>\n  <OpticalCard tilt>Ready</OpticalCard>\n</PrismProvider>`,
-    cli: `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json\nnpx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/data-table.json`,
+    jsx: `<PrismProvider\n  defaultTheme="${theme}"\n  defaultMode="${mode}"\n  defaultLightMode="${lightMode}"\n  defaultRefraction="${refraction}"${reducedTransparency ? "\n  defaultReducedTransparency" : ""}\n>\n  <OpticalCard tilt>Ready</OpticalCard>\n</PrismProvider>`,
+    cli: `npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json\nnpx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/spatial-toolbar.json`,
   };
 
   const activeSnippet = snippets[format];
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(activeSnippet);
-    } catch {
-      // ignore
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+    let ok = false;
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(activeSnippet);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok && typeof document !== "undefined" && typeof document.execCommand === "function") {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = activeSnippet;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
+      playSound("confirm");
+      setCopyStatus("copied");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 1600);
+    } else {
+      playSound("error");
+      setCopyStatus("error");
+      timerRef.current = setTimeout(() => setCopyStatus("idle"), 3000);
+    }
+  };
+
+  const handleDownload = () => {
+    if (typeof document === "undefined" || typeof URL === "undefined") return;
+    const { ext, mime } = FORMAT_EXT[format];
+    const blob = new Blob([activeSnippet], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `prism-tokens-${theme}-${mode}.${ext}`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     playSound("confirm");
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
   };
 
   return (
@@ -93,14 +154,26 @@ export function ExportPanel({ className }: ExportPanelProps) {
         <code>{activeSnippet}</code>
       </pre>
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="prism-mono text-[11px] text-[var(--prism-muted)]">
-          Synced to {theme} / {mode}
+          Synced: {theme} / {mode} · {Math.round(lightVector.angle)}°
         </span>
-        <Button size="sm" variant="primary" onClick={handleCopy}>
-          {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-          <span>{copied ? "Copied!" : `Copy ${format.toUpperCase()}`}</span>
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button size="sm" variant="outline" onClick={handleDownload}>
+            <DownloadIcon size={14} />
+            <span>Download .{FORMAT_EXT[format].ext}</span>
+          </Button>
+          <Button size="sm" variant="primary" onClick={handleCopy}>
+            {copyStatus === "copied" ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+            <span>
+              {copyStatus === "copied"
+                ? "Copied"
+                : copyStatus === "error"
+                  ? "Copy failed"
+                  : `Copy ${format.toUpperCase()}`}
+            </span>
+          </Button>
+        </div>
       </div>
     </div>
   );
