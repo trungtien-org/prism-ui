@@ -53,13 +53,13 @@ export function RefractionLens({
         className,
       )}
     >
-      {/* Crisp geometric background artwork to make optical refraction visible */}
+      {/* Crisp architectural calibration grid artwork to make optical refraction visible */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-75"
+        className="pointer-events-none absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 24% 30%, rgba(56,189,248,0.42), transparent 46%), radial-gradient(circle at 76% 68%, rgba(167,139,250,0.40), transparent 48%), repeating-linear-gradient(90deg, var(--prism-border) 0 1px, transparent 1px 28px), repeating-linear-gradient(0deg, var(--prism-border) 0 1px, transparent 1px 28px)",
+            "radial-gradient(circle at 26% 32%, var(--prism-accent-soft), transparent 48%), repeating-linear-gradient(90deg, var(--prism-border) 0 1px, transparent 1px 28px), repeating-linear-gradient(0deg, var(--prism-border) 0 1px, transparent 1px 28px)",
         }}
       />
 

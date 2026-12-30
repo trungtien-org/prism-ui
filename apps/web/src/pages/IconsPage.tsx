@@ -1,6 +1,5 @@
 import * as React from "react";
 import {
-  Badge,
   Button,
   CopyField,
   EmptyState,
@@ -43,11 +42,11 @@ export function IconsPage({ locale }: IconsPageProps) {
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 pt-8 pb-20">
-      <div className="flex flex-col gap-3">
-        <Badge variant="accent" dot className="w-fit">
+      <div className="flex flex-col gap-2">
+        <p className="prism-mono text-xs font-medium text-[var(--prism-muted)]">
           {PRISM_ICON_NAMES.length}{" "}
-          {locale === "vi" ? "BIỂU TƯỢNG HÌNH HỌC · NÉT MẢNH" : "GEOMETRIC ICONS · FINE STROKE"}
-        </Badge>
+          {locale === "vi" ? "biểu tượng hình học nét mảnh 1.65px" : "fine-stroke 1.65px geometric SVG icons"}
+        </p>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.icons.title}
         </h1>
@@ -65,7 +64,7 @@ export function IconsPage({ locale }: IconsPageProps) {
       </div>
 
       {/* Controls */}
-      <div className="prism-surface-elevated flex flex-wrap items-center justify-between gap-4 rounded-[var(--prism-radius-xl)] p-4">
+      <div className="prism-doc-surface flex flex-wrap items-center justify-between gap-4 rounded-[var(--prism-radius-lg)] p-4">
         <div className="w-full sm:w-80">
           <Input
             value={query}
@@ -122,7 +121,7 @@ export function IconsPage({ locale }: IconsPageProps) {
                 type="button"
                 onClick={() => copyValue(iconName, jsx)}
                 title={jsx}
-                className="prism-surface prism-interactive prism-press-chip prism-focus-ring flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[var(--prism-radius-lg)] p-4 text-center"
+                className="prism-doc-surface prism-interactive prism-press-chip prism-focus-ring flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[var(--prism-radius-md)] p-4 text-center"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--prism-surface-inset)] text-[var(--prism-fg)]">
                   <IconComponent size={size} />

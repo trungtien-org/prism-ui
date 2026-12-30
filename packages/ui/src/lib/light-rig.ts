@@ -1,7 +1,7 @@
 import type { PrismLightVector } from "./types";
 
 export const DEFAULT_LIGHT_VECTOR: PrismLightVector = {
-  x: 50,
+  x: 24,
   y: 22,
   angle: 135,
   intensity: 0.78,

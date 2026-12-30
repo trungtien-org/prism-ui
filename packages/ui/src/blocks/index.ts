@@ -38,3 +38,5 @@ export * from "./FolderDeck";
 export * from "./AuthCard";
 export * from "./MarketingShowcase";
 export * from "./Optical404";
+export * from "./SpatialToolbar";
+export * from "./GlassInspector";

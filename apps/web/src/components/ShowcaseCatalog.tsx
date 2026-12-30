@@ -1,9 +1,10 @@
 import * as React from "react";
 import {
-  Badge,
+  AdaptiveSurface,
   Button,
   EmptyState,
   Input,
+  MaterialPicker,
   OpticalSegmentedControl,
   SearchIcon,
   cn,
@@ -14,6 +15,7 @@ import { SHOWCASE_BLOCK_ITEMS } from "../data/showcase-blocks";
 import { SHOWCASE_BASE_ITEMS, SHOWCASE_UI_ITEMS } from "../data/showcase-ui";
 import type { ShowcaseGroup, ShowcaseItem } from "../data/showcase-types";
 import type { Locale } from "../i18n/translations";
+import { rankShowcaseItems } from "../lib/search";
 import { ShowcaseCard } from "./ShowcaseCard";
 
 export const SHOWCASE_ALL_ITEMS: readonly ShowcaseItem[] = [
@@ -61,18 +63,14 @@ export function ShowcaseCatalog({
   }, [groupItems, locale]);
 
   const filtered = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return groupItems.filter((item) => {
-      if (category !== "all" && item.category !== category) return false;
-      if (!q) return true;
-      return `${item.slug} ${item.title} ${item.titleVi} ${item.description} ${item.descriptionVi} ${item.category} ${item.categoryVi}`
-        .toLowerCase()
-        .includes(q);
-    });
+    const byCat =
+      category === "all"
+        ? groupItems
+        : groupItems.filter((item) => item.category === category);
+    return rankShowcaseItems(byCat, query);
   }, [groupItems, category, query]);
 
   const totalRegistryCount = registryIndex.items.length;
-  const totalLiveCount = SHOWCASE_ALL_ITEMS.length;
 
   const groupTabs: ReadonlyArray<{
     id: "all" | ShowcaseGroup;
@@ -81,52 +79,51 @@ export function ShowcaseCatalog({
   }> = [
     {
       id: "all",
-      label: locale === "vi" ? "Tất cả" : "All Items",
+      label: locale === "vi" ? "Tất cả" : "All",
       count: SHOWCASE_ALL_ITEMS.length,
     },
     {
       id: "ui",
-      label: locale === "vi" ? "Thành phần UI" : "Base UI",
+      label: locale === "vi" ? "Thành phần UI" : "UI Primitives",
       count: SHOWCASE_UI_ITEMS.length,
     },
     {
       id: "block",
-      label: locale === "vi" ? "Khối Giao diện" : "Optical Blocks",
+      label: locale === "vi" ? "Khối Giao diện" : "Blocks",
       count: SHOWCASE_BLOCK_ITEMS.length,
     },
     {
       id: "base",
-      label: locale === "vi" ? "Nền tảng & Biểu tượng" : "Foundation & Icons",
+      label: locale === "vi" ? "Nền tảng" : "Foundation",
       count: SHOWCASE_BASE_ITEMS.length,
     },
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 pt-8 pb-20">
-      {/* Header + 100% Live Coverage Badge */}
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="accent" dot>
-            {totalLiveCount} / {totalRegistryCount}{" "}
-            {locale === "vi" ? "MỤC CHẠY TRỰC TIẾP (100%)" : "ITEMS LIVE (100%)"}
-          </Badge>
-          <Badge variant="success">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-7 pt-8 pb-20">
+      {/* Calm Editorial Catalog Header — zero heavy badge soup */}
+      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="flex max-w-3xl flex-col gap-2">
+          <p className="prism-mono text-xs font-medium text-[var(--prism-muted)]">
             {locale === "vi"
-              ? `${SHOWCASE_UI_ITEMS.length} THÀNH PHẦN · ${SHOWCASE_BLOCK_ITEMS.length} KHỐI · 76 BIỂU TƯỢNG`
-              : `${SHOWCASE_UI_ITEMS.length} BASE UI · ${SHOWCASE_BLOCK_ITEMS.length} BLOCKS · 76 ICONS`}
-          </Badge>
+              ? `${totalRegistryCount} mục registry: ${SHOWCASE_UI_ITEMS.length} UI · ${SHOWCASE_BLOCK_ITEMS.length} khối · ${SHOWCASE_BASE_ITEMS.length} nền tảng · 76 biểu tượng`
+              : `${totalRegistryCount} registry items: ${SHOWCASE_UI_ITEMS.length} UI · ${SHOWCASE_BLOCK_ITEMS.length} blocks · ${SHOWCASE_BASE_ITEMS.length} foundation · 76 icons`}
+          </p>
+          <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
+            {title}
+          </h1>
+          <p className="text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
+            {subtitle}
+          </p>
         </div>
 
-        <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
-          {title}
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
-          {subtitle}
-        </p>
+        <div className="w-full lg:w-auto lg:shrink-0">
+          <MaterialPicker locale={locale} layout="compact" />
+        </div>
       </div>
 
-      {/* Filter Bar */}
-      <div className="prism-surface-elevated flex flex-col gap-3 rounded-[var(--prism-radius-xl)] p-4">
+      {/* Calm Solid Filter Bar (not glass-on-glass) */}
+      <AdaptiveSurface surfaceRole="reading" padding="md" className="flex flex-col gap-3">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <OpticalSegmentedControl
             options={groupTabs.map((tab) => ({
@@ -149,12 +146,13 @@ export function ShowcaseCatalog({
             </span>
             <div className="w-full md:w-72">
               <Input
+                type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={
                   locale === "vi"
-                    ? "Tìm theo tên, slug hoặc danh mục..."
-                    : "Search by name, slug, or category..."
+                    ? "Tìm theo tên (vd: Button, Toolbar, Dialog)..."
+                    : "Search by name (e.g. Button, Toolbar, Dialog)..."
                 }
                 leadingIcon={<SearchIcon size={15} />}
               />
@@ -171,13 +169,13 @@ export function ShowcaseCatalog({
               setCategory("all");
             }}
             className={cn(
-              "prism-focus-ring cursor-pointer rounded-full px-3 py-1 text-[11px] font-medium transition-colors",
+              "prism-focus-ring cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors",
               category === "all"
                 ? "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
                 : "text-[var(--prism-muted)] hover:bg-[var(--prism-surface-inset)] hover:text-[var(--prism-fg)]",
             )}
           >
-            {locale === "vi" ? "Tất cả nhóm" : "All Categories"}
+            {locale === "vi" ? "Tất cả danh mục" : "All Categories"}
           </button>
           {categories.map(([key, label]) => (
             <button
@@ -188,7 +186,7 @@ export function ShowcaseCatalog({
                 setCategory(key);
               }}
               className={cn(
-                "prism-focus-ring cursor-pointer rounded-full px-3 py-1 text-[11px] font-medium transition-colors",
+                "prism-focus-ring cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors",
                 category === key
                   ? "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
                   : "text-[var(--prism-muted)] hover:bg-[var(--prism-surface-inset)] hover:text-[var(--prism-fg)]",
@@ -198,7 +196,7 @@ export function ShowcaseCatalog({
             </button>
           ))}
         </div>
-      </div>
+      </AdaptiveSurface>
 
       {/* Live Demo Grid */}
       {filtered.length === 0 ? (
@@ -206,7 +204,7 @@ export function ShowcaseCatalog({
           icon={<SearchIcon size={20} />}
           title={
             locale === "vi"
-              ? "Không tìm thấy thành phần phù hợp"
+              ? "Không tìm thấy mục phù hợp"
               : "No matching registry items found"
           }
           description={
@@ -224,7 +222,7 @@ export function ShowcaseCatalog({
                 setGroup("all");
               }}
             >
-              {locale === "vi" ? "Xóa bộ lọc" : "Reset filters"}
+              {locale === "vi" ? "Đặt lại bộ lọc" : "Reset filters"}
             </Button>
           }
         />

@@ -63,11 +63,11 @@ export function TemplatesPage({ locale }: TemplatesPageProps) {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 pt-8 pb-20">
       <div className="flex flex-col gap-2">
-        <Badge variant="accent" className="w-fit">
+        <p className="prism-mono text-xs font-medium text-[var(--prism-muted)]">
           {locale === "vi"
-            ? "3 MẪU ỨNG DỤNG THƯƠNG MẠI HOÀN CHỈNH"
-            : "3 FULL-APP COMMERCIAL TEMPLATES"}
-        </Badge>
+            ? "3 không gian ứng dụng thực tế"
+            : "3 interactive application workspaces"}
+        </p>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.templates.title}
         </h1>

@@ -1,4 +1,4 @@
-import { Badge, OpticalCard, SparklesIcon } from "@trungtien-org/prism-ui";
+import { AdaptiveSurface, Badge, SparklesIcon } from "@trungtien-org/prism-ui";
 import { COPY, type Locale } from "../i18n/translations";
 
 interface ReleasesPageProps {
@@ -134,9 +134,9 @@ export function ReleasesPage({ locale }: ReleasesPageProps) {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 pt-8 pb-20">
       <div className="flex flex-col gap-2">
-        <Badge variant="accent" dot className="w-fit">
+        <p className="prism-mono text-xs font-medium text-[var(--prism-muted)]">
           CHANGELOG · v2.4.0
-        </Badge>
+        </p>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.releases.title}
         </h1>
@@ -147,7 +147,7 @@ export function ReleasesPage({ locale }: ReleasesPageProps) {
 
       <div className="flex flex-col gap-5">
         {RELEASES.map((rel) => (
-          <OpticalCard key={rel.version} className="flex flex-col gap-4">
+          <AdaptiveSurface key={rel.version} surfaceRole="reading" padding="lg" className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <SparklesIcon size={17} className="text-[var(--prism-accent)]" />
@@ -178,7 +178,7 @@ export function ReleasesPage({ locale }: ReleasesPageProps) {
                 </li>
               ))}
             </ul>
-          </OpticalCard>
+          </AdaptiveSurface>
         ))}
       </div>
     </div>

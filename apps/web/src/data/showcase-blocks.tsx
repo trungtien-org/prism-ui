@@ -18,6 +18,7 @@ import {
   FocusTimer,
   FolderDeck,
   FullChat,
+  GlassInspector,
   GlassMetricStrip,
   GlassTerminal,
   GridIcon,
@@ -44,12 +45,32 @@ import {
   SparklesIcon,
   SpatialDock,
   SpatialNotificationStack,
+  SpatialToolbar,
   SpatialWindow,
   TactileDialControl,
   Timeline,
   UptimeHeatmap,
 } from "@trungtien-org/prism-ui";
 import type { ShowcaseItem } from "./showcase-types";
+
+function SpatialToolbarDemo({ locale }: { locale: "en" | "vi" }) {
+  const [active, setActive] = React.useState("light");
+  return (
+    <div className="flex justify-center">
+      <SpatialToolbar
+        activeId={active}
+        onSelect={setActive}
+        ariaLabel={locale === "vi" ? "Thanh công cụ phòng sáng" : "Studio toolbar"}
+        items={[
+          { id: "light", label: locale === "vi" ? "Nguồn sáng" : "Light", icon: <CompassIcon size={14} /> },
+          { id: "lens", label: locale === "vi" ? "Thấu kính" : "Lens", icon: <ApertureIcon size={14} /> },
+          { id: "grid", label: locale === "vi" ? "Lưới đo" : "Grid", icon: <GridIcon size={14} />, dividerBefore: true },
+        ]}
+        trailing={<span className="prism-mono text-xs text-[var(--prism-muted)]">135°</span>}
+      />
+    </div>
+  );
+}
 
 function TactileDialDemo() {
   const [val, setVal] = React.useState(22);
@@ -747,6 +768,54 @@ export const SHOWCASE_BLOCK_ITEMS: readonly ShowcaseItem[] = [
     span: "full",
     code: `<MarketingShowcase />`,
     renderDemo: () => <MarketingShowcase />,
+  },
+  {
+    slug: "spatial-toolbar",
+    group: "block",
+    category: "Optical & Spatial",
+    categoryVi: "Quang học & Không gian",
+    title: "SpatialToolbar",
+    titleVi: "SpatialToolbar",
+    description:
+      "Slim floating optical studio toolbar with active tool states, grouped dividers, and reduced-transparency fallback.",
+    descriptionVi:
+      "Thanh công cụ nổi mảnh cho phòng ánh sáng với trạng thái chọn rõ, phân nhóm và fallback reduced-transparency.",
+    code: `<SpatialToolbar activeId="light" items={tools} trailing={<span>135°</span>} />`,
+    renderDemo: (locale) => <SpatialToolbarDemo locale={locale} />,
+  },
+  {
+    slug: "glass-inspector",
+    group: "block",
+    category: "Workspace & Productivity",
+    categoryVi: "Không gian làm việc",
+    title: "GlassInspector",
+    titleVi: "GlassInspector",
+    description:
+      "Minimal studio inspector panel combining a calm solid reading surface with grouped parameter rows and telemetry footer.",
+    descriptionVi:
+      "Bảng inspector tối giản trên nền đọc lì ổn định với các nhóm thông số và chân đo đạc.",
+    code: `<GlassInspector title="Optics Inspector" sections={sections} footer="AA Verified" />`,
+    renderDemo: (locale) => (
+      <GlassInspector
+        title={locale === "vi" ? "Thông số Quang học" : "Optical Inspector"}
+        subtitle={locale === "vi" ? "Phòng hiệu chỉnh bề mặt" : "Surface calibration bench"}
+        badge={<Badge variant="accent">IOR 1.48</Badge>}
+        sections={[
+          {
+            id: "s1",
+            label: locale === "vi" ? "Môi trường" : "Environment",
+            content: (
+              <p className="text-xs leading-relaxed text-[var(--prism-fg-secondary)]">
+                {locale === "vi"
+                  ? "Chữ và bảng thông số đặt trên nền ổn định, tách biệt lớp kính nổi."
+                  : "Typography and readouts sit on a stable matte plane separated from floating glass."}
+              </p>
+            ),
+          },
+        ]}
+        footer={locale === "vi" ? "Khung nhìn 60fps · 0 WebGL" : "60fps Light Rig · 0 WebGL"}
+      />
+    ),
   },
   {
     slug: "optical-404",

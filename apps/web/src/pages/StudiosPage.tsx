@@ -50,11 +50,11 @@ export function StudiosPage({ locale }: StudiosPageProps) {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 pt-8 pb-20">
       <div className="flex flex-col gap-2">
-        <Badge variant="accent" className="w-fit">
+        <p className="prism-mono text-xs font-medium text-[var(--prism-muted)]">
           {locale === "vi"
-            ? "3 PHÒNG LAB QUANG HỌC TƯƠNG TÁC + BỘ XUẤT TOKEN"
-            : "3 SIGNATURE INTERACTIVE STUDIOS + TOKEN EXPORTER"}
-        </Badge>
+            ? "3 phòng lab quang học tương tác · xuất CSS/JSON"
+            : "3 interactive optical labs · CSS/JSON token export"}
+        </p>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.studios.title}
         </h1>

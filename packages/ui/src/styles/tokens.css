@@ -43,35 +43,34 @@
   --prism-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --prism-ease-tactile: cubic-bezier(0.34, 1.4, 0.64, 1);
 
-  /* Semantic Defaults (overridden by active material theme) */
-  --prism-bg: #dcebfa;
+  /* Semantic Defaults (neutral architectural studio alabaster; overridden per material) */
+  --prism-bg: #eef1f5;
   --prism-bg-ambient:
-    radial-gradient(640px circle at 14% 10%, rgba(14, 165, 233, 0.34), transparent 52%),
-    radial-gradient(620px circle at 86% 16%, rgba(99, 102, 241, 0.30), transparent 50%),
-    radial-gradient(560px circle at 52% 92%, rgba(236, 72, 153, 0.22), transparent 52%);
-  --prism-surface: rgba(255, 255, 255, 0.52);
-  --prism-surface-elevated: rgba(255, 255, 255, 0.68);
-  --prism-surface-subtle: rgba(255, 255, 255, 0.36);
-  --prism-surface-inset: rgba(15, 23, 42, 0.06);
-  --prism-surface-solid: #f8fbff;
+    radial-gradient(900px circle at 50% -10%, rgba(255, 255, 255, 0.9), transparent 60%),
+    linear-gradient(180deg, #f5f7fa 0%, #eaedf2 100%);
+  --prism-surface: rgba(255, 255, 255, 0.72);
+  --prism-surface-elevated: rgba(255, 255, 255, 0.86);
+  --prism-surface-subtle: rgba(255, 255, 255, 0.56);
+  --prism-surface-inset: rgba(15, 23, 42, 0.045);
+  --prism-surface-solid: #ffffff;
   --prism-surface-texture: none;
 
-  --prism-fg: #0b1221;
-  --prism-fg-secondary: #24324a;
-  --prism-muted: #3d4f6b;
+  --prism-fg: #0c1220;
+  --prism-fg-secondary: #283548;
+  --prism-muted: #4b5a70;
 
-  --prism-border: rgba(15, 23, 42, 0.14);
-  --prism-border-strong: rgba(15, 23, 42, 0.28);
-  --prism-specular: rgba(255, 255, 255, 0.92);
-  --prism-specular-soft: rgba(255, 255, 255, 0.46);
-  --prism-specular-tint: rgba(125, 211, 252, 0.34);
-  --prism-inner-shadow: rgba(15, 23, 42, 0.09);
+  --prism-border: rgba(15, 23, 42, 0.11);
+  --prism-border-strong: rgba(15, 23, 42, 0.24);
+  --prism-specular: rgba(255, 255, 255, 0.96);
+  --prism-specular-soft: rgba(255, 255, 255, 0.52);
+  --prism-specular-tint: rgba(148, 197, 240, 0.22);
+  --prism-inner-shadow: rgba(15, 23, 42, 0.08);
 
-  --prism-accent: #1d4ed8;
-  --prism-accent-hover: #1e40af;
+  --prism-accent: #0f4c81;
+  --prism-accent-hover: #0a3a66;
   --prism-accent-fg: #ffffff;
-  --prism-accent-soft: rgba(29, 78, 216, 0.12);
-  --prism-accent-glow: rgba(29, 78, 216, 0.30);
+  --prism-accent-soft: rgba(15, 76, 129, 0.10);
+  --prism-accent-glow: rgba(15, 76, 129, 0.18);
 
   /* Material-native Orb & Progress Spectrum defaults */
   --prism-orb-idle: linear-gradient(135deg, #38bdf8 0%, #818cf8 52%, #22d3ee 100%);
@@ -241,6 +240,25 @@ body {
 
 .prism-hairline {
   border: 1px solid var(--prism-border);
+}
+
+/* Stable solid matte reading surface for docs, navigation, prose & tables (no blur/glow) */
+.prism-doc-surface {
+  position: relative;
+  background-color: var(--prism-surface-solid);
+  color: var(--prism-fg);
+  border: 1px solid var(--prism-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.prism-doc-muted {
+  background-color: var(--prism-surface-inset);
+  color: var(--prism-fg);
+  border: 1px solid var(--prism-border);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* Pointer-reactive specular sheen layer */
@@ -457,14 +475,13 @@ body {
     inset -2px -2px 0 rgba(244, 114, 182, calc(var(--prism-chromatic-opacity) * 0.65));
 }
 
-/* Native physical studio stages for MaterialSwatchLab (5 distinct materials) */
+/* Native physical studio stages for MaterialSwatchLab (5 distinct materials, neutral studio craft) */
 .prism-swatch-stage-liquid {
   background:
-    radial-gradient(140px circle at 18% 18%, rgba(14, 165, 233, 0.92), transparent 64%),
-    radial-gradient(150px circle at 84% 34%, rgba(139, 92, 246, 0.88), transparent 64%),
-    radial-gradient(140px circle at 50% 88%, rgba(236, 72, 153, 0.86), transparent 62%),
-    radial-gradient(120px circle at 14% 80%, rgba(45, 212, 191, 0.72), transparent 60%),
-    linear-gradient(145deg, #060b24 0%, #101642 52%, #1d0c3a 100%);
+    linear-gradient(135deg, rgba(14, 116, 144, 0.12) 0%, transparent 45%, rgba(15, 76, 129, 0.10) 100%),
+    repeating-linear-gradient(90deg, rgba(15, 23, 42, 0.05) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(0deg, rgba(15, 23, 42, 0.05) 0 1px, transparent 1px 24px),
+    linear-gradient(160deg, #f3f5f8 0%, #e4e8ef 100%);
   border-radius: 26px;
 }
 
@@ -472,14 +489,12 @@ body {
   background:
     repeating-linear-gradient(
       -35deg,
-      rgba(99, 102, 241, 0.22) 0px,
-      rgba(99, 102, 241, 0.22) 16px,
-      rgba(148, 163, 184, 0.14) 16px,
-      rgba(148, 163, 184, 0.14) 32px,
-      rgba(56, 189, 248, 0.18) 32px,
-      rgba(56, 189, 248, 0.18) 48px
+      rgba(71, 85, 105, 0.09) 0px,
+      rgba(71, 85, 105, 0.09) 14px,
+      transparent 14px,
+      transparent 28px
     ),
-    linear-gradient(160deg, #dde6f2 0%, #c8d6ea 100%);
+    linear-gradient(160deg, #e7ecf2 0%, #d8e0ea 100%);
   border-radius: 14px;
 }
 

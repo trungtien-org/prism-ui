@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "adaptive-surface",
+  "type": "registry:ui",
+  "title": "AdaptiveSurface",
+  "description": "Semantic surface container switching cleanly between optical translucent glass, solid matte reading planes, and recessed wells while respecting prefers-reduced-transparency.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+  ],
+  "files": [
+    {
+      "path": "ui/prism/AdaptiveSurface.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n/**\n * @registry\n * name=\"adaptive-surface\"\n * type=\"ui\"\n * title=\"AdaptiveSurface\"\n * description=\"Semantic surface container switching cleanly between optical translucent glass, solid matte reading planes, and recessed wells while respecting prefers-reduced-transparency.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/prism/cn\";\n\nexport type AdaptiveSurfaceRole = \"optical\" | \"reading\" | \"recessed\";\nexport type AdaptiveSurfaceElevation = \"flat\" | \"sm\" | \"md\" | \"lg\";\n\nexport interface AdaptiveSurfaceProps extends React.HTMLAttributes<HTMLDivElement> {\n  /**\n   * \"optical\": translucent/material surface with directional specular edge (for stages, toolbars, overlays).\n   * \"reading\": calm solid matte surface with 1px hairline border (for docs, prose, tables, inspectors).\n   * \"recessed\": inset well surface for grouping controls or live previews without stacked borders.\n   */\n  surfaceRole?: AdaptiveSurfaceRole;\n  elevation?: AdaptiveSurfaceElevation;\n  specular?: boolean;\n  padding?: \"none\" | \"sm\" | \"md\" | \"lg\";\n}\n\nconst PAD_CLASS: Record<NonNullable<AdaptiveSurfaceProps[\"padding\"]>, string> = {\n  none: \"\",\n  sm: \"p-3\",\n  md: \"p-4 sm:p-5\",\n  lg: \"p-5 sm:p-6\",\n};\n\nexport const AdaptiveSurface = React.forwardRef<HTMLDivElement, AdaptiveSurfaceProps>(\n  (\n    {\n      surfaceRole = \"reading\",\n      elevation = \"sm\",\n      specular = false,\n      padding = \"md\",\n      className,\n      children,\n      ...props\n    },\n    ref,\n  ) => {\n    const baseClass =\n      surfaceRole === \"optical\"\n        ? elevation === \"lg\"\n          ? \"prism-surface-elevated\"\n          : \"prism-surface\"\n        : surfaceRole === \"recessed\"\n          ? \"prism-well\"\n          : \"prism-doc-surface\";\n\n    return (\n      <div\n        ref={ref}\n        data-prism-surface-role={surfaceRole}\n        className={cn(\n          baseClass,\n          \"rounded-[var(--prism-radius-lg)]\",\n          surfaceRole === \"optical\" && specular && \"prism-specular-card\",\n          surfaceRole === \"optical\" && elevation === \"flat\" && \"shadow-none\",\n          PAD_CLASS[padding],\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    );\n  },\n);\nAdaptiveSurface.displayName = \"AdaptiveSurface\";\n"
+    }
+  ]
+}

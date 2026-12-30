@@ -137,6 +137,22 @@
       ]
     },
     {
+      "name": "adaptive-surface",
+      "type": "registry:ui",
+      "title": "AdaptiveSurface",
+      "description": "Semantic surface container switching cleanly between optical translucent glass, solid matte reading planes, and recessed wells while respecting prefers-reduced-transparency.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/AdaptiveSurface.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -538,6 +554,24 @@
       ]
     },
     {
+      "name": "depth-slider",
+      "type": "registry:ui",
+      "title": "DepthSlider",
+      "description": "Calibrated studio parameter slider for light azimuth, intensity, elevation, or blur depth with tabular readout, scale ticks, and keyboard precision.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/DepthSlider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -785,6 +819,23 @@
       "files": [
         {
           "path": "ui/prism/LiquidProgressBar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "material-picker",
+      "type": "registry:ui",
+      "title": "MaterialPicker",
+      "description": "Tactile 5-material switcher for Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian with physical surface swatches and optional Light/Dark toggle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/MaterialPicker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1576,6 +1627,22 @@
       ]
     },
     {
+      "name": "glass-inspector",
+      "type": "registry:block",
+      "title": "GlassInspector",
+      "description": "Minimal studio inspector panel pairing a calm matte reading surface with grouped optical controls and live telemetry footer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/GlassInspector.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "glass-metric-strip",
       "type": "registry:block",
       "title": "GlassMetricStrip",
@@ -1949,6 +2016,22 @@
       "files": [
         {
           "path": "ui/prism/SpatialNotificationStack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spatial-toolbar",
+      "type": "registry:block",
+      "title": "SpatialToolbar",
+      "description": "Slim floating optical studio toolbar with active tool states, grouped dividers, trailing telemetry readout, and reduced-transparency fallback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/SpatialToolbar.tsx",
           "type": "registry:ui"
         }
       ]

@@ -31,11 +31,11 @@ interface SwatchStudioConfig {
 const SWATCH_STUDIO: Record<PrismTheme, SwatchStudioConfig> = {
   "liquid-glass": {
     stageClass: "prism-swatch-stage-liquid",
-    stageMode: "dark",
+    stageMode: "light",
     badgeText: "BLUR 28PX",
     badgeTextVi: "KÍNH 28PX",
-    specLabel: "26px Card · Prismatic",
-    specLabelVi: "Bo 26px · Tán sắc",
+    specLabel: "26px Card · Optical",
+    specLabelVi: "Bo 26px · Quang học",
   },
   acrylic: {
     stageClass: "prism-swatch-stage-acrylic",
@@ -113,15 +113,11 @@ export function MaterialSwatchLab({
               <>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-6 -left-6 h-28 w-28 rounded-full bg-cyan-400/75 blur-xl"
+                  className="pointer-events-none absolute -top-4 left-6 h-16 w-28 rotate-12 rounded-full bg-sky-700/20 blur-xl"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-2 bottom-10 h-28 w-28 rounded-full bg-fuchsia-500/70 blur-xl"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 left-1/3 h-20 w-28 rounded-full bg-indigo-500/70 blur-lg"
+                  className="pointer-events-none absolute right-3 bottom-6 h-20 w-20 rounded-full bg-slate-800/18 blur-xl"
                 />
               </>
             ) : null}
@@ -130,11 +126,11 @@ export function MaterialSwatchLab({
               <>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-4 right-5 h-16 w-16 rounded-md bg-indigo-500/45"
+                  className="pointer-events-none absolute top-4 right-5 h-14 w-14 rounded-md bg-slate-500/22"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-6 left-5 h-14 w-24 rounded-md bg-sky-500/40"
+                  className="pointer-events-none absolute bottom-6 left-5 h-12 w-24 rounded-md bg-slate-700/18"
                 />
               </>
             ) : null}

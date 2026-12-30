@@ -58,9 +58,14 @@ test("CLI & MCP run 100% standalone from outside the monorepo (os.tmpdir) using 
   try {
     // 1. CLI list from outside repo with NO --registry flag
     const listOut = runCli(["list"], outsideDir);
-    assert.match(listOut, /113 items/);
+    assert.match(listOut, /\b118 items\b/);
     assert.match(listOut, /optical-card/);
     assert.match(listOut, /spatial-dock/);
+    assert.match(listOut, /spatial-toolbar/);
+    assert.match(listOut, /glass-inspector/);
+    assert.match(listOut, /material-picker/);
+    assert.match(listOut, /adaptive-surface/);
+    assert.match(listOut, /depth-slider/);
     assert.match(listOut, /segmented-control/);
     assert.match(listOut, /slide-to-confirm/);
     assert.match(listOut, /sparkline/);

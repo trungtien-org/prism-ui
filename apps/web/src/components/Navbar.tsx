@@ -6,6 +6,7 @@ import {
   MoonIcon,
   PRISM_THEMES,
   PrismLogoIcon,
+  SearchIcon,
   Sheet,
   SunIcon,
   VolumeOffIcon,
@@ -21,9 +22,10 @@ interface NavbarProps {
   activePage: PageId | null;
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
+  onOpenSearch: () => void;
 }
 
-const NAV_ORDER: readonly PageId[] = [
+const PRIMARY_NAV: readonly PageId[] = [
   "home",
   "components",
   "blocks",
@@ -31,6 +33,10 @@ const NAV_ORDER: readonly PageId[] = [
   "templates",
   "icons",
   "skills",
+];
+
+const MOBILE_NAV: readonly PageId[] = [
+  ...PRIMARY_NAV,
   "releases",
 ];
 
@@ -38,6 +44,7 @@ export function Navbar({
   activePage,
   locale,
   onLocaleChange,
+  onOpenSearch,
 }: NavbarProps) {
   const { theme, setTheme, mode, toggleMode, sound, setSound, playSound } = usePrism();
   const { navigatePage, hrefFor } = useRouter();
@@ -50,33 +57,29 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
-      <div className="prism-surface-elevated prism-specular-card mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-[var(--prism-radius-xl)] px-3.5 py-2.5 sm:px-4">
+    <header className="sticky top-0 z-40 border-b border-[var(--prism-border)] bg-[var(--prism-surface-solid)]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         {/* Brand */}
         <a
           href={hrefFor("/")}
           onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
             e.preventDefault();
             navigatePage("home");
           }}
-          className="prism-focus-ring flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl px-1 py-0.5 text-left"
+          className="prism-focus-ring flex shrink-0 cursor-pointer items-center gap-2.5 rounded-lg py-1 text-left"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--prism-accent)] text-[var(--prism-accent-fg)] shadow-[0_6px_18px_-4px_var(--prism-accent-glow)]">
-            <PrismLogoIcon size={19} />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--prism-accent)] text-[var(--prism-accent-fg)]">
+            <PrismLogoIcon size={17} />
           </span>
-          <span className="flex flex-col">
-            <span className="prism-display text-sm font-bold tracking-tight text-[var(--prism-fg)]">
-              Prism UI
-            </span>
-            <span className="prism-mono text-[11px] text-[var(--prism-muted)]">
-              v2.4 · shadcn
-            </span>
+          <span className="prism-display text-sm font-bold tracking-tight text-[var(--prism-fg)]">
+            Prism UI
           </span>
         </a>
 
-        {/* Primary Desktop Navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 xl:flex">
-          {NAV_ORDER.map((id) => {
+        {/* Primary Desktop Navigation — calm, uncluttered, single row */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          {PRIMARY_NAV.map((id) => {
             const to = pageToPath(id);
             const active = activePage === id;
             return (
@@ -91,7 +94,7 @@ export function Navbar({
                 }}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "prism-press-none prism-focus-ring whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors",
+                  "prism-focus-ring whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
                   active
                     ? "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
                     : "text-[var(--prism-fg-secondary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--prism-surface-inset)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--prism-fg)]",
@@ -103,46 +106,22 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Right Controls: Material Dots + Mode + Locale + Sound */}
+        {/* Right Controls: Search + Mode + Locale + Menu */}
         <div className="flex items-center gap-1.5">
-          {/* Quick 5-material dot switcher on desktop */}
-          <div
-            aria-label={t.controls.material}
-            className="prism-well hidden items-center gap-1 rounded-full px-2 py-1 md:flex"
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label={locale === "vi" ? "Tìm thành phần (Ctrl+K)" : "Search components (Ctrl+K)"}
+            className="prism-focus-ring prism-touch-target inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border border-[var(--prism-border)] bg-[var(--prism-surface-inset)] px-2.5 text-xs text-[var(--prism-muted)] transition-colors hover:border-[var(--prism-border-strong)] hover:text-[var(--prism-fg)]"
           >
-            {PRISM_THEMES.map((mat) => {
-              const active = theme === mat.id;
-              return (
-                <button
-                  key={mat.id}
-                  type="button"
-                  title={locale === "vi" ? mat.nameVi : mat.name}
-                  aria-label={locale === "vi" ? mat.nameVi : mat.name}
-                  aria-pressed={active}
-                  onClick={() => handleMaterial(mat.id)}
-                  className={cn(
-                    "prism-press-chip prism-focus-ring flex h-6 cursor-pointer items-center gap-1.5 rounded-full px-2 text-[11px] font-medium transition-colors",
-                    active
-                      ? "bg-[var(--prism-surface-elevated)] text-[var(--prism-fg)] shadow-[var(--prism-shadow-sm)]"
-                      : "text-[var(--prism-muted)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--prism-fg)]",
-                  )}
-                >
-                  <span
-                    className="h-2.5 w-2.5 rounded-full"
-                    style={{
-                      background:
-                        mode === "dark" ? mat.accentDark : mat.accentLight,
-                    }}
-                  />
-                  {active ? (
-                    <span className="hidden 2xl:inline">
-                      {locale === "vi" ? mat.nameVi : mat.name}
-                    </span>
-                  ) : null}
-                </button>
-              );
-            })}
-          </div>
+            <SearchIcon size={14} />
+            <span className="hidden sm:inline">
+              {locale === "vi" ? "Tìm nhanh…" : "Search…"}
+            </span>
+            <kbd className="prism-mono hidden rounded border border-[var(--prism-border)] bg-[var(--prism-surface-solid)] px-1 py-0.5 text-[11px] leading-tight text-[var(--prism-muted)] md:inline">
+              ⌘K
+            </kbd>
+          </button>
 
           <button
             type="button"
@@ -151,14 +130,14 @@ export function Navbar({
               onLocaleChange(locale === "en" ? "vi" : "en");
             }}
             aria-label={locale === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh"}
-            className="prism-interactive prism-press-chip prism-touch-target prism-focus-ring prism-mono inline-flex h-8 cursor-pointer items-center justify-center rounded-xl border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2.5 text-xs font-semibold text-[var(--prism-fg)]"
+            className="prism-press-chip prism-touch-target prism-focus-ring prism-mono inline-flex h-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--prism-border)] bg-[var(--prism-surface-solid)] px-2.5 text-xs font-semibold text-[var(--prism-fg)] hover:border-[var(--prism-border-strong)]"
           >
             {locale === "en" ? "VI" : "EN"}
           </button>
 
           <IconButton
             size="sm"
-            variant="glass"
+            variant="outline"
             aria-label={mode === "dark" ? t.controls.light : t.controls.dark}
             onClick={() => toggleMode()}
           >
@@ -167,7 +146,7 @@ export function Navbar({
 
           <IconButton
             size="sm"
-            variant="glass"
+            variant="ghost"
             className="hidden sm:inline-flex"
             aria-label={sound ? t.controls.soundOn : t.controls.soundOff}
             onClick={() => {
@@ -180,24 +159,28 @@ export function Navbar({
           </IconButton>
 
           {/* Mobile & Tablet drawer trigger */}
-          <div className="xl:hidden">
+          <div className="lg:hidden">
             <Sheet
               open={mobileOpen}
               onOpenChange={setMobileOpen}
-              title="Prism UI v2.4"
-              description={locale === "vi" ? "Điều hướng & 5 Chất liệu" : "Navigation & 5 Materials"}
+              title="Prism UI"
+              description={locale === "vi" ? "Điều hướng & 5 Vật liệu" : "Navigation & 5 Materials"}
               trigger={
-                <IconButton size="sm" variant="glass" aria-label={locale === "vi" ? "Mở menu" : "Open menu"}>
+                <IconButton
+                  size="sm"
+                  variant="outline"
+                  aria-label={locale === "vi" ? "Mở menu" : "Open menu"}
+                >
                   <MenuIcon size={16} />
                 </IconButton>
               }
             >
               <div className="flex flex-col gap-5">
                 <div className="flex flex-col gap-1.5">
-                  {NAV_ORDER.map((id) => (
+                  {MOBILE_NAV.map((id) => (
                     <Button
                       key={id}
-                      variant={activePage === id ? "primary" : "glass"}
+                      variant={activePage === id ? "primary" : "outline"}
                       className="justify-start"
                       onClick={() => {
                         navigatePage(id);
@@ -218,7 +201,7 @@ export function Navbar({
                       <Button
                         key={mat.id}
                         size="sm"
-                        variant={theme === mat.id ? "primary" : "glass"}
+                        variant={theme === mat.id ? "primary" : "outline"}
                         onClick={() => handleMaterial(mat.id)}
                       >
                         {locale === "vi" ? mat.nameVi : mat.name}

@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   Accordion,
   ActionButton,
+  AdaptiveSurface,
   Alert,
   AlertDialog,
   AnimatedNumber,
@@ -28,6 +29,7 @@ import {
   CopyField,
   Countdown,
   DatePicker,
+  DepthSlider,
   Dialog,
   Drawer,
   DropdownMenu,
@@ -44,6 +46,7 @@ import {
   Kbd,
   Label,
   LiquidProgressBar,
+  MaterialPicker,
   NumberInput,
   NumberStepper,
   OpticalCallout,
@@ -1706,6 +1709,93 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
         }
       />
     ),
+  },
+  {
+    slug: "adaptive-surface",
+    group: "ui",
+    category: "Navigation & Layout",
+    categoryVi: "Bố cục & Điều hướng",
+    title: "AdaptiveSurface",
+    titleVi: "AdaptiveSurface",
+    description:
+      "Semantic surface container separating optical translucent planes from calm solid matte reading surfaces.",
+    descriptionVi:
+      "Khung bề mặt tách bạch lớp kính quang học khỏi nền đọc lì ổn định, tự tôn trọng reduced-transparency.",
+    code: `<AdaptiveSurface surfaceRole="reading" padding="md">Stable docs & prose</AdaptiveSurface>`,
+    renderDemo: (locale) => (
+      <div className="grid gap-3 sm:grid-cols-3">
+        <AdaptiveSurface surfaceRole="optical" specular padding="sm">
+          <span className="prism-mono text-[11px] font-semibold text-[var(--prism-accent)]">
+            optical
+          </span>
+          <p className="mt-1 text-xs text-[var(--prism-fg-secondary)]">
+            {locale === "vi" ? "Thanh nổi & sân khấu" : "Floating toolbars & stage"}
+          </p>
+        </AdaptiveSurface>
+        <AdaptiveSurface surfaceRole="reading" padding="sm">
+          <span className="prism-mono text-[11px] font-semibold text-[var(--prism-accent)]">
+            reading
+          </span>
+          <p className="mt-1 text-xs text-[var(--prism-fg-secondary)]">
+            {locale === "vi" ? "Tài liệu & chữ ổn định" : "Calm solid docs & tables"}
+          </p>
+        </AdaptiveSurface>
+        <AdaptiveSurface surfaceRole="recessed" padding="sm">
+          <span className="prism-mono text-[11px] font-semibold text-[var(--prism-accent)]">
+            recessed
+          </span>
+          <p className="mt-1 text-xs text-[var(--prism-fg-secondary)]">
+            {locale === "vi" ? "Khay nhóm điều khiển" : "Inset control tray"}
+          </p>
+        </AdaptiveSurface>
+      </div>
+    ),
+  },
+  {
+    slug: "depth-slider",
+    group: "ui",
+    category: "Inputs & Forms",
+    categoryVi: "Nhập liệu & Biểu mẫu",
+    title: "DepthSlider",
+    titleVi: "DepthSlider",
+    description:
+      "Calibrated optical parameter slider with tabular numeric readout, tick scale, and double-click reset.",
+    descriptionVi:
+      "Thanh trượt thông số quang học có vạch chia, số tabular và nhấn đúp để đặt lại.",
+    code: `<DepthSlider label="Light Azimuth" defaultValue={135} min={0} max={360} unit="°" />`,
+    renderDemo: (locale) => (
+      <div className="flex flex-col gap-3">
+        <DepthSlider
+          label={locale === "vi" ? "Góc nguồn sáng" : "Light Azimuth"}
+          defaultValue={135}
+          min={0}
+          max={360}
+          step={5}
+          unit="°"
+        />
+        <DepthSlider
+          label={locale === "vi" ? "Cường độ đèn studio" : "Studio Key Intensity"}
+          defaultValue={76}
+          min={20}
+          max={100}
+          unit="%"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "material-picker",
+    group: "ui",
+    category: "Inputs & Forms",
+    categoryVi: "Nhập liệu & Biểu mẫu",
+    title: "MaterialPicker",
+    titleVi: "MaterialPicker",
+    description:
+      "Compact tactile 5-material switcher for studio inspectors and toolbars with optional Light/Dark toggle.",
+    descriptionVi:
+      "Bộ chọn 5 vật liệu gọn gàng cho inspector và thanh công cụ, kèm nút chuyển Sáng/Tối.",
+    code: `<MaterialPicker layout="strip" showModeToggle />`,
+    renderDemo: (locale) => <MaterialPicker locale={locale} layout="strip" showModeToggle />,
   },
 ];
 

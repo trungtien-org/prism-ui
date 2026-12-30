@@ -68,3 +68,6 @@ export * from "./Sparkline";
 export * from "./Meter";
 export * from "./SlideToConfirm";
 export * from "./EmptyState";
+export * from "./AdaptiveSurface";
+export * from "./DepthSlider";
+export * from "./MaterialPicker";

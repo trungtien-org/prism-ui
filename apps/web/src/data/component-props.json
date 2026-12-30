@@ -327,6 +327,47 @@
     ],
     "sourcePath": "packages/ui/src/components/ActionButton.tsx"
   },
+  "adaptive-surface": {
+    "componentName": "AdaptiveSurface",
+    "exports": [
+      "AdaptiveSurface"
+    ],
+    "props": [
+      {
+        "name": "surfaceRole",
+        "type": "AdaptiveSurfaceRole",
+        "required": false,
+        "description": "\"optical\": translucent/material surface with directional specular edge (for stages, toolbars, overlays). \"reading\": calm solid matte surface with 1px hairline border (for docs, prose, tables, inspectors). \"recessed\": inset well surface for grouping controls or live previews without stacked borders. /",
+        "interfaceName": "AdaptiveSurfaceProps"
+      },
+      {
+        "name": "elevation",
+        "type": "AdaptiveSurfaceElevation",
+        "required": false,
+        "description": "",
+        "interfaceName": "AdaptiveSurfaceProps"
+      },
+      {
+        "name": "specular",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "AdaptiveSurfaceProps"
+      },
+      {
+        "name": "padding",
+        "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "AdaptiveSurfaceProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/AdaptiveSurface.tsx"
+  },
   "alert": {
     "componentName": "Alert",
     "exports": [
@@ -1654,6 +1695,105 @@
     ],
     "sourcePath": "packages/ui/src/components/DatePicker.tsx"
   },
+  "depth-slider": {
+    "componentName": "DepthSlider",
+    "exports": [
+      "DepthSlider"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "ticks",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "formatValue",
+        "type": "(value: number) => string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "DepthSliderProps"
+      }
+    ],
+    "dependencies": [
+      "@base-ui/react"
+    ],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/DepthSlider.tsx"
+  },
   "dialog": {
     "componentName": "Dialog",
     "exports": [
@@ -2506,6 +2646,62 @@
       "prism-provider"
     ],
     "sourcePath": "packages/ui/src/components/LiquidProgressBar.tsx"
+  },
+  "material-picker": {
+    "componentName": "MaterialPicker",
+    "exports": [
+      "MaterialPicker"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "PrismTheme",
+        "required": false,
+        "description": "",
+        "interfaceName": "MaterialPickerProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(theme: PrismTheme) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "MaterialPickerProps"
+      },
+      {
+        "name": "locale",
+        "type": "\"en\" | \"vi\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "MaterialPickerProps"
+      },
+      {
+        "name": "layout",
+        "type": "\"strip\" | \"list\" | \"compact\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "MaterialPickerProps"
+      },
+      {
+        "name": "showModeToggle",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "MaterialPickerProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "MaterialPickerProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/MaterialPicker.tsx"
   },
   "meter": {
     "componentName": "OpticalMeter",
@@ -4852,6 +5048,68 @@
     ],
     "sourcePath": "packages/ui/src/blocks/FullChat.tsx"
   },
+  "glass-inspector": {
+    "componentName": "GlassInspector",
+    "exports": [
+      "GlassInspector"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "GlassInspectorProps"
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "GlassInspectorProps"
+      },
+      {
+        "name": "badge",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "GlassInspectorProps"
+      },
+      {
+        "name": "sections",
+        "type": "GlassInspectorSection[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "GlassInspectorProps"
+      },
+      {
+        "name": "footer",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "GlassInspectorProps"
+      },
+      {
+        "name": "surface",
+        "type": "\"reading\" | \"optical\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "GlassInspectorProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "GlassInspectorProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/GlassInspector.tsx"
+  },
   "glass-metric-strip": {
     "componentName": "GlassMetricStrip",
     "exports": [
@@ -5670,6 +5928,68 @@
       "prism-provider"
     ],
     "sourcePath": "packages/ui/src/blocks/SpatialNotificationStack.tsx"
+  },
+  "spatial-toolbar": {
+    "componentName": "SpatialToolbar",
+    "exports": [
+      "SpatialToolbar"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "SpatialToolbarItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "SpatialToolbarProps"
+      },
+      {
+        "name": "activeId",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialToolbarProps"
+      },
+      {
+        "name": "onSelect",
+        "type": "(id: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialToolbarProps"
+      },
+      {
+        "name": "trailing",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialToolbarProps"
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialToolbarProps"
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialToolbarProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SpatialToolbarProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/blocks/SpatialToolbar.tsx"
   },
   "spatial-window": {
     "componentName": "SpatialWindow",

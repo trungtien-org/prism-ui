@@ -1,5 +1,6 @@
 import * as React from "react";
 import {
+  AdaptiveSurface,
   Badge,
   Button,
   CheckIcon,
@@ -7,7 +8,6 @@ import {
   CopyIcon,
   CpuIcon,
   Input,
-  OpticalCard,
   OpticalSegmentedControl,
   SearchIcon,
   TerminalIcon,
@@ -54,11 +54,11 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 pt-8 pb-20">
       <div className="flex flex-col gap-2">
-        <Badge variant="accent" className="w-fit">
+        <p className="prism-mono text-xs font-medium text-[var(--prism-muted)]">
           {locale === "vi"
-            ? "SHADCN REGISTRY · CLI ĐỘC LẬP · STDIO MCP · 10 SKILLS"
-            : "SHADCN REGISTRY · STANDALONE CLI · STDIO MCP · 10 SKILLS"}
-        </Badge>
+            ? "shadcn Registry · CLI Độc lập · Stdio MCP · 10 Skills"
+            : "shadcn Registry · Standalone CLI · Stdio MCP · 10 Skills"}
+        </p>
         <h1 className="prism-display text-3xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-4xl">
           {t.skills.title}
         </h1>
@@ -69,7 +69,7 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
 
       {/* Distribution + MCP Config */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <OpticalCard className="flex flex-col gap-4">
+        <AdaptiveSurface surfaceRole="reading" padding="lg" className="flex flex-col gap-4">
           <div className="flex items-center gap-2.5">
             <TerminalIcon size={18} className="text-[var(--prism-accent)]" />
             <h2 className="prism-display text-xl font-semibold text-[var(--prism-fg)]">
@@ -119,9 +119,9 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
               ? "Ghi chú phân phối: @trungtien-org/prism-ui & @trungtien-org/prism-ui-cli hiện phân phối qua GitHub và local tarball (chưa publish lên npmjs.org). Không chạy npm install prism-ui."
               : "Distribution note: @trungtien-org/prism-ui & @trungtien-org/prism-ui-cli are currently distributed via GitHub / local tarball (not yet on npmjs.org). Do not run unscoped npm install prism-ui."}
           </p>
-        </OpticalCard>
+        </AdaptiveSurface>
 
-        <OpticalCard className="flex flex-col justify-between gap-4">
+        <AdaptiveSurface surfaceRole="reading" padding="lg" className="flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <CpuIcon size={18} className="text-[var(--prism-accent)]" />
@@ -167,7 +167,7 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
               </Badge>
             ))}
           </div>
-        </OpticalCard>
+        </AdaptiveSurface>
       </div>
 
       {/* Modular AI Skills Catalog */}
@@ -212,7 +212,7 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filteredSkills.map((sk) => (
-            <OpticalCard key={sk.name} className="flex min-w-0 flex-col justify-between gap-4 p-5">
+            <AdaptiveSurface key={sk.name} surfaceRole="reading" padding="md" className="flex min-w-0 flex-col justify-between gap-4">
               <div className="flex min-w-0 flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="prism-mono truncate text-xs font-semibold text-[var(--prism-accent)]">
@@ -235,7 +235,7 @@ export function EcosystemPage({ locale }: EcosystemPageProps) {
                 copyLabel={locale === "vi" ? "Chép" : "Copy"}
                 copiedLabel={locale === "vi" ? "Đã chép" : "Copied"}
               />
-            </OpticalCard>
+            </AdaptiveSurface>
           ))}
         </div>
       </section>

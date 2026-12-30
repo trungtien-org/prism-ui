@@ -91,13 +91,13 @@ export interface CopyDictionary {
 export const COPY: Record<Locale, CopyDictionary> = {
   en: {
     nav: {
-      home: "Showcase",
+      home: "Studio",
       components: "Components",
       blocks: "Blocks",
-      studios: "Studios",
+      studios: "Labs",
       templates: "Templates",
       icons: "Icons",
-      skills: "Skills & MCP",
+      skills: "CLI & MCP",
       releases: "Releases",
     },
     controls: {
@@ -108,13 +108,13 @@ export const COPY: Record<Locale, CopyDictionary> = {
       material: "Material",
     },
     hero: {
-      badge: "Open-Source · 113+ shadcn Items · 5 Materials",
-      title: "Liquid Glass & Physical Materials Ready For shadcn.",
+      badge: "Optical Surface Studio",
+      title: "Optical surfaces shaped by real light.",
       subtitle:
-        "One accessible React 19 & Tailwind v4 API switching across Liquid Glass, Frosted Acrylic, and 3 exclusive materials nobody else builds — Japanese Ceramic, CNC Anodized Aluminum, and Smoked Obsidian — all free with a 60fps pointer Light Rig.",
-      ctaPrimary: "Explore 113 Live Items",
-      ctaSecondary: "Browse 40 Optical Blocks",
-      installHint: "Install directly into any shadcn + Tailwind v4 project (works immediately):",
+        "Pick a physical material, drag the studio key light, and test real React 19 & Tailwind v4 components — Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian.",
+      ctaPrimary: "Browse Components",
+      ctaSecondary: "App Templates",
+      installHint: "Install directly into any shadcn + Tailwind v4 project:",
       installNote:
         "Scoped packages @trungtien-org/prism-ui & @trungtien-org/prism-ui-cli are distributed via GitHub / local tarball (not yet on npmjs.org).",
       copied: "Copied",
@@ -123,58 +123,58 @@ export const COPY: Record<Locale, CopyDictionary> = {
     sections: {
       materialsTitle: "Five Physical Materials, One Unified API",
       materialsSubtitle:
-        "Each specimen sits inside its native physical lighting studio (<PrismProvider target='self'>) — refractive Liquid Glass, frosted Acrylic, plus 3 exclusive materials: 100% opaque Japanese Ceramic, CNC Anodized Aluminum, and volcanic Obsidian. Click any material to transform all 113 items live.",
-      lightRigTitle: "Global Pointer-Reactive Light Rig",
+        "Each specimen renders inside an isolated <PrismProvider target='self'> bench — refractive Liquid Glass, frosted Acrylic, 100% opaque Japanese Ceramic, CNC brushed Anodized aluminum, and volcanic Obsidian. Select any material to transform the entire studio.",
+      lightRigTitle: "Pointer & Studio Light Rig",
       lightRigSubtitle:
-        "Move your pointer or switch between Pointer, Ambient Orbit, and Fixed Azimuth lighting to see chamfered specular rims respond in real time.",
-      signatureTitle: "Signature Optical & Spatial Surfaces",
+        "Move the key light or switch between Manual, Pointer, and Orbit modes to inspect specular edges and cast shadows.",
+      signatureTitle: "Optical & Spatial Surfaces",
       signatureSubtitle:
-        "Purpose-built primitives for visionOS-inspired glass interfaces, AI companions, tactile rotary hardware controls, and WCAG AA verified overlays.",
-      architectureTitle: "Engineered For Production Products",
+        "Purpose-built primitives for floating toolbars, optical inspectors, rotary controls, and calm matte reading planes.",
+      architectureTitle: "Engineered For Real Interfaces",
       architectureSubtitle:
-        "Built on @base-ui/react, mathematically verified WCAG 2.2 AA contrast floors across all 10 theme × mode pairs, diacritic-safe EN/VI typography, and full-URL shadcn Registry JSON.",
+        "Built on @base-ui/react with measured contrast across all 10 material × mode combinations, Vietnamese-safe typography, and full-URL shadcn Registry JSON.",
     },
     components: {
-      title: "100% Live Interactive Component Catalog",
+      title: "Component Catalog",
       subtitle:
-        "Every single item in registry.json (70 accessible Base UI primitives, 40 optical & spatial blocks, 3 foundation kits, and 76 geometric icons) rendered live with dedicated /docs/:slug API pages and shadcn add commands.",
-      baseTitle: "Accessible Base Primitives",
-      blocksTitle: "Signature Optical & Spatial Blocks",
-      iconsTitle: "Minimal Geometric Icon Pack (76)",
+        "Interactive previews for every UI primitive, optical block, and foundation kit in registry.json — each with its own /docs/:slug page and shadcn install command.",
+      baseTitle: "UI Primitives",
+      blocksTitle: "Optical & Spatial Blocks",
+      iconsTitle: "Geometric Icon Pack (76)",
       searchPlaceholder: "Filter icons by name...",
-      openDialog: "Open Optical Dialog",
-      openSheet: "Open Glass Sheet",
+      openDialog: "Open Dialog",
+      openSheet: "Open Sheet",
     },
     blocks: {
-      title: "40 Optical Glass & Ceramic Blocks",
+      title: "Optical & Spatial Blocks",
       subtitle:
-        "Production-ready Data, Ops, AI, Workspace, Productivity, SaaS, and Spatial Optical blocks crafted purely in Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian.",
+        "Composable blocks for Data, AI, Workspace, Controls, and Optical Studios across Liquid Glass, Acrylic, Ceramic, Anodized, and Obsidian.",
     },
     studios: {
-      title: "Interactive Optical Studios",
+      title: "Optical Calibration Labs",
       subtitle:
-        "Hands-on laboratories to tune pointer lighting, optical refraction, AI companion states, Bento compositions, and export calibrated CSS/JSON tokens live.",
-      tabLightLab: "Material & Light-Rig Lab",
+        "Tune directional light rigs, refraction lenses, AI companion surfaces, Bento layouts, and export CSS/JSON tokens.",
+      tabLightLab: "Light & Material Lab",
       tabAiCenter: "Spatial AI Companion",
-      tabBentoComposer: "Bento Surface Composer",
+      tabBentoComposer: "Surface Composer",
     },
     templates: {
-      title: "Commercial Full-App Templates",
+      title: "Application Templates",
       subtitle:
-        "Three complete production-grade workspaces demonstrating how Prism UI adapts across AI tools, private wealth fintech, and connected living.",
+        "Three complete interactive workspaces showing how Prism UI adapts across AI tools, wealth dashboards, and connected living.",
       tabAi: "Spatial AI Workspace",
-      tabFintech: "Fintech & Wealth Glass",
-      tabSmartHome: "Smart-Home & Media Hub",
+      tabFintech: "Wealth & Portfolio",
+      tabSmartHome: "Home & Media Hub",
     },
     icons: {
-      title: "76 Minimal Geometric Optical Icons",
+      title: "Geometric Optical Icons",
       subtitle:
-        "Precision fine-stroke SVG icons engineered for glass, ceramic, and machined metal interfaces. Click any icon to copy its JSX snippet.",
+        "76 fine-stroke SVG icons crafted for glass, matte ceramic, and machined metal interfaces. Click any icon to copy JSX.",
     },
     skills: {
-      title: "AI-Native Ecosystem: shadcn Registry, CLI, MCP & Skills",
+      title: "Registry, CLI, MCP & AI Skills",
       subtitle:
-        "Install any component directly with npx shadcn@latest add, or run our standalone @trungtien-org/prism-ui-cli (bundled with offline registry JSON, 10 modular skills, and zero-dependency stdio MCP server).",
+        "Add individual items with npx shadcn@latest add, or run @trungtien-org/prism-ui-cli standalone with bundled offline registry JSON, 10 skills, and stdio MCP.",
       dualTitle: "shadcn Registry & Standalone CLI",
       mcpTitle: "Built-in Stdio MCP Server (8 Tools · 3 Resources)",
       skillsTitle: "10 Modular prism-* AI Skills",
@@ -182,23 +182,23 @@ export const COPY: Record<Locale, CopyDictionary> = {
     releases: {
       title: "Releases & Changelog",
       subtitle:
-        "Versioned engineering milestones for @trungtien-org/prism-ui, @trungtien-org/prism-ui-cli, and the hosted shadcn Registry.",
+        "Engineering history for @trungtien-org/prism-ui, @trungtien-org/prism-ui-cli, and the hosted shadcn Registry.",
     },
     footer: {
       tagline:
-        "Open-source optical glass & tactile architectural UI system for React 19, Tailwind CSS v4, and shadcn.",
-      rights: "MIT License · Crafted by trungtien-org",
+        "Open-source optical & architectural material UI system for React 19, Tailwind CSS v4, and shadcn.",
+      rights: "MIT License · trungtien-org",
     },
   },
   vi: {
     nav: {
-      home: "Tổng quan",
+      home: "Phòng sáng",
       components: "Thành phần",
       blocks: "Khối UI",
       studios: "Phòng Lab",
       templates: "Mẫu Ứng dụng",
       icons: "Biểu tượng",
-      skills: "Skills & MCP",
+      skills: "CLI & MCP",
       releases: "Phát hành",
     },
     controls: {
@@ -209,86 +209,86 @@ export const COPY: Record<Locale, CopyDictionary> = {
       material: "Chất liệu",
     },
     hero: {
-      badge: "Mã nguồn mở · 113+ Mục shadcn · 5 Chất liệu",
-      title: "Kính Lỏng & 5 Chất Liệu Vật Lý Chạy Thật Trên shadcn.",
+      badge: "Phòng Hiệu Chỉnh Quang Học",
+      title: "Bề mặt quang học định hình bởi ánh sáng thật.",
       subtitle:
-        "Một bộ API React 19 & Tailwind v4 chuẩn tiếp cận chuyển đổi mượt giữa Kính Lỏng, Mica Mờ và 3 chất liệu độc quyền chưa thư viện nào làm — Gốm Men Lì Nhật Bản, Nhôm Anốt CNC và Đá Đen Bóng — hoàn toàn miễn phí kèm nguồn sáng 60fps.",
-      ctaPrimary: "Khám phá 113 Mục Trực tiếp",
-      ctaSecondary: "Xem 40 Khối Quang học",
-      installHint: "Cài trực tiếp vào mọi dự án shadcn + Tailwind v4 (chạy thật ngay lập tức):",
+        "Chọn chất liệu vật lý, kéo hướng đèn studio và thử trực tiếp các thành phần React 19 & Tailwind v4 — Kính Lỏng, Mica Mờ, Gốm Men Lì, Nhôm CNC và Đá Đen.",
+      ctaPrimary: "Xem Danh mục",
+      ctaSecondary: "Mẫu Ứng dụng",
+      installHint: "Cài trực tiếp vào mọi dự án shadcn + Tailwind v4:",
       installNote:
         "Gói @trungtien-org/prism-ui & @trungtien-org/prism-ui-cli hiện phân phối qua GitHub / tarball nội bộ (chưa publish lên npmjs.org).",
       copied: "Đã chép",
       copy: "Sao chép",
     },
     sections: {
-      materialsTitle: "Năm Chất Liệu Kiến Trúc, Một Chuẩn API Thống Nhất",
+      materialsTitle: "Năm Chất Liệu Vật Lý, Một Chuẩn API",
       materialsSubtitle:
-        "Mỗi mẫu đặt trong phòng sáng vật lý đặc trưng (<PrismProvider target='self'>) — Kính Lỏng khúc xạ, Mica Mờ hạt sương cùng 3 chất liệu độc quyền: Gốm Sứ đục đặc 100%, Nhôm Phay CNC ánh kim lỏng và Đá Đen Piano hairline 1px. Nhấn bất kỳ chất liệu nào để biến hóa 113 thành phần trực tiếp.",
-      lightRigTitle: "Hệ Thống Nguồn Sáng Phản Ứng Theo Con Trỏ",
+        "Mỗi mẫu đặt trong vùng sáng riêng (<PrismProvider target='self'>) — Kính Lỏng khúc xạ, Mica Mờ tán xạ, Gốm Men Lì đục đặc 100%, Nhôm Phay CNC và Đá Đen Piano hairline 1px. Nhấn bất kỳ chất liệu nào để áp dụng cho toàn bộ phòng sáng.",
+      lightRigTitle: "Hệ Thống Nguồn Sáng Studio",
       lightRigSubtitle:
-        "Di chuyển chuột hoặc chuyển giữa chế độ Theo chuột, Quỹ đạo tự nhiên và Góc cố định để quan sát viền phản chiếu hoạt động theo thời gian thực.",
-      signatureTitle: "Các Bề Mặt Quang Học & Không Gian Đặc Trưng",
+        "Kéo nguồn sáng hoặc chuyển giữa Kéo tay, Con trỏ và Quỹ đạo để quan sát mép sáng và bóng đổ theo thời gian thực.",
+      signatureTitle: "Bề Mặt Quang Học & Không Gian",
       signatureSubtitle:
-        "Thiết kế chuyên biệt cho giao diện kính chuẩn visionOS, trợ lý AI đa trạng thái, núm xoay xúc giác và lớp phủ đạt chuẩn tương phản WCAG AA.",
-      architectureTitle: "Kiến Trúc Đẳng Cấp Sản Phẩm Thương Mại",
+        "Thanh công cụ nổi mảnh, bảng inspector gọn gàng, núm xoay xúc giác và nền đọc lì ổn định.",
+      architectureTitle: "Thiết Kế Cho Sản Phẩm Thực Tế",
       architectureSubtitle:
-        "Nền tảng @base-ui/react, kiểm toán tương phản WCAG 2.2 AA đo thật trên đủ 10 tổ hợp vật liệu × chế độ, typography tiếng Việt sắc nét và shadcn Registry URL đầy đủ.",
+        "Nền tảng @base-ui/react, tương phản đo thật trên cả 10 tổ hợp chất liệu × Sáng/Tối, chữ tiếng Việt rõ dấu và shadcn Registry URL đầy đủ.",
     },
     components: {
-      title: "Thư Viện 100% Thành Phần Tương Tác Trực Tiếp",
+      title: "Danh Mục Thành Phần",
       subtitle:
-        "Toàn bộ 113 mục trong registry.json (70 Base UI chuẩn tiếp cận, 40 khối quang học & ứng dụng, 3 gói nền tảng và 76 biểu tượng hình học) đều chạy thật kèm trang tài liệu /docs/:slug và lệnh cài shadcn.",
-      baseTitle: "Thành Phần Nền Tảng Chuẩn Tiếp Cận",
-      blocksTitle: "Khối Quang Học & Không Gian Đặc Trưng",
-      iconsTitle: "Bộ Biểu Tượng Hình Học Tối Giản (76)",
+        "Bản xem trước tương tác thật cho từng thành phần UI, khối giao diện và gói nền tảng trong registry.json kèm trang /docs/:slug và lệnh cài shadcn.",
+      baseTitle: "Thành Phần UI Cơ Bản",
+      blocksTitle: "Khối Quang Học & Không Gian",
+      iconsTitle: "Bộ Biểu Tượng Hình Học (76)",
       searchPlaceholder: "Lọc biểu tượng theo tên...",
-      openDialog: "Mở Hộp thoại Kính",
-      openSheet: "Mở Ngăn kéo Trượt",
+      openDialog: "Mở Hộp thoại",
+      openSheet: "Mở Ngăn bên",
     },
     blocks: {
-      title: "40 Khối Giao Diện Kính Quang Học & Gốm",
+      title: "Khối Quang Học & Không Gian",
       subtitle:
-        "Bộ khối hoàn chỉnh cho Dữ liệu, Vận hành, AI, Không gian làm việc, Năng suất và SaaS chế tác thuần chất liệu Kính Lỏng, Mica Mờ, Gốm Men Lì, Nhôm Anốt và Đá Đen.",
+        "Các khối dựng sẵn cho Dữ liệu, AI, Không gian làm việc và phòng ánh sáng trên cả 5 chất liệu Kính Lỏng, Mica Mờ, Gốm, Nhôm CNC và Đá Đen.",
     },
     studios: {
-      title: "Phòng Thí Nghiệm Quang Học Tương Tác",
+      title: "Phòng Lab Hiệu Chỉnh Quang Học",
       subtitle:
-        "Trải nghiệm tinh chỉnh trực tiếp nguồn sáng, độ khúc xạ thấu kính, trạng thái quả cầu AI, trình dựng bố cục Bento và xuất bộ token CSS/JSON tức thì.",
-      tabLightLab: "Lab Vật liệu & Ánh sáng",
+        "Tinh chỉnh nguồn sáng, thấu kính khúc xạ, không gian trợ lý AI, bố cục bề mặt và xuất bộ token CSS/JSON trực tiếp.",
+      tabLightLab: "Lab Ánh sáng & Vật liệu",
       tabAiCenter: "Trợ lý AI Không gian",
-      tabBentoComposer: "Trình dựng Bento",
+      tabBentoComposer: "Trình dựng Bề mặt",
     },
     templates: {
-      title: "Bộ Mẫu Ứng Dụng Thương Mại Hoàn Chỉnh",
+      title: "Mẫu Ứng Dụng Thực Tế",
       subtitle:
-        "Ba không gian làm việc thực chiến minh họa khả năng thích biến của Prism UI cho công cụ AI, quản lý tài sản Fintech và điều khiển Nhà thông minh.",
+        "Ba không gian làm việc hoàn chỉnh cho công cụ AI, bảng tài sản và điều khiển nhà thông minh.",
       tabAi: "Không gian AI",
-      tabFintech: "Fintech & Tài sản",
-      tabSmartHome: "Nhà thông minh & Media",
+      tabFintech: "Tài sản & Danh mục",
+      tabSmartHome: "Nhà & Media",
     },
     icons: {
-      title: "76 Biểu Tượng Quang Học Hình Học Tối Giản",
+      title: "Biểu Tượng Quang Học Hình Học",
       subtitle:
-        "Bộ biểu tượng SVG nét mảnh thiết kế riêng cho giao diện kính, gốm và kim loại phay. Nhấn vào bất kỳ biểu tượng nào để sao chép mã JSX.",
+        "76 biểu tượng SVG nét mảnh thiết kế cho giao diện kính, gốm lì và kim loại phay. Nhấn vào biểu tượng để sao chép JSX.",
     },
     skills: {
-      title: "Hệ Sinh Thái AI-Native: shadcn Registry, CLI, MCP & Skills",
+      title: "Registry, CLI, MCP & Kỹ Năng AI",
       subtitle:
-        "Cài bất kỳ thành phần nào ngay bằng npx shadcn@latest add, hoặc chạy @trungtien-org/prism-ui-cli độc lập (đóng gói sẵn Registry offline, 10 kỹ năng mô-đun và máy chủ stdio MCP).",
+        "Cài từng mục bằng npx shadcn@latest add, hoặc chạy @trungtien-org/prism-ui-cli độc lập kèm Registry offline, 10 kỹ năng và máy chủ stdio MCP.",
       dualTitle: "shadcn Registry & CLI Độc Lập",
       mcpTitle: "MCP Server Tích Hợp Sẵn (8 Công cụ · 3 Tài nguyên)",
       skillsTitle: "10 Kỹ Năng AI Mô-đun (prism-*)",
     },
     releases: {
-      title: "Lịch Sử Phát Hành & Thay Đổi",
+      title: "Lịch Sử Phát Hành",
       subtitle:
-        "Nhật ký phiên bản của @trungtien-org/prism-ui, @trungtien-org/prism-ui-cli và hệ thống shadcn Registry.",
+        "Các mốc kỹ thuật của @trungtien-org/prism-ui, @trungtien-org/prism-ui-cli và shadcn Registry.",
     },
     footer: {
       tagline:
-        "Thư viện giao diện kính quang học & chất liệu vật lý mã nguồn mở cho React 19, Tailwind CSS v4 và shadcn.",
-      rights: "Giấy phép MIT · Phát triển bởi trungtien-org",
+        "Hệ thống giao diện kính quang học & chất liệu vật lý mã nguồn mở cho React 19, Tailwind CSS v4 và shadcn.",
+      rights: "Giấy phép MIT · trungtien-org",
     },
   },
 };
