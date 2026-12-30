@@ -45,7 +45,9 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
   const t = COPY[locale];
   const {
     theme,
+    setTheme,
     mode,
+    setMode,
     lightMode,
     setLightMode,
     lightVector,
@@ -64,6 +66,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
   const [showReticle, setShowReticle] = React.useState(true);
   const [showSplit, setShowSplit] = React.useState(false);
   const [showLens, setShowLens] = React.useState(true);
+  const [studioResetSignal, setStudioResetSignal] = React.useState(0);
 
   // Real interactive Photo & Surface Grading vignette state
   const [kelvin, setKelvin] = React.useState(5200);
@@ -72,9 +75,44 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
   const [softProof, setSoftProof] = React.useState(true);
 
   // Core components strip interactive state
+  const [savedSnapshots, setSavedSnapshots] = React.useState(0);
+  const [glassHighlight, setGlassHighlight] = React.useState(false);
+  const [homeDialogOpen, setHomeDialogOpen] = React.useState(false);
+  const [homeDialogStatus, setHomeDialogStatus] = React.useState<string>("");
   const [demoSearch, setDemoSearch] = React.useState("");
   const [demoRadius, setDemoRadius] = React.useState(18);
   const [demoSlideConfirmed, setDemoSlideConfirmed] = React.useState(false);
+
+  const handleResetStudio = () => {
+    setTheme("liquid-glass");
+    setMode("light");
+    setLightMode("fixed");
+    setLightVector({ x: 24, y: 22, angle: 135, intensity: 0.78 });
+    setRefraction("subtle");
+    setReducedTransparency(false);
+    setReducedMotion(false);
+    setActiveTool("light");
+    setShowReticle(true);
+    setShowLens(true);
+    setShowSplit(false);
+    setStudioResetSignal((n) => n + 1);
+  };
+
+  const handleResetDesk = () => {
+    setKelvin(5200);
+    setExposure(58);
+    setContrast(64);
+    setSoftProof(true);
+  };
+
+  const studioPresets = [
+    { id: "studio", label: locale === "vi" ? "Studio 135°" : "Studio 135°", angle: 135, blur: 18 },
+    { id: "rim", label: locale === "vi" ? "Viền 45°" : "Rim 45°", angle: 45, blur: 26 },
+    { id: "overhead", label: locale === "vi" ? "Đỉnh 180°" : "Overhead 180°", angle: 180, blur: 12 },
+  ];
+  const filteredPresets = studioPresets.filter((p) =>
+    p.label.toLowerCase().includes(demoSearch.trim().toLowerCase()),
+  );
 
   const installCmd =
     "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json";
@@ -149,6 +187,7 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
               onToggleSplit={() => setShowSplit((v) => !v)}
               showLens={showLens}
               onToggleLens={() => setShowLens((v) => !v)}
+              resetSignal={studioResetSignal}
             />
           </div>
 
@@ -261,7 +300,13 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
                     {mode === "dark" ? "DARK" : "LIGHT"} · {Math.round(lightVector.angle)}° ·{" "}
                     {Math.round(lightVector.intensity * 100)}%
                   </span>
-                  <span>WCAG AA · 0 WebGL</span>
+                  <button
+                    type="button"
+                    onClick={handleResetStudio}
+                    className="prism-focus-ring cursor-pointer rounded border border-[var(--prism-border)] bg-[var(--prism-surface-solid)] px-2 py-0.5 text-[11px] font-semibold text-[var(--prism-fg)] hover:border-[var(--prism-accent)] hover:text-[var(--prism-accent)]"
+                  >
+                    {locale === "vi" ? "Đặt lại" : "Reset"}
+                  </button>
                 </div>
               }
             />
@@ -418,11 +463,16 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
                 unit="%"
                 onValueChange={setContrast}
               />
-              <CeramicToggle
-                checked={softProof}
-                onCheckedChange={setSoftProof}
-                label={locale === "vi" ? "Xem trước cân màu trực tiếp" : "Live optical soft-proof"}
-              />
+              <div className="flex items-center justify-between gap-2">
+                <CeramicToggle
+                  checked={softProof}
+                  onCheckedChange={setSoftProof}
+                  label={locale === "vi" ? "Xem trước cân màu (Demo)" : "Live optical soft-proof (Demo)"}
+                />
+                <Button size="xs" variant="outline" onClick={handleResetDesk}>
+                  {locale === "vi" ? "Đặt lại" : "Reset"}
+                </Button>
+              </div>
             </div>
           </div>
         </AdaptiveSurface>
@@ -464,7 +514,12 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {/* Specimen 1: Buttons & Dialog */}
-          <AdaptiveSurface surfaceRole="reading" padding="md" className="flex flex-col justify-between gap-4">
+          <AdaptiveSurface
+            surfaceRole={glassHighlight ? "optical" : "reading"}
+            specular={glassHighlight}
+            padding="md"
+            className="flex flex-col justify-between gap-4"
+          >
             <div className="flex items-center justify-between gap-2">
               <a
                 href={hrefFor("/docs/button")}
@@ -476,35 +531,99 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
               >
                 Button & Dialog
               </a>
-              <span className="prism-mono text-xs text-[var(--prism-muted)]">actions</span>
+              <span className="prism-mono text-xs text-[var(--prism-muted)]">
+                {savedSnapshots > 0
+                  ? locale === "vi"
+                    ? `Đã lưu #${savedSnapshots}`
+                    : `Saved #${savedSnapshots}`
+                  : "actions"}
+              </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="primary" size="sm">
-                {locale === "vi" ? "Lưu cấu hình" : "Save"}
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => setSavedSnapshots((n) => n + 1)}
+              >
+                {locale === "vi" ? "Lưu mẫu" : "Save"}
               </Button>
-              <Button variant="glass" size="sm">
-                {locale === "vi" ? "Xem kính" : "Glass"}
+              <Button
+                variant={glassHighlight ? "soft" : "glass"}
+                size="sm"
+                aria-pressed={glassHighlight}
+                onClick={() => setGlassHighlight((v) => !v)}
+              >
+                {glassHighlight
+                  ? locale === "vi"
+                    ? "Đang bật kính"
+                    : "Glass On"
+                  : locale === "vi"
+                    ? "Thử lớp kính"
+                    : "Glass"}
               </Button>
               <Dialog
-                title={locale === "vi" ? "Hộp thoại Quang học" : "Optical Dialog"}
+                open={homeDialogOpen}
+                onOpenChange={setHomeDialogOpen}
+                title={locale === "vi" ? "Xác nhận cấu hình (Demo)" : "Confirm Preset (Demo)"}
                 description={
                   locale === "vi"
-                    ? "Tự động đóng bằng phím Escape và giữ focus trong hộp thoại."
-                    : "Closes cleanly with Escape and manages keyboard focus."
+                    ? "Đóng bằng Escape hoặc nút bên dưới; focus tự trả về nút mở."
+                    : "Closes cleanly with Escape or actions below and returns focus."
                 }
                 trigger={
                   <Button variant="outline" size="sm">
                     {locale === "vi" ? "Mở hộp thoại" : "Open Dialog"}
                   </Button>
                 }
+                footer={
+                  <>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setHomeDialogStatus(locale === "vi" ? "Đã hủy" : "Cancelled");
+                        setHomeDialogOpen(false);
+                      }}
+                    >
+                      {locale === "vi" ? "Hủy" : "Cancel"}
+                    </Button>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => {
+                        setSavedSnapshots((n) => n + 1);
+                        setHomeDialogStatus(locale === "vi" ? "Đã xác nhận (cục bộ)" : "Confirmed (local)");
+                        setHomeDialogOpen(false);
+                      }}
+                    >
+                      {locale === "vi" ? "Xác nhận" : "Confirm"}
+                    </Button>
+                  </>
+                }
               >
                 <p className="text-sm text-[var(--prism-fg-secondary)]">
                   {locale === "vi"
-                    ? "Vật liệu và độ mờ tự động đồng bộ theo PrismProvider."
-                    : "Material surfaces and focus rings stay synced with PrismProvider."}
+                    ? `Chất liệu hiện tại: ${theme} (${mode}). Không gửi dữ liệu ra ngoài.`
+                    : `Active material: ${theme} (${mode}). Local demo state only.`}
                 </p>
               </Dialog>
             </div>
+            {homeDialogStatus || savedSnapshots > 0 ? (
+              <div className="flex items-center justify-between gap-2 text-xs text-[var(--prism-muted)]">
+                <span>{homeDialogStatus || (locale === "vi" ? "Trạng thái cục bộ đã cập nhật" : "Local state updated")}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSavedSnapshots(0);
+                    setGlassHighlight(false);
+                    setHomeDialogStatus("");
+                  }}
+                  className="prism-focus-ring cursor-pointer underline hover:text-[var(--prism-fg)]"
+                >
+                  {locale === "vi" ? "Đặt lại" : "Reset"}
+                </button>
+              </div>
+            ) : null}
           </AdaptiveSurface>
 
           {/* Specimen 2: Inputs & Stepper */}
@@ -526,9 +645,37 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
               <Input
                 value={demoSearch}
                 onChange={(e) => setDemoSearch(e.target.value)}
-                placeholder={locale === "vi" ? "Nhập tên mẫu bề mặt…" : "Filter surface preset…"}
+                placeholder={locale === "vi" ? "Lọc góc sáng (vd: Rim, 135)…" : "Filter presets (e.g. Rim, 135)…"}
                 leadingIcon={<SearchIcon size={14} />}
               />
+              <div className="flex flex-wrap items-center gap-1.5">
+                {filteredPresets.length > 0 ? (
+                  filteredPresets.map((preset) => (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => {
+                        setAngleFromSlider(preset.angle);
+                        setDemoRadius(preset.blur);
+                      }}
+                      className="prism-focus-ring cursor-pointer rounded-full border border-[var(--prism-border)] bg-[var(--prism-surface-inset)] px-2.5 py-1 text-xs font-medium text-[var(--prism-fg)] hover:border-[var(--prism-accent)]"
+                    >
+                      {preset.label}
+                    </button>
+                  ))
+                ) : (
+                  <div className="flex items-center gap-2 text-xs text-[var(--prism-muted)]">
+                    <span>{locale === "vi" ? "Không khớp mẫu nào." : "No preset matched."}</span>
+                    <button
+                      type="button"
+                      onClick={() => setDemoSearch("")}
+                      className="prism-focus-ring cursor-pointer text-[var(--prism-accent)] underline"
+                    >
+                      {locale === "vi" ? "Xóa lọc" : "Clear"}
+                    </button>
+                  </div>
+                )}
+              </div>
               <NumberStepper
                 value={demoRadius}
                 onValueChange={setDemoRadius}

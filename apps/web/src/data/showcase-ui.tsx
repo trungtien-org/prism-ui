@@ -330,21 +330,7 @@ export const SHOWCASE_BASE_ITEMS: readonly ShowcaseItem[] = [
     description: "Global or scoped (target='self') provider for material themes, pointer Light Rig, SVG refraction, and Web Audio cues.",
     descriptionVi: "Provider toàn cục hoặc cô lập (target='self') điều khiển vật liệu, nguồn sáng 60fps và âm thanh gốm/kính.",
     code: `<PrismProvider defaultTheme="liquid-glass" defaultMode="dark" defaultLightMode="pointer">\n  <App />\n</PrismProvider>`,
-    renderDemo: () => (
-      <PrismProvider target="self" defaultTheme="ceramic" defaultMode="light">
-        <div className="prism-canvas flex items-center justify-between gap-3 rounded-2xl p-4">
-          <div>
-            <p className="text-xs font-semibold text-[var(--prism-fg)]">
-              Scoped Ceramic Light Stage
-            </p>
-            <p className="text-[11px] text-[var(--prism-muted)]">
-              Independent target=&quot;self&quot; optical context
-            </p>
-          </div>
-          <Button size="xs" variant="primary">Scoped CTA</Button>
-        </div>
-      </PrismProvider>
-    ),
+    renderDemo: (locale) => <PrismProviderDemo locale={locale} />,
   },
   {
     slug: "prism-icons",
@@ -373,16 +359,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Optical tactile button across primary, glass, soft, outline, ghost, and danger variants.",
     descriptionVi: "Nút bấm phản hồi xúc giác với 6 biến thể quang học và âm gõ gốm/kính.",
     code: `<Button variant="primary">Primary</Button>\n<Button variant="glass">Glass</Button>`,
-    renderDemo: () => (
-      <div className="flex flex-wrap gap-2">
-        <Button variant="primary" size="sm">Primary</Button>
-        <Button variant="glass" size="sm">Glass</Button>
-        <Button variant="soft" size="sm">Soft</Button>
-        <Button variant="outline" size="sm">Outline</Button>
-        <Button variant="ghost" size="sm">Ghost</Button>
-        <Button variant="danger" size="sm">Danger</Button>
-      </div>
-    ),
+    renderDemo: (locale) => <ButtonVariantsDemo locale={locale} />,
   },
   {
     slug: "icon-button",
@@ -394,14 +371,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Circular and rounded optical icon button with accessible aria-label support.",
     descriptionVi: "Nút biểu tượng tròn/bo góc chất liệu kính hỗ trợ chuẩn tiếp cận.",
     code: `<IconButton aria-label="Sparkles" variant="glass"><SparklesIcon size={16} /></IconButton>`,
-    renderDemo: () => (
-      <div className="flex items-center gap-2.5">
-        <IconButton aria-label="Primary sparkle" variant="primary"><SparklesIcon size={16} /></IconButton>
-        <IconButton aria-label="Glass zap" variant="glass"><ZapIcon size={16} /></IconButton>
-        <IconButton aria-label="Soft trend" variant="soft"><TrendUpIcon size={16} /></IconButton>
-        <IconButton aria-label="Outline search" variant="outline"><SearchIcon size={16} /></IconButton>
-      </div>
-    ),
+    renderDemo: (locale) => <IconButtonDemo locale={locale} />,
   },
   {
     slug: "action-button",
@@ -505,17 +475,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Accessible FormField wrapper plus PasswordInput, SearchInput, and stepper NumberInput.",
     descriptionVi: "Khung FormField kèm PasswordInput, SearchInput và bộ đếm NumberInput.",
     code: `<FormField label="Password" required><PasswordInput defaultValue="prism2026" /></FormField>`,
-    renderDemo: () => (
-      <div className="flex flex-col gap-3">
-        <FormField label="Studio Passphrase" description="Minimum 12 characters" required>
-          <PasswordInput defaultValue="optical-glass-2026" />
-        </FormField>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex-1"><SearchInput placeholder="Filter keys..." /></div>
-          <NumberInput defaultValue={24} suffix="px" min={0} max={64} />
-        </div>
-      </div>
-    ),
+    renderDemo: (locale) => <FormFieldValidationDemo locale={locale} />,
   },
   {
     slug: "input-group",
@@ -527,14 +487,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Unified optical input frame combining prefix, suffix, and embedded action button.",
     descriptionVi: "Khung nhập hợp nhất ghép tiền tố, hậu tố đơn vị và nút hành động.",
     code: `<InputGroup prefix="https://" suffix=".prism.dev" defaultValue="studio" />`,
-    renderDemo: () => (
-      <InputGroup
-        prefix="https://"
-        suffix=".prism.dev"
-        defaultValue="optics"
-        action={<Button size="xs" variant="primary">Bind</Button>}
-      />
-    ),
+    renderDemo: (locale) => <InputGroupDemo locale={locale} />,
   },
   {
     slug: "otp-input",
@@ -753,16 +706,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Floating modal dialog with frosted backdrop blur and specular chamfered edge.",
     descriptionVi: "Hộp thoại nổi với lớp nền làm mờ và viền phản sáng specular.",
     code: `<Dialog title="Optical Calibration" trigger={<Button>Open</Button>}>...</Dialog>`,
-    renderDemo: () => (
-      <Dialog
-        title="Optical Calibration"
-        description="Floating modal inheriting active material tokens and specular lighting."
-        trigger={<Button variant="primary" size="sm">Open Optical Dialog</Button>}
-        footer={<Button variant="glass" size="sm">Done</Button>}
-      >
-        <LiquidProgressBar value={94} label="Contrast Score" tone="success" />
-      </Dialog>
-    ),
+    renderDemo: (locale) => <DialogDemo locale={locale} />,
   },
   {
     slug: "alert-dialog",
@@ -774,24 +718,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Modal confirmation dialog with 4 semantic tones (default, info, warning, danger).",
     descriptionVi: "Hộp thoại xác nhận hành động quan trọng với 4 sắc thái ngữ nghĩa.",
     code: `<AlertDialog tone="danger" title="Reset Light Rig?" description="Restores default tokens." trigger={<Button variant="danger">Reset</Button>} />`,
-    renderDemo: () => (
-      <div className="flex flex-wrap gap-2">
-        <AlertDialog
-          tone="danger"
-          title="Reset Optical Workspace?"
-          description="This will restore all 5 material overrides back to factory calibration."
-          confirmLabel="Reset Now"
-          trigger={<Button variant="danger" size="sm">Danger Confirm</Button>}
-        />
-        <AlertDialog
-          tone="info"
-          title="Sync Registry Metadata"
-          description="Regenerate all 101 shadcn-compatible registry JSON payloads."
-          confirmLabel="Sync"
-          trigger={<Button variant="glass" size="sm">Info Confirm</Button>}
-        />
-      </div>
-    ),
+    renderDemo: (locale) => <AlertDialogDemo locale={locale} />,
   },
   {
     slug: "sheet",
@@ -902,11 +829,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Compact frosted tooltip powered by @base-ui/react/tooltip.",
     descriptionVi: "Chú giải nhỏ gọn kính mờ xây dựng trên @base-ui/react/tooltip.",
     code: `<Tooltip content="60fps specular highlight"><Button>Hover me</Button></Tooltip>`,
-    renderDemo: () => (
-      <Tooltip content="60fps pointer-reactive specular highlight">
-        <Button variant="outline" size="sm">Hover for Tooltip</Button>
-      </Tooltip>
-    ),
+    renderDemo: (locale) => <TooltipDemo locale={locale} />,
   },
   {
     slug: "dropdown-menu",
@@ -918,16 +841,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Keyboard-navigable optical dropdown menu with shortcuts and destructive items.",
     descriptionVi: "Trình đơn thả xuống hỗ trợ phím tắt, điều hướng bàn phím và mục cảnh báo.",
     code: `<DropdownMenu trigger={<Button>Actions</Button>} items={items} />`,
-    renderDemo: () => (
-      <DropdownMenu
-        trigger={<Button variant="glass" size="sm">Surface Actions ▾</Button>}
-        items={[
-          { id: "copy", label: "Copy Registry URL", shortcut: "⌘C" },
-          { id: "light", label: "Calibrate Light Rig", shortcut: "⌘L" },
-          { id: "del", label: "Clear Cache", danger: true },
-        ]}
-      />
-    ),
+    renderDemo: (locale) => <DropdownMenuDemo locale={locale} />,
   },
   {
     slug: "context-menu",
@@ -951,14 +865,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Raycast-inspired instant command filter palette with keyboard shortcuts.",
     descriptionVi: "Bảng lệnh tìm kiếm tức thì phong cách Raycast kèm phím tắt.",
     code: `<CommandPalette items={commands} />`,
-    renderDemo: () => (
-      <CommandPalette
-        items={[
-          { id: "1", label: "Add OpticalCard", description: "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json", shortcut: "⌘1", onSelect: () => {} },
-          { id: "2", label: "Launch MCP Server", description: "prism-ui mcp", shortcut: "⌘M", onSelect: () => {} },
-        ]}
-      />
-    ),
+    renderDemo: (locale) => <CommandPaletteDemo locale={locale} />,
   },
 
   // Navigation & Layout
@@ -1688,27 +1595,7 @@ export const SHOWCASE_UI_ITEMS: readonly ShowcaseItem[] = [
     description: "Calm material-aware empty state pedestal with role='status', clear guidance, and primary/secondary actions.",
     descriptionVi: "Khung trạng thái trống thoáng đãng chuẩn role='status', bệ icon quang học và nút khôi phục bộ lọc.",
     code: `<EmptyState title="No matches" description="Try another query." action={<Button>Reset</Button>} />`,
-    renderDemo: (locale) => (
-      <EmptyState
-        compact
-        icon={<SearchIcon size={18} />}
-        title={
-          locale === "vi"
-            ? "Không tìm thấy thành phần phù hợp"
-            : "No optical components matched"
-        }
-        description={
-          locale === "vi"
-            ? "Thử xóa từ khóa hoặc chuyển sang nhóm vật liệu khác."
-            : "Clear your query or switch to another material group."
-        }
-        action={
-          <Button size="xs" variant="primary">
-            {locale === "vi" ? "Xóa bộ lọc" : "Reset filters"}
-          </Button>
-        }
-      />
-    ),
+    renderDemo: (locale) => <EmptyStateDemo locale={locale} />,
   },
   {
     slug: "adaptive-surface",
@@ -1974,5 +1861,487 @@ function SlideToConfirmDemo({ locale }: { locale: "en" | "vi" }) {
         onReset={() => setConfirmed(false)}
       />
     </div>
+  );
+}
+
+
+function PrismProviderDemo({ locale }: { locale: "en" | "vi" }) {
+  const order = ["ceramic", "liquid-glass", "anodized", "obsidian"] as const;
+  const [idx, setIdx] = React.useState(0);
+  const active = order[idx];
+  return (
+    <PrismProvider target="self" theme={active} defaultMode={active === "obsidian" ? "dark" : "light"}>
+      <div className="prism-canvas flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
+        <div>
+          <p className="text-xs font-semibold text-[var(--prism-fg)]">
+            {locale === "vi" ? `Vùng cô lập: ${active}` : `Scoped stage: ${active}`}
+          </p>
+          <p className="text-[11px] text-[var(--prism-muted)]">
+            target=&quot;self&quot;
+          </p>
+        </div>
+        <Button size="xs" variant="primary" onClick={() => setIdx((i) => (i + 1) % order.length)}>
+          {locale === "vi" ? "Đổi vật liệu cục bộ" : "Cycle Scoped Material"}
+        </Button>
+      </div>
+    </PrismProvider>
+  );
+}
+
+function ButtonVariantsDemo({ locale }: { locale: "en" | "vi" }) {
+  const [lastVariant, setLastVariant] = React.useState<string>("");
+  const [clicks, setClicks] = React.useState(0);
+  const trigger = (variant: string) => {
+    setLastVariant(variant);
+    setClicks((c) => c + 1);
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Button variant="primary" size="sm" onClick={() => trigger("primary")}>Primary</Button>
+        <Button variant="glass" size="sm" onClick={() => trigger("glass")}>Glass</Button>
+        <Button variant="soft" size="sm" onClick={() => trigger("soft")}>Soft</Button>
+        <Button variant="outline" size="sm" onClick={() => trigger("outline")}>Outline</Button>
+        <Button variant="ghost" size="sm" onClick={() => trigger("ghost")}>Ghost</Button>
+        <Button variant="danger" size="sm" onClick={() => trigger("danger")}>Danger</Button>
+      </div>
+      <div className="flex items-center justify-between gap-2 text-xs text-[var(--prism-muted)]">
+        <span className="prism-mono">
+          {lastVariant
+            ? locale === "vi"
+              ? `Đã bấm: ${lastVariant} (×${clicks})`
+              : `Triggered: ${lastVariant} (×${clicks})`
+            : locale === "vi"
+              ? "Nhấn bất kỳ biến thể nào để thử"
+              : "Click any variant to test"}
+        </span>
+        {clicks > 0 ? (
+          <button
+            type="button"
+            onClick={() => {
+              setLastVariant("");
+              setClicks(0);
+            }}
+            className="prism-focus-ring cursor-pointer underline hover:text-[var(--prism-fg)]"
+          >
+            {locale === "vi" ? "Đặt lại" : "Reset"}
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function IconButtonDemo({ locale }: { locale: "en" | "vi" }) {
+  const [active, setActive] = React.useState("sparkle");
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center gap-2.5">
+        <IconButton
+          aria-label="Primary sparkle"
+          aria-pressed={active === "sparkle"}
+          variant={active === "sparkle" ? "primary" : "glass"}
+          onClick={() => setActive("sparkle")}
+        >
+          <SparklesIcon size={16} />
+        </IconButton>
+        <IconButton
+          aria-label="Glass zap"
+          aria-pressed={active === "zap"}
+          variant={active === "zap" ? "primary" : "glass"}
+          onClick={() => setActive("zap")}
+        >
+          <ZapIcon size={16} />
+        </IconButton>
+        <IconButton
+          aria-label="Soft trend"
+          aria-pressed={active === "trend"}
+          variant={active === "trend" ? "primary" : "soft"}
+          onClick={() => setActive("trend")}
+        >
+          <TrendUpIcon size={16} />
+        </IconButton>
+        <IconButton
+          aria-label="Outline search"
+          aria-pressed={active === "search"}
+          variant={active === "search" ? "primary" : "outline"}
+          onClick={() => setActive("search")}
+        >
+          <SearchIcon size={16} />
+        </IconButton>
+      </div>
+      <span className="prism-mono text-xs text-[var(--prism-muted)]">
+        {locale === "vi" ? `Công cụ: ${active}` : `Active tool: ${active}`}
+      </span>
+    </div>
+  );
+}
+
+function FormFieldValidationDemo({ locale }: { locale: "en" | "vi" }) {
+  const [passphrase, setPassphrase] = React.useState("short");
+  const [blurPx, setBlurPx] = React.useState(24);
+  const [error, setError] = React.useState("");
+  const [saved, setSaved] = React.useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passphrase.trim().length < 12) {
+      setError(
+        locale === "vi"
+          ? "Cần tối thiểu 12 ký tự (hiện có " + passphrase.trim().length + ")."
+          : "Minimum 12 characters required (currently " + passphrase.trim().length + ").",
+      );
+      setSaved("");
+      return;
+    }
+    setError("");
+    setSaved(
+      locale === "vi"
+        ? `Đã xác nhận mẫu cục bộ (blur ${blurPx}px).`
+        : `Confirmed local demo profile (${blurPx}px blur).`,
+    );
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <FormField
+        label={locale === "vi" ? "Mật khẩu Studio (Demo)" : "Studio Passphrase (Demo)"}
+        description={locale === "vi" ? "Tối thiểu 12 ký tự" : "Minimum 12 characters"}
+        error={error}
+        required
+      >
+        <PasswordInput
+          value={passphrase}
+          onChange={(e) => {
+            setPassphrase(e.target.value);
+            if (error && e.target.value.trim().length >= 12) setError("");
+          }}
+        />
+      </FormField>
+      <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex-1"><SearchInput placeholder="Filter keys..." /></div>
+        <NumberInput value={blurPx} onValueChange={setBlurPx} suffix="px" min={0} max={64} />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Button type="submit" size="xs" variant="primary">
+            {locale === "vi" ? "Kiểm tra & Lưu mẫu" : "Validate & Save Demo"}
+          </Button>
+          <Button
+            type="button"
+            size="xs"
+            variant="ghost"
+            onClick={() => {
+              setPassphrase("short");
+              setBlurPx(24);
+              setError("");
+              setSaved("");
+            }}
+          >
+            {locale === "vi" ? "Đặt lại" : "Reset"}
+          </Button>
+        </div>
+        {saved ? <span className="text-xs font-medium text-[var(--prism-success)]">{saved}</span> : null}
+      </div>
+    </form>
+  );
+}
+
+function InputGroupDemo({ locale }: { locale: "en" | "vi" }) {
+  const [slug, setSlug] = React.useState("optics");
+  const [bound, setBound] = React.useState<string>("");
+  const [err, setErr] = React.useState<string>("");
+
+  const handleBind = () => {
+    const clean = slug.trim().toLowerCase();
+    if (!/^[a-z0-9-]{3,24}$/.test(clean)) {
+      setErr(
+        locale === "vi"
+          ? "Chỉ dùng a-z, 0-9, dấu gạch ngang (3-24 ký tự)."
+          : "Use 3-24 lowercase letters, digits, or hyphens.",
+      );
+      return;
+    }
+    setErr("");
+    setBound(`https://${clean}.prism.dev`);
+  };
+
+  return (
+    <div className="flex flex-col gap-2">
+      <InputGroup
+        prefix="https://"
+        suffix=".prism.dev"
+        value={slug}
+        onChange={(e) => {
+          setSlug(e.target.value);
+          if (err) setErr("");
+        }}
+        action={
+          <Button size="xs" variant="primary" onClick={handleBind}>
+            {locale === "vi" ? "Gắn mẫu" : "Bind"}
+          </Button>
+        }
+      />
+      {err ? <p className="text-xs text-[var(--prism-danger)]">{err}</p> : null}
+      {bound ? (
+        <div className="flex items-center justify-between gap-2 text-xs text-[var(--prism-success)]">
+          <span className="prism-mono">{bound} (demo)</span>
+          <button
+            type="button"
+            onClick={() => {
+              setSlug("optics");
+              setBound("");
+              setErr("");
+            }}
+            className="prism-focus-ring cursor-pointer text-[var(--prism-muted)] underline hover:text-[var(--prism-fg)]"
+          >
+            {locale === "vi" ? "Đặt lại" : "Reset"}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function DialogDemo({ locale }: { locale: "en" | "vi" }) {
+  const [open, setOpen] = React.useState(false);
+  const [applied, setApplied] = React.useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        title={locale === "vi" ? "Hiệu chỉnh Quang học (Demo)" : "Optical Calibration (Demo)"}
+        description={
+          locale === "vi"
+            ? "Hộp thoại đồng bộ vật liệu hiện tại, đóng bằng Escape hoặc nút xác nhận."
+            : "Floating modal inheriting active material tokens. Close with Escape or actions below."
+        }
+        trigger={
+          <Button variant="primary" size="sm">
+            {locale === "vi" ? "Mở Hộp thoại Quang học" : "Open Optical Dialog"}
+          </Button>
+        }
+        footer={
+          <>
+            <Button variant="outline" size="sm" onClick={() => setOpen(false)}>
+              {locale === "vi" ? "Hủy" : "Cancel"}
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                setApplied(true);
+                setOpen(false);
+              }}
+            >
+              {locale === "vi" ? "Áp dụng" : "Apply"}
+            </Button>
+          </>
+        }
+      >
+        <LiquidProgressBar value={94} label="Contrast Score" tone="success" />
+      </Dialog>
+      {applied ? (
+        <div className="flex items-center gap-2 text-xs">
+          <Badge variant="success">{locale === "vi" ? "Đã áp dụng" : "Applied"}</Badge>
+          <button
+            type="button"
+            onClick={() => setApplied(false)}
+            className="prism-focus-ring cursor-pointer text-[var(--prism-muted)] underline"
+          >
+            {locale === "vi" ? "Đặt lại" : "Reset"}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function AlertDialogDemo({ locale }: { locale: "en" | "vi" }) {
+  const [status, setStatus] = React.useState<string>("");
+  return (
+    <div className="flex flex-col gap-2.5">
+      <div className="flex flex-wrap gap-2">
+        <AlertDialog
+          tone="danger"
+          title={locale === "vi" ? "Đặt lại không gian mẫu?" : "Reset Optical Workspace?"}
+          description={
+            locale === "vi"
+              ? "Chỉ ảnh hưởng trạng thái demo cục bộ, không xóa dữ liệu thật."
+              : "Affects local demo state only — restores calibration overrides."
+          }
+          confirmLabel={locale === "vi" ? "Đặt lại ngay" : "Reset Now"}
+          onConfirm={() => setStatus(locale === "vi" ? "Đã đặt lại cục bộ" : "Workspace reset (local)")}
+          trigger={<Button variant="danger" size="sm">Danger Confirm</Button>}
+        />
+        <AlertDialog
+          tone="info"
+          title={locale === "vi" ? "Đồng bộ Metadata (Demo)" : "Sync Registry Metadata (Demo)"}
+          description={
+            locale === "vi"
+              ? "Mô phỏng kiểm tra 118 mục registry cục bộ."
+              : "Simulate verifying 118 shadcn-compatible registry payloads locally."
+          }
+          confirmLabel="Sync"
+          onConfirm={() => setStatus(locale === "vi" ? "Đã kiểm tra 118 mục (demo)" : "118 items verified (demo)")}
+          trigger={<Button variant="glass" size="sm">Info Confirm</Button>}
+        />
+      </div>
+      {status ? (
+        <div className="flex items-center justify-between gap-2 text-xs text-[var(--prism-fg-secondary)]">
+          <span>{status}</span>
+          <button
+            type="button"
+            onClick={() => setStatus("")}
+            className="prism-focus-ring cursor-pointer text-[var(--prism-muted)] underline"
+          >
+            {locale === "vi" ? "Hoàn tác" : "Undo"}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function TooltipDemo({ locale }: { locale: "en" | "vi" }) {
+  const [pinned, setPinned] = React.useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Tooltip content="60fps pointer-reactive specular highlight">
+        <Button
+          variant="outline"
+          size="sm"
+          aria-pressed={pinned}
+          onClick={() => setPinned((p) => !p)}
+        >
+          {locale === "vi" ? "Di chuột hoặc nhấn thử" : "Hover or Click for Tooltip"}
+        </Button>
+      </Tooltip>
+      {pinned ? (
+        <span className="prism-mono text-xs text-[var(--prism-accent)]">
+          {locale === "vi" ? "60fps phản sáng theo con trỏ" : "60fps pointer-reactive specular"}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+function DropdownMenuDemo({ locale }: { locale: "en" | "vi" }) {
+  const [lastAction, setLastAction] = React.useState<string>("");
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <DropdownMenu
+        trigger={<Button variant="glass" size="sm">Surface Actions ▾</Button>}
+        items={[
+          {
+            id: "copy",
+            label: "Copy Registry URL",
+            shortcut: "⌘C",
+            onSelect: () => setLastAction(locale === "vi" ? "Đã chọn: Chép URL" : "Selected: Copy URL"),
+          },
+          {
+            id: "light",
+            label: "Calibrate Light Rig",
+            shortcut: "⌘L",
+            onSelect: () => setLastAction(locale === "vi" ? "Đã chọn: Cân sáng" : "Selected: Calibrate Light"),
+          },
+          {
+            id: "del",
+            label: "Clear Cache",
+            danger: true,
+            onSelect: () => setLastAction(locale === "vi" ? "Đã xóa bộ đệm mẫu" : "Cleared local demo cache"),
+          },
+        ]}
+      />
+      {lastAction ? (
+        <span className="prism-mono text-xs text-[var(--prism-accent)]">{lastAction}</span>
+      ) : null}
+    </div>
+  );
+}
+
+function CommandPaletteDemo({ locale }: { locale: "en" | "vi" }) {
+  const [executed, setExecuted] = React.useState<string>("");
+  return (
+    <div className="flex flex-col gap-2.5">
+      <CommandPalette
+        items={[
+          {
+            id: "1",
+            label: "Add OpticalCard",
+            description: "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json",
+            shortcut: "⌘1",
+            onSelect: () => setExecuted("npx shadcn@latest add .../optical-card.json"),
+          },
+          {
+            id: "2",
+            label: "Launch MCP Server",
+            description: "prism-ui mcp",
+            shortcut: "⌘M",
+            onSelect: () => setExecuted("prism-ui mcp (stdio JSON-RPC 2.0)"),
+          },
+        ]}
+      />
+      {executed ? (
+        <div className="flex items-center justify-between gap-2 text-xs text-[var(--prism-fg-secondary)]">
+          <span className="prism-mono truncate">
+            {locale === "vi" ? "Đã chạy mẫu: " : "Executed (demo): "}
+            {executed}
+          </span>
+          <button
+            type="button"
+            onClick={() => setExecuted("")}
+            className="prism-focus-ring shrink-0 cursor-pointer text-[var(--prism-muted)] underline"
+          >
+            {locale === "vi" ? "Xóa" : "Clear"}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function EmptyStateDemo({ locale }: { locale: "en" | "vi" }) {
+  const [restored, setRestored] = React.useState(false);
+  if (restored) {
+    return (
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-[var(--prism-fg)]">
+            {locale === "vi" ? "3 mục mẫu đã được khôi phục" : "3 sample items restored"}
+          </span>
+          <Button size="xs" variant="outline" onClick={() => setRestored(false)}>
+            {locale === "vi" ? "Xóa để xem trạng thái trống" : "Clear to EmptyState"}
+          </Button>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <Badge variant="glass">OpticalCard</Badge>
+          <Badge variant="glass">SpatialToolbar</Badge>
+          <Badge variant="glass">GlassInspector</Badge>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <EmptyState
+      compact
+      icon={<SearchIcon size={18} />}
+      title={
+        locale === "vi"
+          ? "Không tìm thấy thành phần phù hợp"
+          : "No optical components matched"
+      }
+      description={
+        locale === "vi"
+          ? "Nhấn khôi phục để hiển thị lại danh sách mẫu."
+          : "Click reset to restore sample optical components."
+      }
+      action={
+        <Button size="xs" variant="primary" onClick={() => setRestored(true)}>
+          {locale === "vi" ? "Khôi phục danh sách" : "Reset filters"}
+        </Button>
+      }
+    />
   );
 }

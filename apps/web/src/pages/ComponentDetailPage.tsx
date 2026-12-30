@@ -1,3 +1,4 @@
+import * as React from "react";
 import {
   AdaptiveSurface,
   ArrowRightIcon,
@@ -8,6 +9,7 @@ import {
   CopyField,
   LayersIcon,
   MaterialPicker,
+  OpticalSegmentedControl,
   Switch,
   TerminalIcon,
   usePrism,
@@ -43,8 +45,18 @@ interface ComponentDetailPageProps {
 }
 
 export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) {
-  const { mode, toggleMode, reducedTransparency, setReducedTransparency } = usePrism();
+  const {
+    theme,
+    setTheme,
+    mode,
+    setMode,
+    toggleMode,
+    reducedTransparency,
+    setReducedTransparency,
+  } = usePrism();
   const { navigate, hrefFor } = useRouter();
+  const [resetEpoch, setResetEpoch] = React.useState(0);
+  const [codeMode, setCodeMode] = React.useState<"synced" | "snippet">("synced");
 
   const index = SHOWCASE_ALL_ITEMS.findIndex((i) => i.slug === slug);
   const item = index >= 0 ? SHOWCASE_ALL_ITEMS[index] : undefined;
@@ -70,6 +82,16 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
 
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `prism-ui add ${item.slug}`;
+
+  const syncedCode = `<PrismProvider\n  defaultTheme="${theme}"\n  defaultMode="${mode}"${reducedTransparency ? "\n  defaultReducedTransparency" : ""}\n>\n  ${item.code.replace(/\n/g, "\n  ")}\n</PrismProvider>`;
+  const displayedCode = codeMode === "synced" ? syncedCode : item.code;
+
+  const handleResetPlayground = () => {
+    setTheme("liquid-glass");
+    setMode("light");
+    setReducedTransparency(false);
+    setResetEpoch((n) => n + 1);
+  };
 
   const parentRoute = item.group === "block" ? "/blocks" : "/components";
   const parentLabel =
@@ -153,20 +175,38 @@ export function ComponentDetailPage({ slug, locale }: ComponentDetailPageProps) 
                   ? "Sáng → Tối"
                   : "Light → Dark"}
             </Button>
+            <Button size="xs" variant="ghost" onClick={handleResetPlayground}>
+              {locale === "vi" ? "Đặt lại" : "Reset"}
+            </Button>
           </div>
         </div>
 
-        <div className="prism-canvas flex min-h-48 w-full min-w-0 items-center justify-center p-6 sm:p-8">
+        <div
+          key={`${item.slug}-${resetEpoch}`}
+          className="prism-canvas flex min-h-48 w-full min-w-0 items-center justify-center p-6 sm:p-8"
+        >
           <div className="w-full min-w-0">{item.renderDemo(locale)}</div>
         </div>
       </section>
 
-      {/* Usage Example on stable matte reading surface */}
+      {/* Usage Example on stable matte reading surface — live-synced with playground controls */}
       <section className="flex flex-col gap-3">
-        <h2 className="prism-display text-xl font-semibold text-[var(--prism-fg)]">
-          {locale === "vi" ? "Ví dụ sử dụng (React JSX)" : "Usage Example"}
-        </h2>
-        <CodeBlock code={item.code} language="tsx" filename={`${item.slug}.tsx`} />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="prism-display text-xl font-semibold text-[var(--prism-fg)]">
+            {locale === "vi" ? "Ví dụ sử dụng (đồng bộ trực tiếp)" : "Usage Example (live-synced)"}
+          </h2>
+          <OpticalSegmentedControl
+            size="sm"
+            value={codeMode}
+            onValueChange={(next) => setCodeMode(next)}
+            ariaLabel={locale === "vi" ? "Chế độ hiển thị mã" : "Code view mode"}
+            options={[
+              { value: "synced", label: locale === "vi" ? "Kèm Provider" : "With Provider" },
+              { value: "snippet", label: "JSX" },
+            ]}
+          />
+        </div>
+        <CodeBlock code={displayedCode} language="tsx" filename={`${item.slug}.tsx`} />
       </section>
 
       {/* Install & Dependencies on calm solid reading surfaces */}

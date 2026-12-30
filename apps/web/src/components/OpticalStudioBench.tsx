@@ -24,6 +24,7 @@ interface OpticalStudioBenchProps {
   onToggleSplit: () => void;
   showLens: boolean;
   onToggleLens: () => void;
+  resetSignal?: number;
 }
 
 const MATERIAL_OPTICS_SPEC: Record<
@@ -144,6 +145,7 @@ export function OpticalStudioBench({
   onToggleSplit,
   showLens,
   onToggleLens,
+  resetSignal = 0,
 }: OpticalStudioBenchProps) {
   const {
     theme,
@@ -162,6 +164,13 @@ export function OpticalStudioBench({
   const [exposureMode, setExposureMode] = React.useState<"auto" | "studio" | "raw">("studio");
   const [causticRim, setCausticRim] = React.useState(true);
   const [calibrated, setCalibrated] = React.useState(false);
+
+  React.useEffect(() => {
+    if (resetSignal === 0) return;
+    setExposureMode("studio");
+    setCausticRim(true);
+    setCalibrated(false);
+  }, [resetSignal]);
 
   const spec = MATERIAL_OPTICS_SPEC[theme];
   const isDark = mode === "dark";
@@ -214,6 +223,13 @@ export function OpticalStudioBench({
   return (
     <div
       ref={stageRef}
+      onPointerDown={(e) => {
+        if ((e.target as HTMLElement).closest("button, input, [role='toolbar'], [data-specimen-bar='true']")) {
+          return;
+        }
+        setDragging(true);
+        updateLightFromClient(e.clientX, e.clientY);
+      }}
       onPointerMove={(e) => {
         if (!dragging) return;
         updateLightFromClient(e.clientX, e.clientY);
@@ -748,8 +764,13 @@ export function OpticalStudioBench({
       {/* Bottom Floating Live Component Specimen Bar — Real Prism UI Controls over the Optical Plane */}
       <div
         data-specimen-bar="true"
-        className="relative z-20 px-3 pb-3 sm:px-4 sm:pb-4"
+        className="relative z-20 flex flex-col gap-1.5 px-3 pb-3 sm:px-4 sm:pb-4"
       >
+        <p className="prism-mono text-center text-[11px] text-[var(--prism-muted)]">
+          {locale === "vi"
+            ? "Mẹo: kéo điểm sáng, nhấn vào sân khấu hoặc dùng phím mũi tên để đổi hướng ánh sáng."
+            : "Tip: drag the key light emitter, tap the stage, or use arrow keys to move light."}
+        </p>
         <AdaptiveSurface
           surfaceRole="optical"
           specular
