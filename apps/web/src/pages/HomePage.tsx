@@ -3,28 +3,36 @@ import {
   AmbientWeatherGlass,
   ApertureIcon,
   ArrowRightIcon,
+  AvatarGroup,
   Badge,
   BentoSpotlightGrid,
   Button,
   CeramicToggle,
-  CheckIcon,
   CompassIcon,
-  CopyIcon,
+  CopyField,
   CpuIcon,
   FloatingCommandOrb,
   GridIcon,
   HomeIcon,
+  InlineEdit,
   LayersIcon,
   LightRigControlBar,
   LiquidProgressBar,
   MaterialSwatchLab,
+  NumberStepper,
+  OpticalCallout,
   OpticalCard,
+  OpticalMeter,
+  OpticalSegmentedControl,
+  OpticalSparkline,
   PRISM_THEMES,
+  PrismRating,
   RefractionLens,
   ShieldIcon,
+  SlideToConfirm,
   SlidersIcon,
   SpatialDock,
-  TerminalIcon,
+  StatusDot,
   usePrism,
   type OrbState,
   type PrismTheme,
@@ -113,19 +121,24 @@ const MATERIAL_STAGE_META: Record<
 export function HomePage({ locale, onNavigate }: HomePageProps) {
   const t = COPY[locale];
   const { theme, setTheme, mode, lightVector, playSound } = usePrism();
-  const [copied, setCopied] = React.useState(false);
   const [orbIdx, setOrbIdx] = React.useState(0);
   const [dockActive, setDockActive] = React.useState("optics");
   const [specularEnabled, setSpecularEnabled] = React.useState(true);
+  const [microSeg, setMicroSeg] = React.useState<"pointer" | "ambient" | "fixed">("pointer");
+  const [microBlur, setMicroBlur] = React.useState(18);
+  const [microRating, setMicroRating] = React.useState(5);
+  const [microPublished, setMicroPublished] = React.useState(false);
 
   const installCmd =
     "npx shadcn@latest add https://trungtien-org.github.io/prism-ui/r/optical-card.json";
   const stageMeta = MATERIAL_STAGE_META[theme];
 
-  const handleCopy = () => {
-    void navigator.clipboard?.writeText(installCmd);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+  const compactMaterialLabels: Record<PrismTheme, { en: string; vi: string }> = {
+    "liquid-glass": { en: "Glass", vi: "Kính" },
+    acrylic: { en: "Acrylic", vi: "Mica" },
+    ceramic: { en: "Ceramic", vi: "Gốm" },
+    anodized: { en: "Metal", vi: "Nhôm" },
+    obsidian: { en: "Obsidian", vi: "Đá" },
   };
 
   const bentoItems = React.useMemo(
@@ -165,13 +178,13 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
         eyebrow: "SHADCN READY",
         title:
           locale === "vi"
-            ? "101+ Mục Miễn Phí Chạy Thật Trên shadcn"
-            : "101+ Free Items Ready For shadcn",
+            ? "113+ Mục Miễn Phí Chạy Thật Trên shadcn"
+            : "113+ Free Items Ready For shadcn",
         description:
           locale === "vi"
-            ? "Nhiều gấp 4 lần bộ 21 component và miễn phí hoàn toàn so với kit $99: full-URL registryDependencies và alias @/ sạch sẽ."
-            : "Nearly 5× larger than 21-component kits and 100% MIT open-source vs $99 kits: full-URL registryDependencies with clean @/ alias rewrites.",
-        metric: locale === "vi" ? "101 MỤC" : "101 ITEMS",
+            ? "Nhiều gấp 5 lần bộ 21 component và miễn phí hoàn toàn so với kit $99: full-URL registryDependencies và alias @/ sạch sẽ."
+            : "More than 5× larger than 21-component kits and 100% MIT open-source vs $99 kits: full-URL registryDependencies with clean @/ alias rewrites.",
+        metric: locale === "vi" ? "113 MỤC" : "113 ITEMS",
         span: "1" as const,
         icon: <LayersIcon size={18} />,
       },
@@ -234,37 +247,28 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
           </div>
 
           {/* Copyable shadcn Registry Install Pill (#1 Working Path) */}
-          <div className="flex min-w-0 flex-col gap-2 pt-2">
-            <span className="text-xs font-medium text-[var(--prism-muted)]">
-              {t.hero.installHint}
-            </span>
-            <div className="prism-surface flex w-full max-w-2xl min-w-0 items-center justify-between gap-2 rounded-[var(--prism-radius-md)] px-3 py-2.5 sm:gap-3 sm:px-4">
-              <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
-                <TerminalIcon size={15} className="shrink-0 text-[var(--prism-accent)]" />
-                <code className="prism-mono whitespace-nowrap text-xs font-medium text-[var(--prism-fg)]">
-                  {installCmd}
-                </code>
-              </div>
-              <Button variant="soft" size="xs" onClick={handleCopy} className="shrink-0">
-                {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-                <span>{copied ? t.hero.copied : t.hero.copy}</span>
-              </Button>
-            </div>
+          <div className="flex w-full max-w-2xl min-w-0 flex-col gap-2 pt-2">
+            <CopyField
+              value={installCmd}
+              label={t.hero.installHint}
+              copyLabel={t.hero.copy}
+              copiedLabel={t.hero.copied}
+            />
             <p className="text-xs leading-relaxed text-[var(--prism-muted)]">
               {t.hero.installNote}
             </p>
           </div>
 
-          {/* Instant Value-Prop Proof Strip (Free 101+ shadcn + 3 Exclusive Materials) */}
+          {/* Instant Value-Prop Proof Strip (Free 113+ shadcn + 12 New Micro-Controls) */}
           <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4">
             {[
               {
-                value: "101+",
+                value: "113+",
                 label: locale === "vi" ? "Mục shadcn miễn phí" : "Free shadcn items",
               },
               {
-                value: "3",
-                label: locale === "vi" ? "Vật liệu độc quyền" : "Exclusive materials",
+                value: "12",
+                label: locale === "vi" ? "Vi điều khiển v2.4" : "New v2.4 controls",
               },
               {
                 value: "10/10",
@@ -277,9 +281,9 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
             ].map((stat) => (
               <div
                 key={stat.value}
-                className="prism-surface flex flex-col gap-0.5 rounded-[var(--prism-radius-md)] px-3 py-2.5"
+                className="prism-well flex flex-col gap-0.5 rounded-[var(--prism-radius-md)] px-3 py-2.5"
               >
-                <span className="prism-mono text-base font-bold text-[var(--prism-accent)]">
+                <span className="prism-mono text-base font-bold tabular-nums text-[var(--prism-accent)]">
                   {stat.value}
                 </span>
                 <span className="text-xs leading-snug text-[var(--prism-fg-secondary)]">
@@ -356,15 +360,18 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
             className="relative z-10 flex flex-col gap-5"
           >
             <div className="flex items-center justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <span className="prism-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--prism-accent)]">
                   {locale === "vi" ? stageMeta.eyebrowVi : stageMeta.eyebrowEn}
                 </span>
-                <h2 className="prism-display mt-0.5 text-xl font-semibold text-[var(--prism-fg)]">
-                  {theme} · {mode === "dark" ? (locale === "vi" ? "tối" : "dark") : (locale === "vi" ? "sáng" : "light")}
-                </h2>
+                <div className="mt-0.5 flex items-center gap-2">
+                  <StatusDot status="online" size="sm" />
+                  <h2 className="prism-display truncate text-xl font-semibold text-[var(--prism-fg)]">
+                    {theme} · {mode === "dark" ? (locale === "vi" ? "tối" : "dark") : (locale === "vi" ? "sáng" : "light")}
+                  </h2>
+                </div>
               </div>
-              <Badge variant="glass" dot>
+              <Badge variant="glass" dot className="shrink-0">
                 {locale === "vi" ? stageMeta.metricVi : stageMeta.metricEn}
               </Badge>
             </div>
@@ -422,11 +429,11 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
               />
             </div>
 
-            {/* Instant 1-Click 5-Material Stage Switcher */}
+            {/* Instant 1-Click 5-Material Stage Switcher — always 1 clean symmetric row */}
             <div
               role="group"
               aria-label={locale === "vi" ? "Chuyển nhanh 5 chất liệu" : "Quick switch 5 materials"}
-              className="flex flex-wrap items-center justify-center gap-1.5 border-t border-[var(--prism-border)] pt-3.5"
+              className="grid grid-cols-5 gap-1 border-t border-[var(--prism-border)] pt-3.5"
             >
               {PRISM_THEMES.map((mat) => {
                 const isSelected = mat.id === theme;
@@ -435,18 +442,22 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
                     key={mat.id}
                     type="button"
                     aria-pressed={isSelected}
+                    title={locale === "vi" ? mat.nameVi : mat.name}
                     onClick={() => {
                       playSound(mat.id === "ceramic" ? "ceramic" : "glass");
                       setTheme(mat.id);
                     }}
-                    className={`prism-btn prism-focus-ring inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`prism-btn prism-press-chip prism-touch-target prism-focus-ring inline-flex min-w-0 cursor-pointer items-center justify-center px-1.5 py-1.5 text-xs font-medium transition-colors ${
                       isSelected
                         ? "bg-[var(--prism-accent)] text-[var(--prism-accent-fg)]"
-                        : "bg-[var(--prism-surface-subtle)] text-[var(--prism-fg-secondary)] hover:text-[var(--prism-fg)]"
+                        : "bg-[var(--prism-surface-subtle)] text-[var(--prism-fg-secondary)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--prism-fg)]"
                     }`}
                   >
-                    <span className="prism-mono text-[11px] opacity-80">{mat.index}</span>
-                    <span>{locale === "vi" ? mat.nameVi : mat.name}</span>
+                    <span className="truncate">
+                      {locale === "vi"
+                        ? compactMaterialLabels[mat.id].vi
+                        : compactMaterialLabels[mat.id].en}
+                    </span>
                   </button>
                 );
               })}
@@ -466,6 +477,160 @@ export function HomePage({ locale, onNavigate }: HomePageProps) {
           </p>
         </div>
         <MaterialSwatchLab locale={locale} />
+      </section>
+
+      {/* 12 New Optical Micro-Components (v2.4) */}
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="flex flex-col gap-2">
+            <Badge variant="accent" dot className="w-fit">
+              {locale === "vi" ? "MỚI TRONG v2.4" : "NEW IN v2.4"}
+            </Badge>
+            <h2 className="prism-display text-2xl font-bold leading-[1.22] text-[var(--prism-fg)] sm:text-3xl">
+              {locale === "vi"
+                ? "12 Vi điều khiển Quang học Tinh xảo"
+                : "12 New Optical Micro-Components"}
+            </h2>
+            <p className="max-w-3xl text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
+              {locale === "vi"
+                ? "Trải nghiệm trực tiếp các điều khiển xúc giác mới: pill trượt GPU, bộ đếm giữ lâu, kéo xác nhận 1:1, sparkline tương tác, thước đo 3 ngưỡng và hơn thế nữa."
+                : "Interact with every tactile control live: GPU sliding pill, hold-to-repeat stepper, 1:1 slide-to-confirm, interactive sparkline, 3-zone capacity meter, and more."}
+            </p>
+          </div>
+          <Button variant="glass" size="sm" onClick={() => onNavigate("components")}>
+            {locale === "vi" ? "Xem cả 113 mục" : "Browse all 113 items"}
+            <ArrowRightIcon size={14} />
+          </Button>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <OpticalCard className="flex min-w-0 flex-col justify-between gap-4">
+            <div className="space-y-1">
+              <span className="prism-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--prism-accent)]">
+                OpticalSegmentedControl
+              </span>
+              <p className="text-xs text-[var(--prism-muted)]">
+                {locale === "vi" ? "Pill trượt thuần transform trên GPU" : "GPU transform-only sliding optical pill"}
+              </p>
+            </div>
+            <OpticalSegmentedControl
+              size="sm"
+              fullWidth
+              value={microSeg}
+              onValueChange={setMicroSeg}
+              options={[
+                { value: "pointer", label: locale === "vi" ? "Chuột" : "Pointer" },
+                { value: "ambient", label: locale === "vi" ? "Quỹ đạo" : "Ambient" },
+                { value: "fixed", label: locale === "vi" ? "Cố định" : "Fixed" },
+              ]}
+            />
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <StatusDot status="online" label={locale === "vi" ? "Trực tuyến" : "Online"} />
+              <StatusDot status="syncing" label={locale === "vi" ? "Đang đồng bộ" : "Syncing"} />
+              <StatusDot status="away" label={locale === "vi" ? "Tạm vắng" : "Away"} />
+            </div>
+          </OpticalCard>
+
+          <OpticalCard className="flex min-w-0 flex-col justify-between gap-4">
+            <div className="space-y-1">
+              <span className="prism-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--prism-accent)]">
+                NumberStepper & PrismRating
+              </span>
+              <p className="text-xs text-[var(--prism-muted)]">
+                {locale === "vi" ? "Nhấn giữ tăng nhanh & đánh giá phím" : "Hold-to-repeat & keyboard star rating"}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <NumberStepper
+                value={microBlur}
+                onValueChange={setMicroBlur}
+                min={0}
+                max={32}
+                step={2}
+                unit="px"
+                label="Blur Radius"
+              />
+              <PrismRating
+                value={microRating}
+                onValueChange={setMicroRating}
+                showValue
+                size="sm"
+              />
+            </div>
+            <InlineEdit
+              defaultValue={locale === "vi" ? "Studio Ánh Sáng v2.4" : "Optical Studio v2.4"}
+              ariaLabel={locale === "vi" ? "Chỉnh sửa tiêu đề" : "Edit workspace title"}
+            />
+          </OpticalCard>
+
+          <OpticalCard className="flex min-w-0 flex-col justify-between gap-4">
+            <div className="space-y-1">
+              <span className="prism-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--prism-accent)]">
+                OpticalSparkline & OpticalMeter
+              </span>
+              <p className="text-xs text-[var(--prism-muted)]">
+                {locale === "vi" ? "Rê chuột kiểm tra điểm & 3 vùng ngưỡng" : "Scrubbable trend & 3-zone capacity"}
+              </p>
+            </div>
+            <OpticalSparkline
+              data={[
+                { value: 18, label: "09:00" },
+                { value: 24, label: "10:00" },
+                { value: 21, label: "11:00" },
+                { value: 16, label: "12:00" },
+                { value: 14, label: "13:00" },
+                { value: 19, label: "14:00" },
+                { value: 12, label: "15:00" },
+              ]}
+              width={260}
+              height={44}
+              valueFormatter={(v) => `${v}ms`}
+            />
+            <OpticalMeter
+              value={Math.min(100, Math.round((microBlur / 32) * 100))}
+              label={locale === "vi" ? "Cường độ khúc xạ" : "Refraction load"}
+              size="sm"
+              segmented
+            />
+          </OpticalCard>
+
+          <OpticalCard className="flex min-w-0 flex-col justify-between gap-4 md:col-span-2 lg:col-span-3">
+            <div className="grid items-center gap-4 lg:grid-cols-12">
+              <div className="min-w-0 lg:col-span-5">
+                <OpticalCallout
+                  tone="info"
+                  title={locale === "vi" ? "Ghi chú kiến trúc quang học" : "Optical craft guarantee"}
+                >
+                  {locale === "vi"
+                    ? "Mọi thành phần đều dùng token --prism-*, giữ 10/10 WCAG AA và 0 phụ thuộc nặng."
+                    : "Zero heavy deps, full --prism-* token fidelity, and 10/10 WCAG AA contrast."}
+                </OpticalCallout>
+              </div>
+              <div className="flex min-w-0 flex-wrap items-center justify-center gap-4 lg:col-span-3">
+                <AvatarGroup
+                  max={4}
+                  items={[
+                    { alt: "Linh Tran", status: "online" },
+                    { alt: "Minh Nguyen", status: "busy" },
+                    { alt: "An Pham", status: "away" },
+                    { alt: "Huy Le", status: "online" },
+                    { alt: "Sora Sato", status: "offline" },
+                    { alt: "Kai Ito", status: "online" },
+                  ]}
+                />
+              </div>
+              <div className="flex min-w-0 justify-end lg:col-span-4">
+                <SlideToConfirm
+                  label={locale === "vi" ? "Trượt để phát hành v2.4" : "Slide to publish v2.4"}
+                  confirmedLabel={locale === "vi" ? "Đã xác nhận v2.4" : "Published v2.4"}
+                  confirmed={microPublished}
+                  onConfirm={() => setMicroPublished(true)}
+                  onReset={() => setMicroPublished(false)}
+                />
+              </div>
+            </div>
+          </OpticalCard>
+        </div>
       </section>
 
       {/* Light Rig & Interactive Refraction Preview */}

@@ -13,7 +13,7 @@ import {
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "prism-ui-mcp",
-  version: "2.3.0",
+  version: "2.4.0",
 };
 
 const BASE_ITEM_NAMES = new Set([
@@ -102,7 +102,7 @@ const MATERIALS_AND_TOKENS_PAYLOAD = {
       id: "acrylic",
       name: "Acrylic",
       optics: "Architectural frosted PMMA mica slab with fine micro-noise diffusion",
-      blur: "16px",
+      blur: "18px",
       cardRadius: "14px",
       lightAccent: "#4f46e5",
       darkAccent: "#818cf8",
@@ -154,13 +154,20 @@ const MATERIALS_AND_TOKENS_PAYLOAD = {
     "--prism-light-angle",
     "--prism-light-intensity",
     "--prism-blur",
+    "--prism-inset-pad",
+    "--prism-radius-inner",
+    "--prism-radius-inner-sm",
   ],
   primitives: [
     ".prism-canvas",
     ".prism-surface",
     ".prism-surface-elevated",
     ".prism-specular-card",
+    ".prism-well",
     ".prism-inset",
+    ".prism-fold",
+    ".prism-popup-surface",
+    ".prism-touch-target",
     ".prism-interactive",
     ".prism-refract-lens",
   ],

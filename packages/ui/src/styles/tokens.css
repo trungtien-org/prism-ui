@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Prism UI — Core Design Tokens & Physical Material Primitives (v2.3)
+   Prism UI — Core Design Tokens & Physical Material Primitives (v2.4)
    Five Distinct Physical Substances:
    Liquid Glass · Frosted Acrylic · Japanese Ceramic · CNC Anodized · Obsidian
    ========================================================================== */
@@ -28,13 +28,20 @@
   --prism-radius-btn: 14px;
   --prism-radius-badge: 9999px;
   --prism-radius-full: 9999px;
+  --prism-inset-pad: 12px;
+  --prism-radius-inner: max(2px, calc(var(--prism-radius-lg) - var(--prism-inset-pad)));
+  --prism-radius-inner-sm: max(2px, calc(var(--prism-radius-md) - 4px));
   --prism-rim-width: 1px;
 
+  /* Canonical Motion Grammar */
+  --prism-duration-fast: 120ms;
+  --prism-duration-base: 180ms;
+  --prism-duration-slow: 280ms;
+  --prism-duration-travel: 420ms;
+  --prism-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --prism-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
   --prism-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --prism-ease-tactile: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --prism-duration-fast: 150ms;
-  --prism-duration-base: 240ms;
-  --prism-duration-slow: 420ms;
+  --prism-ease-tactile: cubic-bezier(0.34, 1.4, 0.64, 1);
 
   /* Semantic Defaults (overridden by active material theme) */
   --prism-bg: #dcebfa;
@@ -109,6 +116,22 @@
   --prism-brush-opacity: 0;
   --prism-chromatic-opacity: 0.45;
   --prism-rim-opacity: 0.88;
+}
+
+/* Native color-scheme synchronization & theme-switching transition guard */
+:root,
+[data-prism-mode="light"] {
+  color-scheme: light;
+}
+
+[data-prism-mode="dark"] {
+  color-scheme: dark;
+}
+
+[data-prism-switching="true"] *,
+[data-prism-switching="true"] *::before,
+[data-prism-switching="true"] *::after {
+  transition: none !important;
 }
 
 /* Prevent accidental horizontal overflow from ambient caustic halos on narrow viewports */
@@ -202,6 +225,12 @@ body {
   border-radius: var(--prism-radius-sm);
 }
 
+.prism-well {
+  background: var(--prism-surface-inset);
+  border: 1px solid transparent;
+  border-radius: var(--prism-radius-inner);
+}
+
 .prism-inset {
   background: var(--prism-surface-inset);
   border: 1px solid var(--prism-border);
@@ -268,22 +297,98 @@ body {
   z-index: 3;
 }
 
-/* Interactive tactile press physics */
+/* Interactive tactile press physics (no hover hit-target shift) */
 .prism-interactive {
   transition:
-    transform var(--prism-duration-fast) var(--prism-ease-spring),
-    box-shadow var(--prism-duration-fast) var(--prism-ease-spring),
-    background-color var(--prism-duration-fast) var(--prism-ease-spring),
-    border-color var(--prism-duration-fast) var(--prism-ease-spring);
+    transform var(--prism-duration-fast) var(--prism-ease-out),
+    box-shadow var(--prism-duration-fast) var(--prism-ease-out),
+    background-color var(--prism-duration-fast) var(--prism-ease-out),
+    border-color var(--prism-duration-fast) var(--prism-ease-out),
+    opacity var(--prism-duration-fast) var(--prism-ease-out);
 }
 
-.prism-interactive:hover:not(:disabled) {
-  border-color: var(--prism-border-strong);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .prism-interactive:hover:not(:disabled) {
+    border-color: var(--prism-border-strong);
+  }
 }
 
-.prism-interactive:active:not(:disabled) {
-  transform: translateY(1px) scale(0.985);
+.prism-interactive:active:not(:disabled),
+.prism-press-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.prism-press-chip:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.prism-press-handle:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.prism-press-none:active:not(:disabled) {
+  transform: none;
+}
+
+/* Minimum 44x44px hit target expansion on coarse touch pointers */
+.prism-touch-target {
+  position: relative;
+}
+
+@media (pointer: coarse) {
+  .prism-touch-target::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: auto;
+  }
+}
+
+/* Layout-shift-free folding disclosure */
+.prism-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--prism-duration-fast) var(--prism-ease-out),
+    opacity var(--prism-duration-fast) var(--prism-ease-out);
+}
+
+.prism-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--prism-duration-slow) var(--prism-ease-glide),
+    opacity var(--prism-duration-base) var(--prism-ease-out);
+}
+
+.prism-fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Asymmetric Dialog / Popover surface transition */
+.prism-popup-surface {
+  transform-origin: center;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--prism-duration-slow) var(--prism-ease-glide),
+    transform var(--prism-duration-slow) var(--prism-ease-glide);
+}
+
+.prism-popup-surface[data-starting-style],
+.prism-popup-surface[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.prism-popup-surface[data-ending-style] {
+  transition:
+    opacity var(--prism-duration-fast) var(--prism-ease-out),
+    transform var(--prism-duration-fast) var(--prism-ease-out);
 }
 
 .prism-focus-ring:focus-visible {
@@ -445,6 +550,21 @@ body {
   }
 }
 
+@keyframes prism-status-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.prism-status-pulse {
+  animation: prism-status-pulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 .prism-animate-breathe {
   animation: prism-orb-breathe 4.4s ease-in-out infinite;
 }
@@ -497,6 +617,13 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .prism-interactive,
+  .prism-press-btn,
+  .prism-press-chip,
+  .prism-press-handle,
+  .prism-fold,
+  .prism-popup-surface,
+  .prism-segmented-pill,
+  .prism-status-pulse,
   .prism-surface,
   .prism-animate-breathe,
   .prism-animate-spin-slow,
@@ -510,7 +637,11 @@ body {
 [data-prism-reduced-motion="true"] .prism-animate-breathe,
 [data-prism-reduced-motion="true"] .prism-animate-spin-slow,
 [data-prism-reduced-motion="true"] .prism-animate-caustic,
-[data-prism-reduced-motion="true"] .prism-skeleton-shimmer {
+[data-prism-reduced-motion="true"] .prism-skeleton-shimmer,
+[data-prism-reduced-motion="true"] .prism-status-pulse,
+[data-prism-reduced-motion="true"] .prism-segmented-pill,
+[data-prism-reduced-motion="true"] .prism-fold,
+[data-prism-reduced-motion="true"] .prism-popup-surface {
   animation: none !important;
   transition-duration: 0.01ms !important;
 }

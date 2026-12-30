@@ -45,8 +45,10 @@ export function Accordion({ items, defaultValue, className }: AccordionProps) {
               />
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>
-          <BaseAccordion.Panel className="px-4 pb-4 text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
-            {item.content}
+          <BaseAccordion.Panel className="overflow-hidden transition-opacity duration-[var(--prism-duration-base)] ease-[var(--prism-ease-out)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0">
+            <div className="px-4 pb-4 text-sm leading-relaxed text-[var(--prism-fg-secondary)]">
+              {item.content}
+            </div>
           </BaseAccordion.Panel>
         </BaseAccordion.Item>
       ))}

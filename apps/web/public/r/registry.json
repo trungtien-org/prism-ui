@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "@trungtien-org/prism-ui",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "homepage": "https://trungtien-org.github.io/prism-ui",
   "items": [
     {
@@ -223,6 +223,23 @@
       ]
     },
     {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "AvatarGroup",
+      "description": "Overlapping optical avatar stack with concentric cutout rings, semantic +N overflow counter, and hover focus elevation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/avatar.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/AvatarGroup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -288,6 +305,23 @@
       "files": [
         {
           "path": "ui/prism/Calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "title": "OpticalCallout",
+      "description": "Single-border architectural note callout with subtle tonal tint, leading semantic accent stripe, optional action, and dismissal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/Callout.tsx",
           "type": "registry:ui"
         }
       ]
@@ -451,6 +485,23 @@
       ]
     },
     {
+      "name": "copy-field",
+      "type": "registry:ui",
+      "title": "CopyField",
+      "description": "Single-border monospace copy field with right-edge scroll fade, fallback clipboard support, and screen-reader confirmation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/CopyField.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "countdown",
       "type": "registry:ui",
       "title": "Countdown",
@@ -541,6 +592,23 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Calm material-aware empty state container with optical icon pedestal, clear messaging, and primary/secondary actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/EmptyState.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "file-dropzone",
       "type": "registry:ui",
       "title": "FileDropzone",
@@ -626,6 +694,22 @@
       ]
     },
     {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "InlineEdit",
+      "description": "Zero-layout-shift inline editable text control with matching view/edit geometry, Enter save, Escape cancel, and polite announcement.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/InlineEdit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -701,6 +785,39 @@
       "files": [
         {
           "path": "ui/prism/LiquidProgressBar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "OpticalMeter",
+      "description": "Semantic 3-zone capacity meter with GPU scaleX transform fill, optional segmented ticks, and WCAG meter ARIA roles.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/Meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:ui",
+      "title": "NumberStepper",
+      "description": "Precision tactile numeric stepper with tabular-nums readout, long-press repeat, keyboard spinbutton semantics, and boundary clamping.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/NumberStepper.tsx",
           "type": "registry:ui"
         }
       ]
@@ -793,6 +910,22 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "PrismRating",
+      "description": "Accessible optical star rating control with keyboard radiogroup navigation, pointer-only hover preview, and tabular numeric readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/Rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -840,6 +973,22 @@
       "files": [
         {
           "path": "ui/prism/SecretField.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "OpticalSegmentedControl",
+      "description": "Tactile segmented radio group with a GPU-accelerated sliding optical pill, roving tabindex, and concentric radius geometry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/SegmentedControl.tsx",
           "type": "registry:ui"
         }
       ]
@@ -917,6 +1066,23 @@
       ]
     },
     {
+      "name": "slide-to-confirm",
+      "type": "registry:ui",
+      "title": "SlideToConfirm",
+      "description": "High-stakes tactile confirmation slider with 1:1 pointer capture drag, velocity-aware commit threshold, keyboard fallback, and live announcement.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/SlideToConfirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
@@ -930,6 +1096,22 @@
       "files": [
         {
           "path": "ui/prism/Slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "OpticalSparkline",
+      "description": "Zero-dependency smooth SVG sparkline with pointer and keyboard scrubbing, unique gradient fills, and fixed-height tabular readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/Sparkline.tsx",
           "type": "registry:ui"
         }
       ]
@@ -963,6 +1145,22 @@
       "files": [
         {
           "path": "ui/prism/StatMetric.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "StatusDot",
+      "description": "Semantic presence indicator with reduced-motion-safe optical pulse halo and accessible status labeling.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/prism/StatusDot.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1458,6 +1656,7 @@
       "registryDependencies": [
         "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
         "https://trungtien-org.github.io/prism-ui/r/prism-provider.json",
+        "https://trungtien-org.github.io/prism-ui/r/segmented-control.json",
         "https://trungtien-org.github.io/prism-ui/r/slider.json"
       ],
       "files": [

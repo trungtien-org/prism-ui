@@ -52,7 +52,7 @@ export function Dialog({
         <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
           <BaseDialog.Popup
             className={cn(
-              "prism-surface-elevated prism-specular-card prism-focus-ring pointer-events-auto relative w-[min(92vw,520px)] rounded-[var(--prism-radius-xl)] p-6",
+              "prism-surface-elevated prism-specular-card prism-popup-surface prism-focus-ring pointer-events-auto relative w-[min(92vw,520px)] rounded-[var(--prism-radius-xl)] p-6",
               className,
             )}
           >
@@ -69,7 +69,7 @@ export function Dialog({
               </div>
               <BaseDialog.Close
                 aria-label="Close dialog"
-                className="prism-focus-ring inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] text-[var(--prism-muted)] hover:text-[var(--prism-fg)]"
+                className="prism-focus-ring prism-press-chip prism-touch-target inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] text-[var(--prism-muted)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--prism-fg)]"
               >
                 <CloseIcon size={15} />
               </BaseDialog.Close>

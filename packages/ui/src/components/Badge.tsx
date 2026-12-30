@@ -50,7 +50,7 @@ export function Badge({ className, variant, dot, children, ...props }: BadgeProp
       {dot ? (
         <span
           aria-hidden="true"
-          className="h-1.5 w-1.5 rounded-full bg-current opacity-90"
+          className="mt-1 h-1.5 w-1.5 shrink-0 self-start rounded-full bg-current opacity-90"
         />
       ) : null}
       {children}

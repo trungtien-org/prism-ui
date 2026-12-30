@@ -108,11 +108,11 @@ export const COPY: Record<Locale, CopyDictionary> = {
       material: "Material",
     },
     hero: {
-      badge: "Free & Open-Source · 101+ shadcn Registry Items · 5 Physical Materials",
+      badge: "Open-Source · 113+ shadcn Items · 5 Materials",
       title: "Liquid Glass & Physical Materials Ready For shadcn.",
       subtitle:
         "One accessible React 19 & Tailwind v4 API switching across Liquid Glass, Frosted Acrylic, and 3 exclusive materials nobody else builds — Japanese Ceramic, CNC Anodized Aluminum, and Smoked Obsidian — all free with a 60fps pointer Light Rig.",
-      ctaPrimary: "Explore 101 Live Items",
+      ctaPrimary: "Explore 113 Live Items",
       ctaSecondary: "Browse 40 Optical Blocks",
       installHint: "Install directly into any shadcn + Tailwind v4 project (works immediately):",
       installNote:
@@ -123,7 +123,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     sections: {
       materialsTitle: "Five Physical Materials, One Unified API",
       materialsSubtitle:
-        "Each specimen sits inside its native physical lighting studio (<PrismProvider target='self'>) — refractive Liquid Glass, frosted Acrylic, plus 3 exclusive materials: 100% opaque Japanese Ceramic, CNC Anodized Aluminum, and volcanic Obsidian. Click any material to transform all 101 items live.",
+        "Each specimen sits inside its native physical lighting studio (<PrismProvider target='self'>) — refractive Liquid Glass, frosted Acrylic, plus 3 exclusive materials: 100% opaque Japanese Ceramic, CNC Anodized Aluminum, and volcanic Obsidian. Click any material to transform all 113 items live.",
       lightRigTitle: "Global Pointer-Reactive Light Rig",
       lightRigSubtitle:
         "Move your pointer or switch between Pointer, Ambient Orbit, and Fixed Azimuth lighting to see chamfered specular rims respond in real time.",
@@ -137,7 +137,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     components: {
       title: "100% Live Interactive Component Catalog",
       subtitle:
-        "Every single item in registry.json (58 accessible Base UI primitives, 40 optical & spatial blocks, 3 foundation kits, and 76 geometric icons) rendered live with dedicated /docs/:slug API pages and shadcn add commands.",
+        "Every single item in registry.json (70 accessible Base UI primitives, 40 optical & spatial blocks, 3 foundation kits, and 76 geometric icons) rendered live with dedicated /docs/:slug API pages and shadcn add commands.",
       baseTitle: "Accessible Base Primitives",
       blocksTitle: "Signature Optical & Spatial Blocks",
       iconsTitle: "Minimal Geometric Icon Pack (76)",
@@ -169,7 +169,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     icons: {
       title: "76 Minimal Geometric Optical Icons",
       subtitle:
-        "Precision 1.65px-stroke SVG icons engineered for glass, ceramic, and machined metal interfaces. Click any icon to copy its JSX snippet.",
+        "Precision fine-stroke SVG icons engineered for glass, ceramic, and machined metal interfaces. Click any icon to copy its JSX snippet.",
     },
     skills: {
       title: "AI-Native Ecosystem: shadcn Registry, CLI, MCP & Skills",
@@ -209,11 +209,11 @@ export const COPY: Record<Locale, CopyDictionary> = {
       material: "Chất liệu",
     },
     hero: {
-      badge: "Miễn phí Mã nguồn mở · 101+ Mục shadcn Registry · 5 Chất liệu Vật lý",
+      badge: "Mã nguồn mở · 113+ Mục shadcn · 5 Chất liệu",
       title: "Kính Lỏng & 5 Chất Liệu Vật Lý Chạy Thật Trên shadcn.",
       subtitle:
         "Một bộ API React 19 & Tailwind v4 chuẩn tiếp cận chuyển đổi mượt giữa Kính Lỏng, Mica Mờ và 3 chất liệu độc quyền chưa thư viện nào làm — Gốm Men Lì Nhật Bản, Nhôm Anốt CNC và Đá Đen Bóng — hoàn toàn miễn phí kèm nguồn sáng 60fps.",
-      ctaPrimary: "Khám phá 101 Mục Trực tiếp",
+      ctaPrimary: "Khám phá 113 Mục Trực tiếp",
       ctaSecondary: "Xem 40 Khối Quang học",
       installHint: "Cài trực tiếp vào mọi dự án shadcn + Tailwind v4 (chạy thật ngay lập tức):",
       installNote:
@@ -224,7 +224,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     sections: {
       materialsTitle: "Năm Chất Liệu Kiến Trúc, Một Chuẩn API Thống Nhất",
       materialsSubtitle:
-        "Mỗi mẫu đặt trong phòng sáng vật lý đặc trưng (<PrismProvider target='self'>) — Kính Lỏng khúc xạ, Mica Mờ hạt sương cùng 3 chất liệu độc quyền: Gốm Sứ đục đặc 100%, Nhôm Phay CNC ánh kim lỏng và Đá Đen Piano hairline 1px. Nhấn bất kỳ chất liệu nào để biến hóa 101 thành phần trực tiếp.",
+        "Mỗi mẫu đặt trong phòng sáng vật lý đặc trưng (<PrismProvider target='self'>) — Kính Lỏng khúc xạ, Mica Mờ hạt sương cùng 3 chất liệu độc quyền: Gốm Sứ đục đặc 100%, Nhôm Phay CNC ánh kim lỏng và Đá Đen Piano hairline 1px. Nhấn bất kỳ chất liệu nào để biến hóa 113 thành phần trực tiếp.",
       lightRigTitle: "Hệ Thống Nguồn Sáng Phản Ứng Theo Con Trỏ",
       lightRigSubtitle:
         "Di chuyển chuột hoặc chuyển giữa chế độ Theo chuột, Quỹ đạo tự nhiên và Góc cố định để quan sát viền phản chiếu hoạt động theo thời gian thực.",
@@ -238,7 +238,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     components: {
       title: "Thư Viện 100% Thành Phần Tương Tác Trực Tiếp",
       subtitle:
-        "Toàn bộ 101 mục trong registry.json (58 Base UI chuẩn tiếp cận, 40 khối quang học & ứng dụng, 3 gói nền tảng và 76 biểu tượng hình học) đều chạy thật kèm trang tài liệu /docs/:slug và lệnh cài shadcn.",
+        "Toàn bộ 113 mục trong registry.json (70 Base UI chuẩn tiếp cận, 40 khối quang học & ứng dụng, 3 gói nền tảng và 76 biểu tượng hình học) đều chạy thật kèm trang tài liệu /docs/:slug và lệnh cài shadcn.",
       baseTitle: "Thành Phần Nền Tảng Chuẩn Tiếp Cận",
       blocksTitle: "Khối Quang Học & Không Gian Đặc Trưng",
       iconsTitle: "Bộ Biểu Tượng Hình Học Tối Giản (76)",
@@ -270,7 +270,7 @@ export const COPY: Record<Locale, CopyDictionary> = {
     icons: {
       title: "76 Biểu Tượng Quang Học Hình Học Tối Giản",
       subtitle:
-        "Bộ biểu tượng SVG nét mảnh 1.65px thiết kế riêng cho giao diện kính, gốm và kim loại phay. Nhấn vào bất kỳ biểu tượng nào để sao chép mã JSX.",
+        "Bộ biểu tượng SVG nét mảnh thiết kế riêng cho giao diện kính, gốm và kim loại phay. Nhấn vào bất kỳ biểu tượng nào để sao chép mã JSX.",
     },
     skills: {
       title: "Hệ Sinh Thái AI-Native: shadcn Registry, CLI, MCP & Skills",

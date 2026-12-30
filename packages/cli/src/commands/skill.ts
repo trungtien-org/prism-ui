@@ -174,8 +174,8 @@ export function loadSkillCatalog(cwd: string = process.cwd()): {
   }
   return {
     catalog: {
-      version: "2.3.0",
-      updated: "2026-12-29",
+      version: "2.4.0",
+      updated: "2026-12-30",
       repo: "trungtien-org/prism-ui",
       total: 0,
       counts: { executable: 0, playbook: 0 },

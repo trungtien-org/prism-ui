@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "EmptyState",
+  "description": "Calm material-aware empty state container with optical icon pedestal, clear messaging, and primary/secondary actions.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/prism-ui/r/prism-icons.json",
+    "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+  ],
+  "files": [
+    {
+      "path": "ui/prism/EmptyState.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n/**\n * @registry\n * name=\"empty-state\"\n * type=\"ui\"\n * title=\"EmptyState\"\n * description=\"Calm material-aware empty state container with optical icon pedestal, clear messaging, and primary/secondary actions.\"\n */\nimport * as React from \"react\";\nimport { SparklesIcon } from \"@/components/ui/prism/PrismIcon\";\nimport { cn } from \"@/lib/prism/cn\";\n\nexport interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {\n  icon?: React.ReactNode;\n  title: string;\n  description?: string;\n  action?: React.ReactNode;\n  secondaryAction?: React.ReactNode;\n  compact?: boolean;\n}\n\nexport function EmptyState({\n  icon,\n  title,\n  description,\n  action,\n  secondaryAction,\n  compact = false,\n  className,\n  ...props\n}: EmptyStateProps) {\n  return (\n    <div\n      role={props.role ?? \"status\"}\n      className={cn(\n        \"flex flex-col items-center justify-center text-center\",\n        compact\n          ? \"prism-well rounded-[var(--prism-radius-md)] px-5 py-8 gap-3\"\n          : \"prism-surface prism-card px-6 py-12 gap-4\",\n        className,\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--prism-radius-md)] bg-[var(--prism-surface-inset)] text-[var(--prism-accent)]\"\n      >\n        {icon ?? <SparklesIcon size={20} />}\n      </span>\n\n      <div className=\"max-w-sm space-y-1.5\">\n        <h3 className=\"prism-display text-base font-semibold leading-snug text-[var(--prism-fg)]\">\n          {title}\n        </h3>\n        {description ? (\n          <p className=\"text-xs leading-relaxed text-[var(--prism-muted)] sm:text-sm\">\n            {description}\n          </p>\n        ) : null}\n      </div>\n\n      {action || secondaryAction ? (\n        <div className=\"flex flex-wrap items-center justify-center gap-2 pt-1\">\n          {action}\n          {secondaryAction}\n        </div>\n      ) : null}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

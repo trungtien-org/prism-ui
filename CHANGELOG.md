@@ -2,6 +2,32 @@
 
 All notable changes to **Prism UI** (`@trungtien-org/prism-ui` and `@trungtien-org/prism-ui-cli`) are documented in this file.
 
+## [2.4.0] - 2026-12-30
+
+### 12 New Optical Micro-Components (113 Total Registry Items)
+- Added 12 zero-bloat optical micro-components (`3 base + 70 UI + 40 blocks`) across all 5 physical materials × Light/Dark with full ARIA/keyboard support, reduced-motion safety, and live bilingual EN/VI demos:
+  - `OpticalSegmentedControl` (`segmented-control`): GPU transform-only sliding pill, roving tabindex, concentric radius.
+  - `NumberStepper` (`number-stepper`): long-press repeat, `tabular-nums` readout, spinbutton keyboard navigation.
+  - `StatusDot` (`status-dot`): 5 presence tones with reduced-motion-safe pulse halo.
+  - `OpticalCallout` (`callout`): single-border architectural callout with semantic stripe, optional action, and dismissal.
+  - `CopyField` (`copy-field`): single-border monospace copy field with right-edge scroll fade and `aria-live` feedback.
+  - `InlineEdit` (`inline-edit`): zero-layout-shift inline editing with Enter save, Escape cancel, and focus restoration.
+  - `AvatarGroup` (`avatar-group`): overlapping avatar stack with concentric cutout rings and interactive `+N` overflow.
+  - `PrismRating` (`rating`): keyboard radiogroup star rating with pointer-only hover preview and read-only mode.
+  - `OpticalSparkline` (`sparkline`): zero-dependency smooth SVG sparkline with pointer/keyboard scrubbing.
+  - `OpticalMeter` (`meter`): 3-zone capacity meter (`Optimal / Elevated / Critical`) with GPU `scaleX` fill and segmented ticks.
+  - `SlideToConfirm` (`slide-to-confirm`): 1:1 pointer-capture confirmation slider with velocity commit threshold and keyboard fallback.
+  - `EmptyState` (`empty-state`): calm `role="status"` empty state pedestal with primary/secondary actions.
+
+### Craft, Tactile Physics, Accessibility & Showcase Overhaul
+- Fixed invisible active tab indicator in `Tabs.tsx` (`@base-ui/react` v1 uses `data-active` / `aria-selected="true"` instead of `data-selected`).
+- Refined all 5 material CSS themes: toned down `Anodized` specular highlight glare and `Liquid Glass` dark ambient orbs, boosted `Obsidian` dark elevated tab contrast, added concentric inner radius tokens (`--prism-inset-pad`, `--prism-radius-inner`, `--prism-radius-inner-sm`), native `color-scheme`, `[data-prism-switching="true"]` transition-storm guard, and `.prism-well` to cap border nesting at `<= 2` layers.
+- Replaced hover hit-target lift (`-1px`) with hover-media-gated border shifts and 3-tier tactile press scales (`0.97` button, `0.94` chip/stepper, `0.90` drag handle, `1.0` link/tab/ghost).
+- Added `.prism-touch-target` (`44×44px` on coarse pointers), `16px` mobile inputs (`text-base sm:text-sm`), `100svh`/`100dvh` + `overflow-x: clip` in `apps/web/src/index.css`, and zero-FOUC inline theme boot script in `apps/web/index.html`.
+- Fixed baseline warnings: explicit `width`/`height` + semantic tokens in `Avatar.tsx`, top-aligned dot in `Badge.tsx`, and clean `fine-stroke` copy.
+- Upgraded `LightRigControlBar`, `MaterialSwatchLab`, `HomePage`, `Navbar`, `ShowcaseCard`, `ShowcaseCatalog`, `ComponentDetailPage`, `StudiosPage`, `TemplatesPage`, `IconsPage`, `EcosystemPage`, and `ReleasesPage` to adopt the new micro-components and eliminate 4+1 wrapping chips & truncated install pills.
+- Upgraded `scripts/build-registry.mjs` `inferRegistryDeps()` with `fileBaseName -> pragma.name` mapping for exact full-URL dependency resolution.
+
 ## [2.3.0] - 2026-12-29
 
 ### Direct Competitor Study & Optical Realism Polish

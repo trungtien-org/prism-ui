@@ -3,7 +3,7 @@ import path from "node:path";
 import { runMcpServer } from "./commands/mcp";
 import { findLocalRegistryDir, handleSkillCommand } from "./commands/skill";
 
-const CLI_VERSION = "2.3.0";
+const CLI_VERSION = "2.4.0";
 const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/prism-ui/r";
 const COMPONENTS_CONFIG_FILE = "components.json";
 const BASE_ITEM_NAMES = new Set([

@@ -53,7 +53,7 @@ export function TabsList({
   return (
     <BaseTabs.List
       className={cn(
-        "prism-inset inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-[var(--prism-radius-md)] p-1",
+        "prism-well inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-[var(--prism-radius-md)] p-1",
         className,
       )}
     >
@@ -78,9 +78,10 @@ export function TabsTrigger({
       value={value}
       disabled={disabled}
       className={cn(
-        "prism-focus-ring inline-flex cursor-pointer items-center gap-2 rounded-[var(--prism-radius-sm)] px-3.5 py-1.5 text-sm font-medium text-[var(--prism-muted)] transition-[transform,opacity,background-color,border-color,box-shadow]",
-        "hover:text-[var(--prism-fg)]",
-        "data-[selected]:bg-[var(--prism-surface-elevated)] data-[selected]:text-[var(--prism-fg)] data-[selected]:shadow-[var(--prism-shadow-sm)]",
+        "prism-press-none prism-focus-ring inline-flex cursor-pointer items-center gap-2 rounded-[var(--prism-radius-inner-sm)] px-3.5 py-1.5 text-sm font-medium text-[var(--prism-muted)] transition-[opacity,background-color,color,border-color,box-shadow] duration-[var(--prism-duration-fast)] ease-[var(--prism-ease-out)]",
+        "[@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--prism-fg)]",
+        "data-[active]:bg-[var(--prism-surface-elevated)] data-[active]:text-[var(--prism-fg)] data-[active]:shadow-[var(--prism-shadow-sm)]",
+        "aria-[selected=true]:bg-[var(--prism-surface-elevated)] aria-[selected=true]:text-[var(--prism-fg)] aria-[selected=true]:shadow-[var(--prism-shadow-sm)]",
         "disabled:pointer-events-none disabled:opacity-45",
         className,
       )}

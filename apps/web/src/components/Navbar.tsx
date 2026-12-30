@@ -69,7 +69,7 @@ export function Navbar({
               Prism UI
             </span>
             <span className="prism-mono text-[11px] text-[var(--prism-muted)]">
-              v2.3 · shadcn
+              v2.4 · shadcn
             </span>
           </span>
         </a>
@@ -91,10 +91,10 @@ export function Navbar({
                 }}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "prism-focus-ring whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors",
+                  "prism-press-none prism-focus-ring whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors",
                   active
                     ? "bg-[var(--prism-accent-soft)] text-[var(--prism-accent)]"
-                    : "text-[var(--prism-fg-secondary)] hover:bg-[var(--prism-surface-inset)] hover:text-[var(--prism-fg)]",
+                    : "text-[var(--prism-fg-secondary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--prism-surface-inset)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--prism-fg)]",
                 )}
               >
                 {t.nav[id]}
@@ -108,7 +108,7 @@ export function Navbar({
           {/* Quick 5-material dot switcher on desktop */}
           <div
             aria-label={t.controls.material}
-            className="prism-inset hidden items-center gap-1 rounded-full px-2 py-1 md:flex"
+            className="prism-well hidden items-center gap-1 rounded-full px-2 py-1 md:flex"
           >
             {PRISM_THEMES.map((mat) => {
               const active = theme === mat.id;
@@ -121,10 +121,10 @@ export function Navbar({
                   aria-pressed={active}
                   onClick={() => handleMaterial(mat.id)}
                   className={cn(
-                    "prism-focus-ring flex h-6 cursor-pointer items-center gap-1.5 rounded-full px-2 text-[11px] font-medium transition-colors",
+                    "prism-press-chip prism-focus-ring flex h-6 cursor-pointer items-center gap-1.5 rounded-full px-2 text-[11px] font-medium transition-colors",
                     active
                       ? "bg-[var(--prism-surface-elevated)] text-[var(--prism-fg)] shadow-[var(--prism-shadow-sm)]"
-                      : "text-[var(--prism-muted)] hover:text-[var(--prism-fg)]",
+                      : "text-[var(--prism-muted)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--prism-fg)]",
                   )}
                 >
                   <span
@@ -151,7 +151,7 @@ export function Navbar({
               onLocaleChange(locale === "en" ? "vi" : "en");
             }}
             aria-label={locale === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh"}
-            className="prism-interactive prism-focus-ring prism-mono inline-flex h-8.5 cursor-pointer items-center justify-center rounded-xl border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2.5 text-xs font-semibold text-[var(--prism-fg)]"
+            className="prism-interactive prism-press-chip prism-touch-target prism-focus-ring prism-mono inline-flex h-8 cursor-pointer items-center justify-center rounded-xl border border-[var(--prism-border)] bg-[var(--prism-surface-subtle)] px-2.5 text-xs font-semibold text-[var(--prism-fg)]"
           >
             {locale === "en" ? "VI" : "EN"}
           </button>
@@ -184,7 +184,7 @@ export function Navbar({
             <Sheet
               open={mobileOpen}
               onOpenChange={setMobileOpen}
-              title="Prism UI v2.3"
+              title="Prism UI v2.4"
               description={locale === "vi" ? "Điều hướng & 5 Chất liệu" : "Navigation & 5 Materials"}
               trigger={
                 <IconButton size="sm" variant="glass" aria-label={locale === "vi" ? "Mở menu" : "Open menu"}>

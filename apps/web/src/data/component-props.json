@@ -650,6 +650,62 @@
     ],
     "sourcePath": "packages/ui/src/components/Avatar.tsx"
   },
+  "avatar-group": {
+    "componentName": "AvatarGroup",
+    "exports": [
+      "AvatarGroup"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly AvatarGroupItem[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "AvatarGroupProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarGroupProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarGroupProps"
+      },
+      {
+        "name": "overlap",
+        "type": "\"tight\" | \"normal\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarGroupProps"
+      },
+      {
+        "name": "onOverflowClick",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarGroupProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "AvatarGroupProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "avatar",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/AvatarGroup.tsx"
+  },
   "badge": {
     "componentName": "Badge",
     "exports": [
@@ -793,6 +849,62 @@
       "prism-provider"
     ],
     "sourcePath": "packages/ui/src/components/Calendar.tsx"
+  },
+  "callout": {
+    "componentName": "OpticalCallout",
+    "exports": [
+      "OpticalCallout"
+    ],
+    "props": [
+      {
+        "name": "tone",
+        "type": "CalloutTone",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalCalloutProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalCalloutProps"
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalCalloutProps"
+      },
+      {
+        "name": "action",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalCalloutProps"
+      },
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalCalloutProps"
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalCalloutProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Callout.tsx"
   },
   "card": {
     "componentName": "Card",
@@ -1330,6 +1442,76 @@
     ],
     "sourcePath": "packages/ui/src/components/ContextMenu.tsx"
   },
+  "copy-field": {
+    "componentName": "CopyField",
+    "exports": [
+      "CopyField"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "CopyFieldProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CopyFieldProps"
+      },
+      {
+        "name": "prefixIcon",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "CopyFieldProps"
+      },
+      {
+        "name": "copyLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CopyFieldProps"
+      },
+      {
+        "name": "copiedLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CopyFieldProps"
+      },
+      {
+        "name": "truncate",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "CopyFieldProps"
+      },
+      {
+        "name": "onCopy",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "CopyFieldProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "CopyFieldProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/CopyField.tsx"
+  },
   "countdown": {
     "componentName": "Countdown",
     "exports": [
@@ -1678,6 +1860,62 @@
     ],
     "sourcePath": "packages/ui/src/components/DropdownMenu.tsx"
   },
+  "empty-state": {
+    "componentName": "EmptyState",
+    "exports": [
+      "EmptyState"
+    ],
+    "props": [
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "EmptyStateProps"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "",
+        "interfaceName": "EmptyStateProps"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "EmptyStateProps"
+      },
+      {
+        "name": "action",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "EmptyStateProps"
+      },
+      {
+        "name": "secondaryAction",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "",
+        "interfaceName": "EmptyStateProps"
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "EmptyStateProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/EmptyState.tsx"
+  },
   "file-dropzone": {
     "componentName": "FileDropzone",
     "exports": [
@@ -2010,6 +2248,89 @@
     ],
     "sourcePath": "packages/ui/src/components/IconButton.tsx"
   },
+  "inline-edit": {
+    "componentName": "InlineEdit",
+    "exports": [
+      "InlineEdit"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      },
+      {
+        "name": "onSave",
+        "type": "(nextValue: string) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      },
+      {
+        "name": "onCancel",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "InlineEditProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/InlineEdit.tsx"
+  },
   "input": {
     "componentName": "Input",
     "exports": [
@@ -2185,6 +2506,187 @@
       "prism-provider"
     ],
     "sourcePath": "packages/ui/src/components/LiquidProgressBar.tsx"
+  },
+  "meter": {
+    "componentName": "OpticalMeter",
+    "exports": [
+      "OpticalMeter"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "low",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "high",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "optimum",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "valueText",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "segmented",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalMeterProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Meter.tsx"
+  },
+  "number-stepper": {
+    "componentName": "NumberStepper",
+    "exports": [
+      "NumberStepper"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "NumberStepperProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/NumberStepper.tsx"
   },
   "otp-input": {
     "componentName": "OtpInput",
@@ -2461,6 +2963,89 @@
     ],
     "sourcePath": "packages/ui/src/components/RadioGroup.tsx"
   },
+  "rating": {
+    "componentName": "PrismRating",
+    "exports": [
+      "PrismRating"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "PrismRatingProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Rating.tsx"
+  },
   "resizable": {
     "componentName": "Resizable",
     "exports": [
@@ -2601,6 +3186,75 @@
       "prism-provider"
     ],
     "sourcePath": "packages/ui/src/components/SecretField.tsx"
+  },
+  "segmented-control": {
+    "componentName": "OpticalSegmentedControl",
+    "exports": [
+      "OpticalSegmentedControl"
+    ],
+    "props": [
+      {
+        "name": "options",
+        "type": "readonly SegmentedControlOption<T>[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "OpticalSegmentedControlProps"
+      },
+      {
+        "name": "value",
+        "type": "T",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSegmentedControlProps"
+      },
+      {
+        "name": "defaultValue",
+        "type": "T",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSegmentedControlProps"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: T) => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSegmentedControlProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSegmentedControlProps"
+      },
+      {
+        "name": "fullWidth",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSegmentedControlProps"
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSegmentedControlProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSegmentedControlProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/SegmentedControl.tsx"
   },
   "select": {
     "componentName": "Select",
@@ -2802,6 +3456,83 @@
     ],
     "sourcePath": "packages/ui/src/components/Skeleton.tsx"
   },
+  "slide-to-confirm": {
+    "componentName": "SlideToConfirm",
+    "exports": [
+      "SlideToConfirm"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SlideToConfirmProps"
+      },
+      {
+        "name": "confirmedLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SlideToConfirmProps"
+      },
+      {
+        "name": "tone",
+        "type": "\"accent\" | \"danger\" | \"success\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "SlideToConfirmProps"
+      },
+      {
+        "name": "threshold",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "SlideToConfirmProps"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SlideToConfirmProps"
+      },
+      {
+        "name": "confirmed",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "SlideToConfirmProps"
+      },
+      {
+        "name": "onConfirm",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SlideToConfirmProps"
+      },
+      {
+        "name": "onReset",
+        "type": "() => void",
+        "required": false,
+        "description": "",
+        "interfaceName": "SlideToConfirmProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "SlideToConfirmProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-icons",
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/SlideToConfirm.tsx"
+  },
   "slider": {
     "componentName": "Slider",
     "exports": [
@@ -2886,6 +3617,82 @@
       "prism-provider"
     ],
     "sourcePath": "packages/ui/src/components/Slider.tsx"
+  },
+  "sparkline": {
+    "componentName": "OpticalSparkline",
+    "exports": [
+      "OpticalSparkline"
+    ],
+    "props": [
+      {
+        "name": "data",
+        "type": "readonly (number | SparklinePoint)[]",
+        "required": true,
+        "description": "",
+        "interfaceName": "OpticalSparklineProps"
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSparklineProps"
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSparklineProps"
+      },
+      {
+        "name": "tone",
+        "type": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSparklineProps"
+      },
+      {
+        "name": "filled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSparklineProps"
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSparklineProps"
+      },
+      {
+        "name": "valueFormatter",
+        "type": "(value: number) => string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSparklineProps"
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSparklineProps"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "OpticalSparklineProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/Sparkline.tsx"
   },
   "spinner": {
     "componentName": "Spinner",
@@ -2983,6 +3790,47 @@
       "prism-provider"
     ],
     "sourcePath": "packages/ui/src/components/StatMetric.tsx"
+  },
+  "status-dot": {
+    "componentName": "StatusDot",
+    "exports": [
+      "StatusDot"
+    ],
+    "props": [
+      {
+        "name": "status",
+        "type": "StatusDotTone",
+        "required": true,
+        "description": "",
+        "interfaceName": "StatusDotProps"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "interfaceName": "StatusDotProps"
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "description": "",
+        "interfaceName": "StatusDotProps"
+      },
+      {
+        "name": "pulse",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "interfaceName": "StatusDotProps"
+      }
+    ],
+    "dependencies": [],
+    "registryDependencies": [
+      "prism-provider"
+    ],
+    "sourcePath": "packages/ui/src/components/StatusDot.tsx"
   },
   "switch": {
     "componentName": "Switch",
@@ -4152,6 +5000,7 @@
     "registryDependencies": [
       "prism-icons",
       "prism-provider",
+      "segmented-control",
       "slider"
     ],
     "sourcePath": "packages/ui/src/blocks/LightRigControlBar.tsx"

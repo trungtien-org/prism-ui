@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "type": "registry:ui",
+  "title": "StatusDot",
+  "description": "Semantic presence indicator with reduced-motion-safe optical pulse halo and accessible status labeling.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/prism-ui/r/prism-provider.json"
+  ],
+  "files": [
+    {
+      "path": "ui/prism/StatusDot.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n/**\n * @registry\n * name=\"status-dot\"\n * type=\"ui\"\n * title=\"StatusDot\"\n * description=\"Semantic presence indicator with reduced-motion-safe optical pulse halo and accessible status labeling.\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/prism/cn\";\n\nexport type StatusDotTone = \"online\" | \"busy\" | \"away\" | \"offline\" | \"syncing\";\n\nexport interface StatusDotProps extends React.HTMLAttributes<HTMLSpanElement> {\n  status: StatusDotTone;\n  label?: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n  pulse?: boolean;\n}\n\nconst SIZE_CLASSES = {\n  sm: \"h-2 w-2\",\n  md: \"h-2.5 w-2.5\",\n  lg: \"h-3 w-3\",\n} as const;\n\nconst STATUS_COLOR: Record<StatusDotTone, string> = {\n  online: \"var(--prism-success)\",\n  busy: \"var(--prism-danger)\",\n  away: \"var(--prism-warning)\",\n  offline: \"var(--prism-muted)\",\n  syncing: \"var(--prism-info)\",\n};\n\nexport function StatusDot({\n  status,\n  label,\n  size = \"md\",\n  pulse,\n  className,\n  ...props\n}: StatusDotProps) {\n  const shouldPulse = pulse ?? (status === \"online\" || status === \"syncing\");\n  const color = STATUS_COLOR[status];\n\n  return (\n    <span\n      role={label ? undefined : \"status\"}\n      aria-label={label ? undefined : status}\n      className={cn(\n        \"inline-flex items-center gap-2 text-xs font-medium leading-snug text-[var(--prism-fg-secondary)]\",\n        className,\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className={cn(\"relative inline-flex shrink-0 items-center justify-center\", SIZE_CLASSES[size])}\n      >\n        {shouldPulse ? (\n          <span\n            className=\"prism-status-pulse absolute inset-0 rounded-full opacity-35 motion-reduce:hidden\"\n            style={{ backgroundColor: color }}\n          />\n        ) : null}\n        <span\n          className={cn(\n            \"relative inline-block rounded-full ring-2 ring-[var(--prism-surface-solid)]\",\n            SIZE_CLASSES[size],\n            status === \"offline\" && \"opacity-75\",\n          )}\n          style={{\n            backgroundColor: status === \"offline\" ? \"transparent\" : color,\n            border: status === \"offline\" ? `2px solid ${color}` : undefined,\n          }}\n        />\n      </span>\n      {label ? <span>{label}</span> : <span className=\"sr-only\">{status}</span>}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

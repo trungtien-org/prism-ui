@@ -12,6 +12,7 @@ import {
   LightRigControlBar,
   MaterialSwatchLab,
   OpticalCard,
+  OpticalSegmentedControl,
   RefractionLens,
   SpatialNotificationStack,
   Tabs,
@@ -225,22 +226,16 @@ export function StudiosPage({ locale }: StudiosPageProps) {
                 onCheckedChange={setBentoChromatic}
                 label={locale === "vi" ? "Viền tán sắc" : "Chromatic Rim"}
               />
-              <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  variant={bentoColumns === 2 ? "primary" : "glass"}
-                  onClick={() => setBentoColumns(2)}
-                >
-                  {locale === "vi" ? "2 Cột" : "2 Cols"}
-                </Button>
-                <Button
-                  size="sm"
-                  variant={bentoColumns === 3 ? "primary" : "glass"}
-                  onClick={() => setBentoColumns(3)}
-                >
-                  {locale === "vi" ? "3 Cột" : "3 Cols"}
-                </Button>
-              </div>
+              <OpticalSegmentedControl
+                size="sm"
+                value={String(bentoColumns)}
+                onValueChange={(next) => setBentoColumns(next === "2" ? 2 : 3)}
+                ariaLabel={locale === "vi" ? "Số cột lưới" : "Grid columns"}
+                options={[
+                  { value: "2", label: locale === "vi" ? "2 Cột" : "2 Cols" },
+                  { value: "3", label: locale === "vi" ? "3 Cột" : "3 Cols" },
+                ]}
+              />
             </div>
 
             <Button
